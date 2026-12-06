@@ -134,3 +134,14 @@ over in hint 2.
 The ladder itself is adapted from the structure of LIVE by Po-Shen Loh's
 per-problem pages (small hint → big hint → solution). The *content* is ours; his
 pages are a reference and a fallback problem source, never a copy source.
+
+## 2023 paper: Loh LIVE is the accepted fallback
+
+When AoPS returns 403 or a truncated page, fetch the same problem from
+`live.poshenloh.com/past-contests/amc8/2023/problem/N` and record it in
+`checkedSourceUrl`. Loh publishes under MAA permission, so it is a source, not a
+paraphrase. Never retype a problem from memory when both sources are down.
+
+Figures come from the source page's own SVG. They are rasterised with Chrome over
+CDP, not redrawn: a hand-drawn copy is a new diagram that can be wrong in ways a
+reader cannot see.

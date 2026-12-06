@@ -8594,4 +8594,441 @@ export const coachGuides = {
       "credit": "Changed-number practice and coaching authored by Hermes Agent, applying the corner-cut enumeration to a smaller triangle. The 5 was confirmed by an exhaustive search over all triples at side 5."
     }
   },
+  "2023-1": {
+    "intro": "Two brackets, same three numbers, different order inside each. Try it before reading the checks.",
+    "checks": [
+      {
+        "id": "bracket-first",
+        "prompt": "Which operation do you settle first inside a bracket like (8 × 4 + 2)?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The multiplication, then the addition",
+            "correct": true,
+            "feedback": "Yes. Multiplication outranks addition, so 8 × 4 = 32 comes first and the + 2 finishes the bracket."
+          },
+          {
+            "id": "b",
+            "label": "Whatever comes first reading left to right",
+            "correct": false,
+            "feedback": "Left-to-right is not the rule. Multiplication is settled before addition no matter where it sits, so 8 × 4 goes first even though the + is further left in the other bracket."
+          }
+        ]
+      },
+      {
+        "id": "difference-of-groups",
+        "prompt": "The two brackets turn out to be 34 and 16. What do you do with them?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Subtract, because the sign between the brackets is a minus",
+            "correct": true,
+            "feedback": "Right. Each bracket is one finished number, and the sign between them is the last step: 34 − 16 = 18."
+          },
+          {
+            "id": "b",
+            "label": "Add them, because both brackets contain addition",
+            "correct": false,
+            "feedback": "The additions happen inside each bracket, and they are already done. The only sign left between the two finished groups is the minus."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-1-a",
+      "sourceProblem": "2023-1",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "What is the value of (9 × 3 + 4) − (9 + 3 × 4)?",
+      "expression": "(9 × 3 + 4) − (9 + 3 × 4)",
+      "options": [
+        {
+          "letter": "A",
+          "value": 10,
+          "label": "10"
+        },
+        {
+          "letter": "B",
+          "value": 4,
+          "label": "4"
+        }
+      ],
+      "answer": 10,
+      "answerLabel": "(A) 10",
+      "solution": [
+        "First bracket: 9 × 3 = 27, then 27 + 4 = 31.",
+        "Second bracket: 3 × 4 = 12, then 9 + 12 = 21.",
+        "Subtract the finished groups: 31 − 21 = 10."
+      ],
+      "reflection": {
+        "id": "adapted-bracket-order",
+        "prompt": "True or false: in (9 + 3 × 4) the 9 + 3 is done before the 3 × 4.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True",
+            "correct": false,
+            "feedback": "No — multiplication is settled first even when the addition is written to its left. 3 × 4 = 12 comes first, then 9 + 12 = 21."
+          },
+          {
+            "id": "false",
+            "label": "False",
+            "correct": true,
+            "feedback": "Correct. Position on the page does not matter; multiplication outranks addition inside the bracket."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_1",
+      "credit": "Changed-number practice and coaching authored by Hermes Agent, applying the same two-bracket structure."
+    }
+  },
+  "2023-2": {
+    "intro": "The scissors only ever see a quarter of the paper. Work out where that quarter's corner ends up once the sheet is open.",
+    "checks": [
+      {
+        "id": "corner-meaning",
+        "prompt": "The cut is at the corner of the folded packet where all four layers meet. Which point of the unfolded square is that?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The centre of the square",
+            "correct": true,
+            "feedback": "Exactly. Folding into quarters brings the four outer corners onto one another, but it is the middle of the sheet that all four quarters share, and the cut sits at that shared point."
+          },
+          {
+            "id": "b",
+            "label": "One of the four outer corners",
+            "correct": false,
+            "feedback": "A fold into quarters folds the sheet in half twice, so the outer corners stack together at the packet's outer corner — while the centre of the sheet becomes the packet's shared inner corner. The cut here is at that shared inner corner."
+          }
+        ]
+      },
+      {
+        "id": "four-copies",
+        "prompt": "When the sheet is opened, how many copies of the cut appear, and how are they arranged?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Four copies meeting at the centre, pointing at the four sides",
+            "correct": true,
+            "feedback": "Right. Each fold is a mirror line, so the single cut reflects into four, all joined at the shared centre and opening outward toward the edges."
+          },
+          {
+            "id": "b",
+            "label": "Four separate cuts, one near each outer corner",
+            "correct": false,
+            "feedback": "That is the pattern for a cut at an outer corner of the sheet. Here the copies all share the centre point, so they join into one hole in the middle."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-2-a",
+      "sourceProblem": "2023-2",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A square sheet is folded in half once, edge to edge, and a small triangle is cut from the middle of the folded edge. When the sheet is opened, where do the two holes appear?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "Two holes, mirror images, either side of the fold line"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "One hole, in the middle of the sheet"
+        }
+      ],
+      "answer": "A",
+      "answerLabel": "(A) Two holes, mirror images, either side of the fold line",
+      "solution": [
+        "A single fold is a single mirror line.",
+        "A cut on the folded edge sits on that mirror line, so opening the sheet reflects it across the crease.",
+        "The reflection puts a second hole on the opposite side, the same distance from the fold and the same shape.",
+        "The fold line is not the middle of the sheet but the crease itself, so the two holes sit either side of that crease, not merged into one."
+      ],
+      "reflection": {
+        "id": "adapted-one-fold",
+        "prompt": "True or false: with one fold the cut appears twice, and with two folds it appears four times.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True",
+            "correct": true,
+            "feedback": "Correct. Each fold doubles the number of layers the cut passes through, so one fold gives two copies and two folds give four."
+          },
+          {
+            "id": "false",
+            "label": "False",
+            "correct": false,
+            "feedback": "That doubling is exactly what folding does: the scissors cut every layer at once, so each fold doubles the copies."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_2",
+      "credit": "Changed-configuration practice and coaching authored by Hermes Agent, using the same mirror-line reasoning."
+    }
+  },
+  "2023-3": {
+    "intro": "A formula to read for the first time. Substitute the two values, and mind which operation happens first.",
+    "checks": [
+      {
+        "id": "order-in-formula",
+        "prompt": "In W = T − 0.7S, what is 0.7 multiplied by?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only S, the wind speed",
+            "correct": true,
+            "feedback": "Yes. The 0.7 is attached to S alone, so the product with the wind speed is settled before it is subtracted from T."
+          },
+          {
+            "id": "b",
+            "label": "The whole of T − S",
+            "correct": false,
+            "feedback": "Multiplication is settled before subtraction, so 0.7 attaches to S only. Subtracting T − S first would be a different formula."
+          }
+        ]
+      },
+      {
+        "id": "estimate-enough",
+        "prompt": "The exact value is 23.4 and the choices are 5 apart. What does 'closest' mean here?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The choice nearest the exact value, so 23",
+            "correct": true,
+            "feedback": "Right. 23.4 is nearer 23 than 28, and the gaps between choices are wide enough that an estimate would have found it too."
+          },
+          {
+            "id": "b",
+            "label": "You must round 23.4 up to 28 to match a choice",
+            "correct": false,
+            "feedback": "Rounding is not necessary and would not be correct: 28 is 4.6 away while 23 is only 0.4 away. Always compare distances."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-3-a",
+      "sourceProblem": "2023-3",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Using the same formula W = T − 0.7S, find the wind chill when the air temperature is 50°F and the wind speed is 20 mph.",
+      "expression": "W = 50 − 0.7 × 20",
+      "options": [
+        {
+          "letter": "A",
+          "value": 36,
+          "label": "36"
+        },
+        {
+          "letter": "B",
+          "value": 44,
+          "label": "44"
+        }
+      ],
+      "answer": 36,
+      "answerLabel": "(A) 36",
+      "solution": [
+        "Substitute: W = 50 − 0.7 × 20.",
+        "Multiply first: 0.7 × 20 = 14.",
+        "Subtract: 50 − 14 = 36."
+      ],
+      "reflection": {
+        "id": "adapted-wind-gap",
+        "prompt": "True or false: with a wind speed of 20 mph, the wind chill is always 14 degrees below the air temperature.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True",
+            "correct": true,
+            "feedback": "Correct. The drop is 0.7 × 20 = 14, and that depends only on the wind speed, not on the temperature."
+          },
+          {
+            "id": "false",
+            "label": "False",
+            "correct": false,
+            "feedback": "Look at the formula: the subtracted part is 0.7S, which contains only the wind speed. At 20 mph that is always 14 degrees."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_3",
+      "credit": "Changed-number practice and coaching authored by Hermes Agent, applying the same substitution."
+    }
+  },
+  "2023-4": {
+    "intro": "You do not need all 49 numbers — only four squares. Find them along the diagonal first, then test each one.",
+    "checks": [
+      {
+        "id": "which-diagonal",
+        "prompt": "The grid prints 1 through 7 in the middle. What is the 7 there for?",
+        "options": [
+          {
+            "id": "a",
+            "label": "It marks which diagonal to look along; 7 itself is not one of the four",
+            "correct": true,
+            "feedback": "Right. The question says the shaded squares are on the same diagonal as 7, so 7 is a signpost. The four shaded cells are outside the printed centre."
+          },
+          {
+            "id": "b",
+            "label": "It is one of the four shaded numbers",
+            "correct": false,
+            "feedback": "Look at the shading: it sits outside the printed 3 × 3 centre. The 7 marks the diagonal, and the four shaded cells lie further out along it."
+          }
+        ]
+      },
+      {
+        "id": "sqrt-limit",
+        "prompt": "To test whether 47 is prime, which divisors are enough?",
+        "options": [
+          {
+            "id": "a",
+            "label": "2, 3, 5 and 7 — no divisor above 7 can be needed",
+            "correct": true,
+            "feedback": "Yes. 7² = 49 is already past 47, so any factor above 7 would need a partner below 7, which these tests have already ruled out."
+          },
+          {
+            "id": "b",
+            "label": "Every number from 2 up to 46",
+            "correct": false,
+            "feedback": "That is far more work than needed. Testing primes up to the square root is always enough: a factor above the root must pair with one below it."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-4-a",
+      "sourceProblem": "2023-4",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "In the same 7 × 7 spiral, take the other diagonal — the one from the bottom-left corner of the grid to the top-right corner, passing through 1. Its shaded squares, the same distance from the centre as the ones in the original, hold 43, 21, 13 and 31. How many of these four numbers are prime?",
+      "options": [
+        {
+          "letter": "A",
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "letter": "B",
+          "value": 2,
+          "label": "2"
+        }
+      ],
+      "answer": 3,
+      "answerLabel": "(A) 3",
+      "solution": [
+        "The four entries are 43, 21, 13 and 31.",
+        "13 is not divisible by 2 or 3, so it is prime.",
+        "21 = 3 × 7, so it is not prime.",
+        "31 is not divisible by 2, 3 or 5, and 5² = 25 is already above it, so it is prime.",
+        "43 is not divisible by 2, 3 or 5, so one more test is needed on 7 — 43 is not a multiple of 7, so it is prime.",
+        "Three of the four are prime, so the count is 3."
+      ],
+      "reflection": {
+        "id": "adapted-one-not-prime",
+        "prompt": "True or false: 1 is prime because nothing divides it.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True",
+            "correct": false,
+            "feedback": "1 is not prime. A prime has exactly two different divisors, 1 and itself — for the number 1 those are the same divisor, so it has only one."
+          },
+          {
+            "id": "false",
+            "label": "False",
+            "correct": true,
+            "feedback": "Correct. 1 fails the definition because it does not have two distinct divisors."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_4",
+      "credit": "Changed-diagonal practice and coaching authored by Hermes Agent; the values were read off a spiral rebuilt from scratch."
+    }
+  },
+  "2023-5": {
+    "intro": "Two populations, one comparison. The sample is small enough to simplify, and the lake's trout count does the rest.",
+    "checks": [
+      {
+        "id": "sample-fraction",
+        "prompt": "30 of the 180 sampled fish are trout. What fraction is that, in lowest terms?",
+        "options": [
+          {
+            "id": "a",
+            "label": "One sixth",
+            "correct": true,
+            "feedback": "Yes. Both divide by 30: 30/180 = 1/6. That is the fraction of the lake that is trout too."
+          },
+          {
+            "id": "b",
+            "label": "One fifth, because 30 goes into 180 about six times",
+            "correct": false,
+            "feedback": "Six times, not five — so the fraction is 1/6. One fifth would mean 36 of the 180 were trout."
+          }
+        ]
+      },
+      {
+        "id": "scale-up",
+        "prompt": "Trout are one sixth of the lake, and there are 250 of them. What next?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Multiply 250 by 6, because 250 is one of six equal parts",
+            "correct": true,
+            "feedback": "Right. If one part is 250, six parts are 1500, and that is the whole population."
+          },
+          {
+            "id": "b",
+            "label": "Add 250 to the 180 that were caught",
+            "correct": false,
+            "feedback": "The 180 were caught and released, so they are already part of the lake. Adding them counts some fish twice."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-5-a",
+      "sourceProblem": "2023-5",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A pond holds 400 carp among other fish. A sample of 150 fish contains 20 carp. If the ratio is the same in the sample and the pond, how many fish are in the pond?",
+      "options": [
+        {
+          "letter": "A",
+          "value": 3000,
+          "label": "3000"
+        },
+        {
+          "letter": "B",
+          "value": 2000,
+          "label": "2000"
+        }
+      ],
+      "answer": 3000,
+      "answerLabel": "(A) 3000",
+      "solution": [
+        "The sample has 20 carp out of 150 fish.",
+        "Simplify: 20/150 = 2/15.",
+        "So carp are 2/15 of the pond, and 400 carp is that share.",
+        "One fifteenth is 400 ÷ 2 = 200, so fifteen fifteenths are 15 × 200 = 3000."
+      ],
+      "reflection": {
+        "id": "adapted-sample-size",
+        "prompt": "True or false: doubling the sample size, while keeping the same carp proportion, would change the estimate of the pond.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True",
+            "correct": false,
+            "feedback": "The estimate depends on the proportion, not the sample size. Doubling the sample keeps the fraction the same, so the estimate stays 3000."
+          },
+          {
+            "id": "false",
+            "label": "False",
+            "correct": true,
+            "feedback": "Correct. A bigger sample is more reliable in real life, but the arithmetic here depends only on the ratio, which does not change."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_5",
+      "credit": "Changed-number practice and coaching authored by Hermes Agent, using the same proportion."
+    }
+  },
 };

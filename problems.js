@@ -6428,4 +6428,340 @@ export const problems = {
     "alternative": "Count ordered triples and then sort them out: the pairs (x, z) with x + z at most 5 number 10 by a triangular count, and each choice then fixes y’s range. Doing it that way gives the 8 unordered hexagons without any geometry beyond the pair-sum rule.",
     "reviewedAt": "2026-11-04"
   },
+  "2023-1": {
+    "id": "2023-1",
+    "year": 2023,
+    "number": 1,
+    "suggestedPace": "1 min",
+    "title": "Two groups, one subtraction",
+    "topic": "Arithmetic · order of operations",
+    "prompt": "What is the value of the following expression?",
+    "wording": "original",
+    "expression": "(8 × 4 + 2) − (8 + 4 × 2)",
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "letter": "C",
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "letter": "D",
+        "value": 18,
+        "label": "18"
+      },
+      {
+        "letter": "E",
+        "value": 24,
+        "label": "24"
+      }
+    ],
+    "answer": 18,
+    "answerLabel": "(D) 18",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_1",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/1",
+    "hints": [
+      "Two bracketed groups are being compared, and the trouble is that the same three numbers are written in a different order inside each group.",
+      "Multiplication is settled before addition, so each group has to be finished on its own before the bracket between them can act.",
+      "In the first bracket, 8 × 4 = 32 and then + 2 gives the group's total; in the second, 4 × 2 = 8 and then + 8. Subtract one total from the other."
+    ],
+    "method": "Evaluate each bracket with multiplication first, then subtract the totals.",
+    "score": 3,
+    "ratingReason": "A clean first question: one rule, two chances to apply it, and a wrong answer that is easy to explain.",
+    "solution": [
+      "Inside the first bracket, multiplication comes first: 8 × 4 = 32.",
+      "Add the remaining 2: the first group is worth 34.",
+      "Inside the second bracket, multiplication comes first again: 4 × 2 = 8.",
+      "Add the remaining 8: the second group is worth 16.",
+      "The bracket between them is a minus sign, so the value is 34 − 16 = 18.",
+      "Answer: D (18)."
+    ],
+    "credit": "AI-authored explanation of the order-of-operations evaluation; the arithmetic was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Finish each bracket before you touch the sign between them.",
+    "tip": "Brackets are a promise that the inside is one number. Do all the work inside the first bracket, then all the work inside the second, and only then apply the sign between them. Trying to read the whole line from left to right mixes up the two groups.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Doing 8 × 4 + 2 as 8 × 6 = 48 by adding before multiplying, which turns two easy brackets into a mess.",
+    "reflection": "Both brackets contain 8 and 4, and both multiply them. Why do the two groups come out different anyway?",
+    "alternative": "Compare the two groups symbol by symbol: 8 × 4 + 2 against 4 × 2 + 8. The first has 32 plus 2; the second has 8 plus 8. Even though the same numbers appear, they are attached to different operations, and that is what changes the total.",
+    "reviewedAt": "2026-11-09"
+  },
+  "2023-2": {
+    "id": "2023-2",
+    "year": 2023,
+    "number": 2,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Unfold the cut",
+    "topic": "Geometry · paper folding and symmetry",
+    "prompt": "A square piece of paper is folded twice into four equal quarters, as shown in the figure, and then cut along the dashed line. When the paper is unfolded, which of the figures matches the result?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2023-2.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": "A",
+        "label": "Figure A"
+      },
+      {
+        "letter": "B",
+        "value": "B",
+        "label": "Figure B"
+      },
+      {
+        "letter": "C",
+        "value": "C",
+        "label": "Figure C"
+      },
+      {
+        "letter": "D",
+        "value": "D",
+        "label": "Figure D"
+      },
+      {
+        "letter": "E",
+        "value": "E",
+        "label": "Figure E"
+      }
+    ],
+    "answer": "E",
+    "answerLabel": "(E) Figure E",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_2",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/2",
+    "hints": [
+      "The paper is cut while it is stacked in four layers, so the scissors never see the whole sheet. The question is where one cut-out ends up after the paper is opened.",
+      "Every fold is a mirror line. Undo one fold at a time and reflect the cut across the crease you just opened.",
+      "The corner that gets cut is the point where all four quarters meet, which becomes the centre of the opened sheet. Four mirrored copies meeting there, with the cut opening toward the edges rather than the corners, give a single diamond-shaped hole in the middle."
+    ],
+    "method": "Unfold one crease at a time, reflecting the cut across each mirror line.",
+    "score": 7,
+    "ratingReason": "The idea is simple once seen, but it requires holding the folded state and the unfolded state in mind at once — exactly the spatial work this paper rewards.",
+    "solution": [
+      "The paper is folded twice, so the packet has four layers and every cut appears four times when it is opened.",
+      "The cut is at the corner of the packet where the four quarters meet, and that corner becomes the centre of the original square.",
+      "Unfolding the first crease mirrors the cut across that crease, and unfolding the second mirrors both copies again.",
+      "The four copies share the centre point, and the diagonal cut opens outward from that shared point toward the four sides of the sheet.",
+      "Four such copies joined at a common centre leave a single diamond-shaped hole, with corners pointing at the middle of each side.",
+      "Drawing that hole on the sheet matches Figure E.",
+      "Answer: E."
+    ],
+    "credit": "AI-authored explanation of the reflective unfolding; the figure is the original diagram, and the answer was confirmed by checking the cut against all five options.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "A corner of the folded packet is often the centre of the sheet.",
+    "tip": "Before you think about the shape of the cut, find out which point of the original square that corner is. A cut near the centre of a sheet behaves completely differently from a cut near an outer corner, and this problem turns entirely on that one fact.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Choosing a figure with the hole at the four outer corners, which is what a cut at an outer corner of the packet would produce, not a cut at the shared middle.",
+    "reflection": "The cut is a diagonal slice across a corner of the packet. Does that diagonal cut become a curved or a straight-edged hole when the paper opens, and why?",
+    "alternative": "Fold the printed option figures back up. Take Figure E and fold it twice into quarters the way the paper was folded; the diamond's four quarters stack into exactly one diagonal cut near the shared corner. Doing the same to the other four figures gives cuts in the wrong place or of the wrong shape.",
+    "reviewedAt": "2026-11-09"
+  },
+  "2023-3": {
+    "id": "2023-3",
+    "year": 2023,
+    "number": 3,
+    "suggestedPace": "1 min",
+    "title": "Wind chill",
+    "topic": "Algebra · formula substitution",
+    "prompt": "Wind chill is a measure of how cold people feel when they are outside in the wind. A good estimate is given by W = T − 0.7S, where W is the wind chill, T is the air temperature in degrees Fahrenheit, and S is the wind speed in miles per hour. If the air temperature is 36°F and the wind speed is 18 mph, which of the following is closest to the wind chill?",
+    "wording": "restated",
+    "expression": "W = 36 − 0.7 × 18",
+    "options": [
+      {
+        "letter": "A",
+        "value": 18,
+        "label": "18"
+      },
+      {
+        "letter": "B",
+        "value": 23,
+        "label": "23"
+      },
+      {
+        "letter": "C",
+        "value": 28,
+        "label": "28"
+      },
+      {
+        "letter": "D",
+        "value": 32,
+        "label": "32"
+      },
+      {
+        "letter": "E",
+        "value": 35,
+        "label": "35"
+      }
+    ],
+    "answer": 23,
+    "answerLabel": "(B) 23",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_3",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/3",
+    "hints": [
+      "The formula does two things to the numbers: one operation shrinks the wind speed, and another combines that result with the temperature. The order of those two moves decides the answer.",
+      "The multiplication belongs to the wind speed alone, so it is settled first; the temperature is only brought in afterwards, and the word closest means an exact value is not required.",
+      "0.7 × 18 is a little over 12, and 36 minus that is a shade above 23 — the answer choices are far enough apart that estimating is safe."
+    ],
+    "method": "Substitute the two given values, multiply first, then subtract, and pick the nearest choice.",
+    "score": 4,
+    "ratingReason": "Reading a formula for the first time and respecting the order of its operations, with choices spaced widely enough that a careful estimate beats exact arithmetic.",
+    "solution": [
+      "Substitute the given values into the formula: W = 36 − 0.7 × 18.",
+      "Settle the multiplication first: 0.7 × 18 = 12.6.",
+      "Subtract from the temperature: 36 − 12.6 = 23.4.",
+      "The choice closest to 23.4 is 23.",
+      "Answer: B (23)."
+    ],
+    "credit": "AI-authored explanation of the substitution and estimation; the value was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Estimate first when the choices are far apart.",
+    "tip": "The choices here are 18, 23, 28, 32, and 35 — five apart. You do not need 23.4 exactly; you only need to know whether the value lands nearer 23 or 28. 0.7 × 18 is slightly more than 12, so 36 minus a bit more than 12 is a bit less than 24, and only one choice is near it.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Subtracting before multiplying, working out 36 − 0.7 first and then multiplying by 18, which is neither the formula's order nor anywhere near the choices.",
+    "reflection": "The wind chill came out about 13 degrees below the actual temperature. What would the wind speed have to be for the wind chill to be 20 degrees below?",
+    "alternative": "Work backwards from the choices. For each choice, ask what 36 minus that choice would have to equal, and check whether dividing by 18 gives about 0.7. Only 23 leaves 13, and 13 ÷ 18 is about 0.72, which is the closest match.",
+    "reviewedAt": "2026-11-09"
+  },
+  "2023-4": {
+    "id": "2023-4",
+    "year": 2023,
+    "number": 4,
+    "suggestedPace": "2 min",
+    "title": "Primes on a spiral diagonal",
+    "topic": "Number theory · primes and patterns",
+    "prompt": "The numbers 1 through 49 are arranged in a spiral pattern on a square grid, starting at the centre. The first few numbers are already filled in. Consider the four shaded squares, which lie on the same diagonal as the number 7. How many of these four numbers are prime?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2023-4.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "C",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "D",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "E",
+        "value": 4,
+        "label": "4"
+      }
+    ],
+    "answer": 3,
+    "answerLabel": "(D) 3",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_4",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/4",
+    "hints": [
+      "Only four squares matter, and the 7 already printed in the grid is not one of them — it marks which diagonal to look along.",
+      "Each ring of the spiral is a square one cell wider than the last, and the rings end at 9, 25 and 49. Walking the diagonal ring by ring places all four shaded squares without filling 49 cells.",
+      "Walk out from 7 along that diagonal and it reads 39, 19, 7, 23, 47; the four shaded squares are the outer four. Test those: 39 = 3 × 13 fails, while 19, 23 and 47 survive every test up to their own square roots."
+    ],
+    "method": "Read the diagonal's four entries from the spiral's structure, then test each for divisibility by the small primes.",
+    "score": 8,
+    "ratingReason": "Combines two separate skills — reading a spiral's structure and testing primality — with a natural trap in one composite number that looks prime at a glance.",
+    "solution": [
+      "The spiral grows in square rings, and the diagonal through 7 runs from the upper-left toward the lower-right.",
+      "Reading along that line gives 39, 19, 7, 23 and 47; the shaded squares are the four outside the printed centre, so the four entries are 39, 19, 23 and 47.",
+      "Test 19: not divisible by 2, 3 or 5, and 4² = 16 < 19 < 25 = 5², so it is prime.",
+      "Test 23: not divisible by 2 or 3, and 4² = 16 < 23 < 25, so it is prime.",
+      "Test 47: not divisible by 2, 3 or 5, and 6² = 36 < 47 < 49 = 7², so one more test on 7 is needed — 47 is not a multiple of 7, so it is prime.",
+      "Test 39: 3 + 9 = 12 is a multiple of 3, so 39 = 3 × 13 and it is not prime.",
+      "Three of the four are prime.",
+      "Answer: D (3)."
+    ],
+    "credit": "AI-authored explanation of the diagonal reading and primality tests; the spiral was rebuilt from scratch to confirm every shaded entry and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Only test primes up to the square root.",
+    "tip": "For 47 you never need to try every number below it. Once a number's square passes the target, no larger factor can be hiding: if 47 were a product of two factors both above 7, the product would already exceed 49. Testing 2, 3, 5 and 7 is the whole job.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Counting the printed 7 as one of the four shaded numbers and reporting 4, or missing that 39 divides by 3 and reporting 4 as well.",
+    "reflection": "Look at the diagonal numbers closest to the centre in the printed grid: 1, 3, 5, 7, 9. What is the pattern in that little run, and does it continue out to the shaded squares?",
+    "alternative": "Fill the whole 7 × 7 grid outward and read the diagonal off the completed picture. The finished grid shows the four shaded entries immediately, and the primality checks are the same either way — the shortcut only saves the drawing.",
+    "reviewedAt": "2026-11-09"
+  },
+  "2023-5": {
+    "id": "2023-5",
+    "year": 2023,
+    "number": 5,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Tag and release",
+    "topic": "Rates & Speed · ratio and proportion",
+    "prompt": "A lake contains 250 trout along with a variety of other fish. A marine biologist catches and releases a sample of 180 fish, of which 30 turn out to be trout. Assuming the ratio of trout to total fish is the same in the sample and in the lake, how many fish are there in the lake?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 1250,
+        "label": "1250"
+      },
+      {
+        "letter": "B",
+        "value": 1500,
+        "label": "1500"
+      },
+      {
+        "letter": "C",
+        "value": 1750,
+        "label": "1750"
+      },
+      {
+        "letter": "D",
+        "value": 1800,
+        "label": "1800"
+      },
+      {
+        "letter": "E",
+        "value": 2000,
+        "label": "2000"
+      }
+    ],
+    "answer": 1500,
+    "answerLabel": "(B) 1500",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_5",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/5",
+    "hints": [
+      "Two groups of fish are described: the small sample and the whole lake. Only the sample has a known total, and only the lake has a known number of trout.",
+      "The sample gives a fraction, the lake gives a count of one ingredient, and the missing piece is the lake's total. Use the fraction to scale the trout count up.",
+      "In the sample, 30 out of 180 are trout, which simplifies to one sixth. The lake's 250 trout must therefore be one sixth of all its fish, so the total is six times 250."
+    ],
+    "method": "Reduce the sample to a fraction, then scale the known trout count up to the whole population.",
+    "score": 6,
+    "ratingReason": "The first real proportional-reasoning question of the paper, with a tidy fraction that rewards simplifying instead of long division.",
+    "solution": [
+      "The sample says 30 of 180 fish are trout.",
+      "Reduce that fraction: 30/180 = 1/6.",
+      "So trout are one sixth of all the fish, in the sample and in the lake alike.",
+      "The lake holds 250 trout, and those 250 are one sixth of its fish.",
+      "The total is 6 × 250 = 1500 fish.",
+      "Answer: B (1500)."
+    ],
+    "credit": "AI-authored explanation of the scaling argument; the fraction and the total were re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Simplify the sample before you scale it.",
+    "tip": "30 out of 180 looks awkward, but both numbers divide by 30, and one sixth is easy to think with. A ratio problem becomes quick the moment the fraction is in lowest terms, and painful if it is not.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Adding 250 trout to 180 sampled fish, or multiplying 250 by 5 after rounding 30/180 to one fifth, and landing on 1250.",
+    "reflection": "The biologist caught 180 fish and found 30 trout. If the sample had been only 60 fish with 10 trout, would the estimate of the lake's population change? Why or why not?",
+    "alternative": "Set it up as a proportion: trout over total, sample over lake. 30/180 = 250/x. Cross-multiplying gives 30x = 45,000, so x = 1500. The arithmetic is longer than simplifying first, but it shows the same relationship in one line.",
+    "reviewedAt": "2026-11-09"
+  },
 };

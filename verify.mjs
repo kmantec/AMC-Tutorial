@@ -1022,6 +1022,57 @@ for (const id of ['2025-16','2025-17','2025-18','2025-19','2025-20','2025-21','2
   assert.equal(recommendedVideos[id].length,1,'These segments were reviewed from the creator\'s timestamps and captions');
   assert.match(walkthroughVideos[id][0].segmentLabel,/^Problem \d+ · \d+:\d\d–\d+:\d\d$/);
 }
+// 2023 problems 1-5: statements, options and keys, checked against the 2023 AMC 8 key.
+const p2023_1 = problems['2023-1'];
+assert.equal(p2023_1.wording,'original');
+assert.equal(p2023_1.expression,'(8 × 4 + 2) − (8 + 4 × 2)');
+assert.deepEqual(p2023_1.options.map((option) => [option.letter,option.value]),[['A',0],['B',6],['C',10],['D',18],['E',24]]);
+assert.equal(p2023_1.answer,(8*4+2)-(8+4*2));
+const p2023_2 = problems['2023-2'];
+assert.equal(p2023_2.answer,'E');
+assert.equal(p2023_2.options.length,5);
+assert.equal(p2023_2.diagram,'./assets/diagram-2023-2.png');
+const p2023_3 = problems['2023-3'];
+assert.equal(p2023_3.answer,Math.round(36 - 0.7*18));
+assert.deepEqual(p2023_3.options.map((option) => option.value),[18,23,28,32,35]);
+const p2023_4 = problems['2023-4'];
+assert.equal(p2023_4.answer,3);
+assert.equal(p2023_4.diagram,'./assets/diagram-2023-4.png');
+// Rebuild the 7x7 spiral so the diagonal this problem is built on is never taken on trust.
+const spiral = Array.from({length:7},() => new Array(7).fill(0));
+{
+  let r = 3, c = 3, value = 1, step = 1, dir = 0;
+  spiral[r][c] = 1;
+  const moves = [[0,1],[-1,0],[0,-1],[1,0]];
+  while (value < 49) {
+    for (let twice = 0; twice < 2; twice += 1) {
+      for (let k = 0; k < step; k += 1) {
+        if (value >= 49) break;
+        r += moves[dir][0]; c += moves[dir][1]; value += 1; spiral[r][c] = value;
+      }
+      dir = (dir + 1) % 4;
+    }
+    step += 1;
+  }
+}
+assert.deepEqual(spiral[4],[41,20,7,8,9,10,27],'The rebuilt spiral must match the printed grid');
+const diagonal = [[2,0],[3,1],[5,3],[6,4]].map(([r,c]) => spiral[r][c]);
+assert.deepEqual(diagonal,[39,19,23,47],'The four shaded diagonal entries');
+const isPrime = (n) => n > 1 && Array.from({length: Math.max(0,Math.floor(Math.sqrt(n)) - 1)},(_,i) => i + 2).every((d) => n % d !== 0);
+assert.equal(diagonal.filter(isPrime).length,p2023_4.answer);
+const p2023_5 = problems['2023-5'];
+assert.equal(p2023_5.answer,6*250);
+assert.equal(p2023_5.options.filter((option) => option.value === 6*250).length,1);
+for (const id of ['2023-1','2023-2','2023-3','2023-4','2023-5']) {
+  assert.equal(recommendedVideos[id].length,1,'2023 problems have reviewed segments');
+  assert.equal(walkthroughVideos[id][0].id,'DBqko2xATxs');
+  assert.match(walkthroughVideos[id][0].reviewBasis,/captions/i,'The 2023 segments were timed from captions, not guessed');
+  assert.ok(coachGuides[id],'Missing coach guide: ' + id);
+}
+for (const [a,b] of [['2023-1','2023-2'],['2023-2','2023-3'],['2023-3','2023-4'],['2023-4','2023-5']]) {
+  assert.ok(walkthroughVideos[a][0].endSeconds <= walkthroughVideos[b][0].startSeconds,`${a} must end before ${b} starts`);
+}
+
 const p2024_1 = problems['2024-1'];
 assert.equal(p2024_1.year,2024);
 assert.equal(p2024_1.number,1);

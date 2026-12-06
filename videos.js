@@ -1566,6 +1566,76 @@ export const recommendedVideos = {
       "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2025_AMC_8_Problems/Problem_25"
     }
   ],
+  "2023-1": [{
+    "id": "DBqko2xATxs",
+    "title": "2023 AMC 8 Full Solutions",
+    "channel": "Interstigation",
+    "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=39s",
+    "startSeconds": 39,
+    "endSeconds": 68,
+    "segmentLabel": "Problem 1 · 0:39–1:08",
+    "reason": "The first segment of the full 2023 walkthrough. It reads the expression, settles each bracket, and answers 18.",
+    "reviewNote": "Hermes Agent recommendation: the segment boundaries were read from the video's own English captions, where each question opens with its number. The explanation is spoken and quick, with the working mostly described aloud rather than written out, so pause and redo each step yourself.",
+    "reviewBasis": "Video captions with per-question timestamps",
+    "reviewedAt": "2026-11-09",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_1"
+  }],
+  "2023-2": [{
+    "id": "DBqko2xATxs",
+    "title": "2023 AMC 8 Full Solutions",
+    "channel": "Interstigation",
+    "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=69s",
+    "startSeconds": 69,
+    "endSeconds": 149,
+    "segmentLabel": "Problem 2 · 1:09–2:29",
+    "reason": "Covers the paper-folding question. It tracks which corner of the packet becomes the centre of the sheet and eliminates the options that put the hole in the corners.",
+    "reviewNote": "Hermes Agent recommendation: the segment boundaries were read from the video's own English captions, where each question opens with its number. The explanation is spoken and quick, with the working mostly described aloud rather than written out, so pause and redo each step yourself.",
+    "reviewBasis": "Video captions with per-question timestamps",
+    "reviewedAt": "2026-11-09",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_2"
+  }],
+  "2023-3": [{
+    "id": "DBqko2xATxs",
+    "title": "2023 AMC 8 Full Solutions",
+    "channel": "Interstigation",
+    "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=152s",
+    "startSeconds": 152,
+    "endSeconds": 234,
+    "segmentLabel": "Problem 3 · 2:32–3:54",
+    "reason": "Substitutes 36 and 18 into the wind-chill formula and checks the result against the choices.",
+    "reviewNote": "Hermes Agent recommendation: the segment boundaries were read from the video's own English captions, where each question opens with its number. The explanation is spoken and quick, with the working mostly described aloud rather than written out, so pause and redo each step yourself.",
+    "reviewBasis": "Video captions with per-question timestamps",
+    "reviewedAt": "2026-11-09",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_3"
+  }],
+  "2023-4": [{
+    "id": "DBqko2xATxs",
+    "title": "2023 AMC 8 Full Solutions",
+    "channel": "Interstigation",
+    "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=236s",
+    "startSeconds": 236,
+    "endSeconds": 346,
+    "segmentLabel": "Problem 4 · 3:56–5:46",
+    "reason": "Fills the spiral and checks the four diagonal entries for primality, including the composite that looks prime at a glance.",
+    "reviewNote": "Hermes Agent recommendation: the segment boundaries were read from the video's own English captions, where each question opens with its number. The explanation is spoken and quick, with the working mostly described aloud rather than written out, so pause and redo each step yourself.",
+    "reviewBasis": "Video captions with per-question timestamps",
+    "reviewedAt": "2026-11-09",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_4"
+  }],
+  "2023-5": [{
+    "id": "DBqko2xATxs",
+    "title": "2023 AMC 8 Full Solutions",
+    "channel": "Interstigation",
+    "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=346s",
+    "startSeconds": 346,
+    "endSeconds": 438,
+    "segmentLabel": "Problem 5 · 5:46–7:18",
+    "reason": "Reduces the sample to one sixth and scales 250 trout up to 1500 fish.",
+    "reviewNote": "Hermes Agent recommendation: the segment boundaries were read from the video's own English captions, where each question opens with its number. The explanation is spoken and quick, with the working mostly described aloud rather than written out, so pause and redo each step yourself.",
+    "reviewBasis": "Video captions with per-question timestamps",
+    "reviewedAt": "2026-11-09",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_5"
+  }],
   "2024-1": [
     {
       "id": "ktzijuZtDas",

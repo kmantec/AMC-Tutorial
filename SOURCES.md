@@ -87,3 +87,20 @@ A, D, E, E, C, C, B, B, B, E, D, B, D, D, C, B, B, C, C, D, C, A, D, C, E
 
 Keys for 2025, 2024, 2020 and 2019 were verified when those years were completed;
 their problems are in `problems.js` and pass `verify.mjs`.
+
+## 2023 paper
+
+Problems 1-5 were taken from the Po-Shen Loh LIVE past-contest pages, because the
+matching AoPS wiki pages returned 403 or dropped most of their content on the day
+they were fetched. Both sites print the same official MAA wording.
+
+- Wording: Po-Shen Loh LIVE, `live.poshenloh.com/past-contests/amc8/2023/problem/1` to `/5`
+- Cross-check: `artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_N`
+- Answer key, problems 1-5: D, E, B, D, B
+- Figures: the original SVGs from the Loh pages (`problem/2` statement, `2a`-`2e`
+  answer choices, `problem/4` grid), rasterised locally. No figure was redrawn by hand.
+- Problem 2 carries a single composite image: the statement strip above the five
+  labelled answer choices, because both the question and every option are pictures.
+- Walkthrough video: `DBqko2xATxs` ("2023 AMC 8 Full Solutions", Interstigation).
+  Segment boundaries were read from the video's own captions, which announce each
+  question number.

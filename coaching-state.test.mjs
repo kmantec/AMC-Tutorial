@@ -177,6 +177,34 @@ assert.equal(coachGuides['2024-19'].similar.answer,5);
 assert.equal(coachGuides['2024-19'].similar.reflection.options.find((option) => option.correct).id,'true');
 assert.equal(coachGuides['2024-20'].similar.answer,8);
 assert.equal(coachGuides['2024-20'].similar.reflection.options.find((option) => option.correct).id,'true');
+// 2023 problems 1-5: two checks each, a labelled adaptation, and one correct reflection option.
+const grid23 = [
+  [37,36,35,34,33,32,31],
+  [38,17,16,15,14,13,30],
+  [39,18,5,4,3,12,29],
+  [40,19,6,1,2,11,28],
+  [41,20,7,8,9,10,27],
+  [42,21,22,23,24,25,26],
+  [43,44,45,46,47,48,49],
+];
+const isPrime23 = (n) => n > 1 && [2,3,5,7].every((d) => n === d || n % d !== 0);
+// 2023-1 adapted: (9 × 3 + 4) − (9 + 3 × 4), recomputed rather than trusted.
+assert.equal((9*3+4)-(9+3*4),coachGuides['2023-1'].similar.answer);
+assert.equal(coachGuides['2023-1'].similar.reflection.options.find((option) => option.correct).id,'false');
+// 2023-2 adapted: one fold, cut on the folded edge -> two mirrored holes.
+assert.equal(coachGuides['2023-2'].similar.answer,'A');
+assert.equal(coachGuides['2023-2'].similar.reflection.options.find((option) => option.correct).id,'true');
+// 2023-3 adapted: W = 50 − 0.7 × 20.
+assert.equal(50-0.7*20,coachGuides['2023-3'].similar.answer);
+assert.equal(coachGuides['2023-3'].similar.reflection.options.find((option) => option.correct).id,'true');
+// 2023-4 adapted: the anti-diagonal's shaded squares are 43, 21, 13 and 31.
+assert.deepEqual([grid23[6][0],grid23[5][1],grid23[1][5],grid23[0][6]],[43,21,13,31]);
+assert.equal([43,21,13,31].filter(isPrime23).length,coachGuides['2023-4'].similar.answer);
+assert.equal(coachGuides['2023-4'].similar.reflection.options.find((option) => option.correct).id,'false');
+// 2023-5 adapted: 20/150 = 2/15, so 400 carp means 3000 fish.
+assert.equal(400/(20/150),coachGuides['2023-5'].similar.answer);
+assert.equal(coachGuides['2023-5'].similar.reflection.options.find((option) => option.correct).id,'false');
+
 const attempt = newAttempt();
 attempt.coached = true;
 assert.equal(gradeAnswer(problems['2026-1'],attempt,18).independent,false);
