@@ -14,6 +14,13 @@ const YEARS = [2026, 2025, 2024, 2023, 2022, 2020, 2019];
 const ids = Object.keys(problems);
 const $ = (selector) => document.querySelector(selector);
 const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+// A fraction typed as a/b reads badly inside a maths line, so stack it. The
+// replacement works on already-escaped text and keeps a spoken label, so a
+// screen reader hears "3 over 4" rather than the two digits side by side.
+const FRACTION = /(\d+)\s*\/\s*(\d+)/g;
+const mathLine = (text) => '<span class="math-line">' + escape(text).replace(FRACTION,
+  '<span class="frac" role="math" aria-label="$1 over $2"><span class="frac-n">$1</span><span class="frac-d">$2</span></span>') + '</span>';
+
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
 const source = (year) => 'https://artofproblemsolving.com/wiki/index.php?title=' + year + '_AMC_8';
 const attempts = new Map();
@@ -188,7 +195,7 @@ function renderProblem() {
   $('#problem-prompt').innerHTML = '<strong class="exam-number">' + p.number + '.</strong> ' + escape(p.prompt);
   $('#wording-note').hidden = p.wording !== 'restated';
   $('#problem-data').className = p.expression ? 'practice-expression' : 'problem-data';
-  if (p.expression) $('#problem-data').innerHTML = '<span class="math-line">' + escape(p.expression) + '</span>';
+  if (p.expression) $('#problem-data').innerHTML = mathLine(p.expression);
   else if (p.matrix) $('#problem-data').innerHTML = '<table class="number-array" aria-label="Number array, 5 rows and 7 columns"><tbody>' + p.matrix.map((row) => '<tr>' + row.map((value) => '<td>' + value + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   else if (p.diagram) $('#problem-data').innerHTML = '<figure class="problem-figure-wrap"><img src="' + escape(p.diagram) + '" alt="Diagram for problem" class="problem-figure" tabindex="0" role="button" aria-label="Enlarge or shrink the diagram"><figcaption class="figure-hint">Tap the figure to switch between half and full width.</figcaption></figure>';
   else $('#problem-data').innerHTML = p.facts?.length ? '<ol class="shape-facts" type="I">' + p.facts.map((fact) => '<li>' + escape(fact) + '</li>').join('') + '</ol>' : '';
@@ -511,7 +518,7 @@ function showCoachFeedback(selector, result) {
   node.classList.toggle('correct-choice',Boolean(result?.correct));
 }
 function renderMathData(p) {
-  if (p.expression) return '<div class="practice-expression"><span class="math-line">' + escape(p.expression) + '</span></div>';
+  if (p.expression) return '<div class="practice-expression">' + mathLine(p.expression) + '</div>';
   if (p.matrix) return '<table class="number-array" aria-label="Number array, ' + p.matrix.length + ' rows and ' + p.matrix[0].length + ' columns"><tbody>' + p.matrix.map((row) => '<tr>' + row.map((value) => '<td>' + value + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   return p.facts?.length ? '<ol class="shape-facts" type="I">' + p.facts.map((fact) => '<li>' + escape(fact) + '</li>').join('') + '</ol>' : '';
 }

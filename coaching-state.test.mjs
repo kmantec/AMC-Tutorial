@@ -18,7 +18,8 @@ for (const [id,g] of Object.entries(coachGuides)) {
   assert.equal(g.similar.sourceProblem,id);
   assert.equal(g.similar.sourceUrl,problems[id].sourceUrl);
   assert.match(g.similar.label,/not an official AMC question/);
-  assert.equal(g.similar.options.length,2);
+  assert.ok(g.similar.options.length>=2 && g.similar.options.length<=5,id + ' adaptation offers 2 to 5 choices');
+  assert.equal(new Set(g.similar.options.map((option) => option.value)).size,g.similar.options.length,id + ' choices must be distinct');
   assert.ok(g.similar.options.some((option) => option.value === g.similar.answer));
   assert.ok(!Object.hasOwn(problems,g.similar.id));
   adaptationIds.add(g.similar.id);

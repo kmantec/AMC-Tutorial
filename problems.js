@@ -6764,4 +6764,360 @@ export const problems = {
     "alternative": "Set it up as a proportion: trout over total, sample over lake. 30/180 = 250/x. Cross-multiplying gives 30x = 45,000, so x = 1500. The arithmetic is longer than simplifying first, but it shows the same relationship in one line.",
     "reviewedAt": "2026-11-09"
   },
+  "2023-6": {
+    "id": "2023-6",
+    "year": 2023,
+    "number": 6,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Four digits, two powers",
+    "topic": "Number Theory · exponents",
+    "prompt": "The digits 2, 0, 2, and 3 are placed in the expression below, one digit per box. What is the maximum possible value of the expression?",
+    "wording": "original",
+    "expression": "□^□ × □^□",
+    "diagram": "./assets/diagram-2023-6.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "C",
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "letter": "D",
+        "value": 16,
+        "label": "16"
+      },
+      {
+        "letter": "E",
+        "value": 18,
+        "label": "18"
+      }
+    ],
+    "answer": 9,
+    "answerLabel": "(C) 9",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_6",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/6",
+    "hints": [
+      "The four digits have to be shared between two powers multiplied together, and one of them is a digit that behaves very differently from the rest depending on where it lands.",
+      "A zero in the base wipes its whole factor out, but a zero in an exponent turns its factor into 1 — so the zero's position is the real decision, not which 2 goes where.",
+      "Put 0 as an exponent and one factor becomes 1. The remaining digits are 2, 2 and 3, and the larger arrangement of the second factor is 3² = 9, so 2⁰ × 3² = 1 × 9 = 9."
+    ],
+    "method": "Place the zero as an exponent so one factor collapses to 1, then put the largest digit in the base and the next-largest as its exponent.",
+    "score": 5,
+    "ratingReason": "Needs one structural insight about zero in a base versus zero in an exponent; the arithmetic afterwards is trivial, so the whole question is that single decision.",
+    "solution": [
+      "The expression is (first base)^(first exponent) × (second base)^(second exponent), with the digits 2, 0, 2, 3 used once each.",
+      "Zero as a base makes its entire factor zero, and zero times anything is zero, so zero must not be a base.",
+      "Zero as an exponent makes its factor 1, because any nonzero number to the power 0 is 1. That is the only way to use the 0 without destroying the product.",
+      "Two digits are left for the second factor: the 2 and the 3. The arrangement 3² = 9 beats 2³ = 8.",
+      "The product is 2⁰ × 3² = 1 × 9 = 9.",
+      "Answer: C (9)."
+    ],
+    "credit": "AI-authored explanation of the zero-in-the-exponent insight; the value was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Ask where the awkward digit hurts least.",
+    "tip": "When one of the digits is 0 or 1, do not place it by habit — place it where it costs the least. A 0 in a base kills the whole product; a 0 in an exponent merely turns that factor into 1, which is the smallest possible loss. The same reasoning says a 1 should never be an exponent if a bigger digit could sit there instead.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Putting the 0 in a base, often the first box read left to right, which makes the whole expression 0 and is offered as choice A.",
+    "reflection": "You used the 0 as an exponent and got 9. What if the digits were 2, 0, 2 and 4 instead — would 0 still be the best exponent, and what is the new maximum?",
+    "alternative": "List the arrangements rather than reason about them. With 0 forced into an exponent, the two-digit factor can only be 2³ = 8 or 3² = 9, and the other factor is 1 either way. Two cases, one comparison, and the answer is the larger.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-7": {
+    "id": "2023-7",
+    "year": 2023,
+    "number": 7,
+    "suggestedPace": "2 min",
+    "title": "Two lines, one corner",
+    "topic": "Geometry · coordinate geometry",
+    "prompt": "A rectangle, with sides parallel to the x-axis and y-axis, has opposite vertices located at (15, 3) and (16, 5). A line is drawn through points A(0, 0) and B(3, 1). Another line is drawn through points C(0, 10) and D(2, 9). How many points on the rectangle lie on at least one of the two lines?",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-7.png",
+    "facts": [
+      "Rectangle corners: (15, 3), (16, 3), (16, 5), (15, 5)",
+      "Line 1 through (0, 0) and (3, 1)",
+      "Line 2 through (0, 10) and (2, 9)"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "C",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "D",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "E",
+        "value": 4,
+        "label": "4"
+      }
+    ],
+    "answer": 1,
+    "answerLabel": "(B) 1",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_7",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/7",
+    "hints": [
+      "The rectangle is a tiny window far out on the right of the grid, and each line only has to be checked at the two x-values that window spans.",
+      "Each line has a steady slope, so within that narrow window the line sweeps between its values at x = 15 and x = 16 — if both of those sit outside the rectangle's height, the line misses it entirely.",
+      "The first line is y = x/3, which reaches (15, 5) exactly at the top-left corner and is below 3 for every x under 9. The second is y = 10 − x/2, which is 5 at x = 10 and has already dropped below 3 by x = 14. Only the corner (15, 5) qualifies."
+    ],
+    "method": "Write both lines as y = mx + b, then test only the two x-values bounding the rectangle.",
+    "score": 6,
+    "ratingReason": "Requires turning two pairs of points into equations and then reasoning about a narrow interval rather than plotting the whole grid; the arithmetic is easy once the window idea is in place.",
+    "solution": [
+      "The rectangle spans 15 ≤ x ≤ 16 and 3 ≤ y ≤ 5, so only points with those coordinates are on it.",
+      "Line 1 passes through (0, 0) and (3, 1), so its slope is 1/3 and its equation is y = x/3.",
+      "At x = 15 that line is at y = 5, the top-left corner of the rectangle. For every x below 15 it is below 3, and for every x above 15 it is above 5, so the corner is its only contact.",
+      "Line 2 passes through (0, 10) and (2, 9), so its slope is −1/2 and its equation is y = 10 − x/2.",
+      "At x = 15 that line is at 10 − 7.5 = 2.5, already below the rectangle, and it is lower still at x = 16, so it never enters the window.",
+      "The corner (15, 5) lies on Line 1 and on the rectangle, and nothing else does.",
+      "Answer: B (1)."
+    ],
+    "credit": "AI-authored explanation of the interval test; the equations and the single point were re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Test the edges, not the middle.",
+    "tip": "A straight line can only enter a rectangle by crossing its boundary, so you never need to check interior points. Work out the line's height at the left edge and at the right edge of the rectangle: if both are above the top, or both below the bottom, the line misses. If one is inside, the line is in the rectangle somewhere — then decide whether it enters at a corner or crosses two edges.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Reading the picture and counting grid crossings by eye, which picks up the grey grid lines and the axes as if they were the drawn lines.",
+    "reflection": "Line 1 touches the rectangle at exactly one point and Line 2 at none. If you moved the rectangle one unit left, to x from 14 to 15, would Line 2 start hitting it? Explain using the height of Line 2 at those edges.",
+    "alternative": "Work with the reciprocal idea. Line 1 climbs 1 unit for every 3 across, so to rise from y = 3 to y = 5 it needs 6 units across, from x = 9 to x = 15 — arriving exactly at the corner. Line 2 drops 1 unit for every 2 across, so from y = 5 at x = 0 it reaches y = 3 at x = 4 and keeps falling; by x = 15 it is far below.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-8": {
+    "id": "2023-8",
+    "year": 2023,
+    "number": 8,
+    "suggestedPace": "2 min",
+    "title": "Fill in the ping pong record",
+    "topic": "Logic · parity and deduction",
+    "prompt": "Lola, Lolo, Tiya, and Tiyo participated in a ping pong tournament. Each player competed against each of the other three players exactly twice. Shown below are the win-loss records for the players. The numbers 1 and 0 represent a win or loss, respectively. For example, Lola won five matches and lost the fourth match. What was Tiyo's win-loss record?",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-8.png",
+    "facts": [
+      "Four players, each pair plays exactly twice — six rounds of two matches",
+      "Each column is one round, listing that round's result for Lola, Lolo, Tiya, Tiyo",
+      "Lola 111011, Lolo 101010, Tiya 010100, Tiyo ??????"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": "000101",
+        "label": "000101"
+      },
+      {
+        "letter": "B",
+        "value": "001001",
+        "label": "001001"
+      },
+      {
+        "letter": "C",
+        "value": "010000",
+        "label": "010000"
+      },
+      {
+        "letter": "D",
+        "value": "010101",
+        "label": "010101"
+      },
+      {
+        "letter": "E",
+        "value": "011000",
+        "label": "011000"
+      }
+    ],
+    "answer": "000101",
+    "answerLabel": "(A) 000101",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_8",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/8",
+    "hints": [
+      "The table is organised by round in the columns, not by player in the rows, and every round contains two matches — so something is fixed about each column before any question about Tiyo.",
+      "In any single round, the two matches produce exactly two wins and two losses, so each column must hold exactly two 1s and two 0s.",
+      "Column by column, the three known results are 101, 010, 101, 110, 100, 001. The columns with only one 1 are the second (010), the fifth (100) and the sixth (001), so Tiyo gets the missing 1 in exactly those three places: 010011."
+    ],
+    "method": "Use the per-round constraint: every column holds exactly two wins, so Tiyo's entry is forced wherever the other three already supply one.",
+    "score": 6,
+    "ratingReason": "The arithmetic is nothing; the difficulty is reading the table's orientation correctly and finding the invariant that makes each column solvable without knowing who played whom.",
+    "solution": [
+      "Each round contains two matches, and every match gives one player a win and the other a loss.",
+      "So each column of the table must contain exactly two 1s and exactly two 0s.",
+      "Column 1 has 1, 0, 1 from the three known players — already two wins, so Tiyo's entry is 0.",
+      "Column 2 has 0, 1, 0 — only one win so far, so Tiyo's entry is 1.",
+      "Column 3 has 1, 0, 1 — two wins, so 0.",
+      "Column 4 has 1, 1, 0 — two wins, so 0.",
+      "Column 5 has 1, 0, 0 — one win, so 1.",
+      "Column 6 has 0, 0, 1 — one win, so 1.",
+      "Tiyo's record reads 010011, which is choice A.",
+      "Answer: A (010011)."
+    ],
+    "credit": "AI-authored explanation built on the per-round win/loss count; the record was re-derived column by column and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Read a table the way it was written.",
+    "tip": "The trap is assuming each row is a player's list of opponents in order. It is not — each column is one round, which is why the question says Lola lost the fourth match rather than the fourth opponent. Once you see columns as rounds, the whole table becomes six independent two-out-of-four problems.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Treating each row as a full round-robin in order and trying to match players to opponents, which stalls because the table never records who played whom.",
+    "reflection": "Tiyo's record has three wins. Without filling any other cell, can you say how many matches Tiyo lost, and why?",
+    "alternative": "Start from the totals instead of the columns. Six rounds mean 12 matches, so the four records together must contain exactly 12 ones. The three known rows contain 4 + 3 + 2 = 9, leaving 3 ones for Tiyo — which immediately eliminates every choice except A and E, and A is the only six-digit string with three ones that also fits column by column.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-9": {
+    "id": "2023-9",
+    "year": 2023,
+    "number": 9,
+    "suggestedPace": "2 min",
+    "title": "Time spent in the band",
+    "topic": "Data · graph interpretation",
+    "prompt": "Malaika is skiing on a mountain. The graph below shows her elevation, in meters, above the base of the mountain as she skis along a trail. In total, how many seconds does she spend at an elevation between 4 and 7 meters?",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-9.png",
+    "facts": [
+      "Horizontal axis: time in seconds",
+      "Vertical axis: elevation in meters above the base",
+      "The band of interest is 4 to 7 meters"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "letter": "B",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "C",
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "letter": "D",
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "letter": "E",
+        "value": 14,
+        "label": "14"
+      }
+    ],
+    "answer": 8,
+    "answerLabel": "(B) 8",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_9",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/9",
+    "hints": [
+      "The question asks for time, not distance or height, so the answer comes from the horizontal axis only — and the trail dips in and out of the band more than once.",
+      "Draw the two horizontal levels 4 and 7 across the graph and shade the stretches of the curve that lie between them; the total is the sum of those stretches, not one long stretch.",
+      "The curve crosses the two levels at 2, 4, 6, 10, 12 and 14 seconds. Between 4 and 7 it travels 2 → 4 (2 seconds), 6 → 10 (4 seconds) and 12 → 14 (2 seconds), while the stretch from 10 to 12 sits above 7 and is outside the band. Those three stretches give 2 + 4 + 2 = 8."
+    ],
+    "method": "Shade the stretches of the curve lying between the two levels, read each stretch's start and end time off the horizontal axis, and add the durations.",
+    "score": 6,
+    "ratingReason": "Reading a piecewise graph correctly is the whole task, and the trap is treating the visit to the band as a single interval when the trail leaves and re-enters it.",
+    "solution": [
+      "The band is the horizontal strip between elevation 4 and elevation 7, so mark those two levels across the graph.",
+      "The curve crosses 7 on the way up at t = 2 s and drops below 4 after t = 4 s. That stretch lasts 4 − 2 = 2 seconds.",
+      "She climbs back above 4 at t = 6 s and reaches 7 again at t = 10 s, so the next stretch lasts 10 − 6 = 4 seconds.",
+      "She stays above 7 from t = 10 s until t = 12 s, which is outside the band and is not counted.",
+      "She drops back into the band at t = 12 s and leaves it below 4 at t = 14 s, adding 14 − 12 = 2 seconds.",
+      "The total time in the band is 2 + 4 + 2 = 8 seconds.",
+      "Answer: B (8)."
+    ],
+    "credit": "AI-authored explanation of the interval reading; the crossings were measured off the printed graph and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Between means the strip, not the peaks.",
+    "tip": "The band is a horizontal strip, so time above 7 does not count even though it is close by. Shade the strip first and then read where the curve is inside it. Counting the peaks — the time above 7 — is what produces 14, and counting from the first entry to the last exit is what produces 12.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Treating the whole visit as one interval from first entry to last exit, which adds up to 12 seconds and ignores the dip below 4 in between.",
+    "reflection": "The graph shows her above 7 for part of the trail. If the question had asked for time above 5 instead of between 4 and 7, would the answer be larger or smaller, and why?",
+    "alternative": "Total the time outside the band and subtract from the length of the whole trail. She is above 7 for 10 s to 12 s, which is 2 seconds, and below 4 from 0 s to 2 s and from 14 s to the end. That subtraction reaches the same 8 seconds, and it is the safer route when the curve hovers near a boundary.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-10": {
+    "id": "2023-10",
+    "year": 2023,
+    "number": 10,
+    "suggestedPace": "1 min 30 sec",
+    "title": "The pie and the animals",
+    "topic": "Number · fractions",
+    "prompt": "Harold made a plum pie to take on a picnic. He was able to eat only 1/4 of the pie, and he left the rest for his friends. A moose came by and ate 1/3 of what Harold left behind. After that, a porcupine ate 1/3 of what the moose left behind. How much of the original pie still remained after the porcupine left?",
+    "wording": "original",
+    "expression": "1 − 1/4, then × 2/3, then × 2/3",
+    "options": [
+      {
+        "letter": "A",
+        "value": "1/12",
+        "label": "1/12"
+      },
+      {
+        "letter": "B",
+        "value": "1/6",
+        "label": "1/6"
+      },
+      {
+        "letter": "C",
+        "value": "1/4",
+        "label": "1/4"
+      },
+      {
+        "letter": "D",
+        "value": "1/3",
+        "label": "1/3"
+      },
+      {
+        "letter": "E",
+        "value": "5/12",
+        "label": "5/12"
+      }
+    ],
+    "answer": "1/3",
+    "answerLabel": "(D) 1/3",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_10",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/10",
+    "hints": [
+      "Each animal eats a share of what is in front of it at that moment, not a share of the original pie, so the fractions cannot simply be added together.",
+      "Track one number as you go: how much of the pie is still there. Eating a third leaves two thirds, so each animal multiplies what is left by 2/3.",
+      "Harold leaves 3/4. The moose leaves 3/4 × 2/3 = 1/2, and the porcupine leaves 1/2 × 2/3 = 1/3 of the original pie."
+    ],
+    "method": "Follow the remaining amount: subtract Harold's quarter, then multiply by 2/3 twice.",
+    "score": 5,
+    "ratingReason": "The trap is adding the fractions as though each animal ate a share of the whole pie; the fix is a single reframing to 'what fraction is left'.",
+    "solution": [
+      "Harold eats 1/4 of the pie, so 1 − 1/4 = 3/4 of the pie is left for his friends.",
+      "The moose eats 1/3 of what it finds, so 2/3 of 3/4 survives: 3/4 × 2/3 = 1/2.",
+      "The porcupine eats 1/3 of what it finds, so 2/3 of 1/2 survives: 1/2 × 2/3 = 1/3.",
+      "The fraction of the original pie still there is 1/3, which is choice D.",
+      "Answer: D (1/3)."
+    ],
+    "credit": "AI-authored explanation of the successive-fraction method; the value was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Successive fractions multiply, they do not add.",
+    "tip": "When a share is taken of what remains, multiply by the fraction that stays. Harold leaves 3/4, and each animal leaves 2/3 of what it found, so the pie ends at 3/4 × 2/3 × 2/3 = 3/4 × 4/9 = 1/3. Adding the eaten shares instead — 1/4 + 1/3 + 1/3 = 11/12 — is the giveaway that addition is the wrong move: each animal's share is measured against a smaller and smaller pie.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Computing 1/4 + 1/3 + 1/3 and subtracting that total from 1, which treats each animal as eating a share of the original pie.",
+    "reflection": "If a second moose came and ate a third of what the porcupine left, would the pie ever run out completely? Explain using the multiplying pattern.",
+    "alternative": "Draw the pie and shade it three times. Harold's quarter comes off the whole; the moose's third comes off the remaining three quarters, which is a quarter of the original; the porcupine's third comes off the remaining half, which is a sixth. Remaining pie: 1 − 1/4 − 1/4 − 1/6 = 1/3.",
+    "reviewedAt": "2026-12-06"
+  },
 };

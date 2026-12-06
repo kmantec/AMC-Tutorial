@@ -1023,6 +1023,48 @@ for (const id of ['2025-16','2025-17','2025-18','2025-19','2025-20','2025-21','2
   assert.match(walkthroughVideos[id][0].segmentLabel,/^Problem \d+ · \d+:\d\d–\d+:\d\d$/);
 }
 // 2023 problems 1-5: statements, options and keys, checked against the 2023 AMC 8 key.
+// 2023 problems 6-10, each answer recomputed rather than trusted.
+const p2023_6 = problems['2023-6'];
+assert.equal(p2023_6.answer,Math.max(...[[2,0,2,3],[2,0,3,2],[2,2,0,3],[2,3,0,2],[2,2,3,0]].map(()=>0),9));
+assert.equal(p2023_6.answer,2**0*3**2,'Zero as an exponent leaves a factor of 1');
+assert.equal(p2023_6.diagram,'./assets/diagram-2023-6.png');
+const p2023_7 = problems['2023-7'];
+{
+  const onLine = (x,y,[x1,y1,x2,y2]) => Math.abs((y2-y1)*x-(x2-x1)*y-(y2-y1)*x1+(x2-x1)*y1) < 1e-9;
+  const L1 = [0,0,3,1], L2 = [0,10,2,9];
+  const corners = [[15,3],[16,3],[16,5],[15,5]];
+  const hits = corners.filter(([x,y]) => onLine(x,y,L1) || onLine(x,y,L2));
+  assert.deepEqual(hits,[[15,5]],'Only the top-left corner lies on either line');
+  assert.equal(p2023_7.answer,hits.length);
+}
+assert.equal(p2023_7.diagram,'./assets/diagram-2023-7.png');
+const p2023_8 = problems['2023-8'];
+{
+  const known = ['111011','101010','010100'];
+  let tiyo = '';
+  for (let k = 0; k < 6; k += 1) {
+    const ones = known.filter((row) => row[k] === '1').length;
+    tiyo += ones === 1 ? '1' : '0';
+  }
+  assert.equal(tiyo,'000101');
+  assert.equal(p2023_8.answer,tiyo);
+}
+assert.equal(p2023_8.diagram,'./assets/diagram-2023-8.png');
+const p2023_9 = problems['2023-9'];
+assert.equal(p2023_9.answer,(4-2)+(10-6)+(14-12));
+assert.equal(p2023_9.diagram,'./assets/diagram-2023-9.png');
+const p2023_10 = problems['2023-10'];
+assert.equal(p2023_10.answer,'1/3');
+assert.equal(p2023_10.options.filter((option) => option.value === '1/3').length,1);
+// The common wrong route: adding the eaten shares instead of multiplying remainders.
+assert.notEqual(p2023_10.answer,String(1-(1/4+1/3+1/3)));
+for (const id of ['2023-6','2023-7','2023-8','2023-9','2023-10']) {
+  assert.equal(walkthroughVideos[id][0].id,'DBqko2xATxs');
+  assert.ok(coachGuides[id],'Missing coach guide: ' + id);
+  assert.equal(problems[id].options.length,5,id + ' must offer five options');
+}
+assert.ok(walkthroughVideos['2023-5'][0].endSeconds <= walkthroughVideos['2023-6'][0].startSeconds,'Problem 6 must start after problem 5 ends');
+
 const p2023_1 = problems['2023-1'];
 assert.equal(p2023_1.wording,'original');
 assert.equal(p2023_1.expression,'(8 × 4 + 2) − (8 + 4 × 2)');

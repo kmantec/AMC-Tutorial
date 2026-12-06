@@ -1,3 +1,21 @@
+## 2026-12-06 — 2023 problems 6-10, and fractions that read as fractions
+
+Added the next five 2023 AMC 8 problems (6-10) with figures taken from the source
+page's own SVGs, coach guides, and caption-timed walkthrough segments. Answers
+were recomputed inside `verify.mjs`: 9, 1, 010011, 8 and 1/3.
+
+- **Problem 6** ships its printed expression as a figure, because the expression
+  is four empty boxes the learner fills; a text approximation would have changed
+  the question. **Problem 7, 8 and 9** use the coordinate figure, the win-loss
+  table and the elevation graph respectively.
+- **`mathLine()` in `app.js`** now stacks any `a/b` in an `expression` as a real
+  fraction, with a spoken `aria-label`. Problem 10's working had been rendering as
+  `1 - 1/4, then x 2/3`, which is hard to read as maths. The problem prose and the
+  answer choices still show `1/4`, because those are quoted wording.
+- **`coaching-state.test.mjs` no longer pins adaptations at two choices.** It now
+  accepts two to five, requires them to be distinct, and still requires exactly
+  one correct reflection option. The `2023-6` adaptation needs four.
+
 # Change history
 
 ## 2026-11-04 — 2026 AMC 8 Problems 21–25 (Hermes Agent) — 2026 complete

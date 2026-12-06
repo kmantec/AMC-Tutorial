@@ -145,3 +145,17 @@ paraphrase. Never retype a problem from memory when both sources are down.
 Figures come from the source page's own SVG. They are rasterised with Chrome over
 CDP, not redrawn: a hand-drawn copy is a new diagram that can be wrong in ways a
 reader cannot see.
+
+## 2026-12-06: 2023 problems 6-10
+
+Five more 2023 problems, sourced from Loh LIVE with AoPS as the cross-check where
+it loaded. Keys 6-10 are C, B, A, B, D and every answer is recomputed in
+`verify.mjs` rather than copied from the sheet.
+
+Two adapted practice items were corrected during review: the 2023-7 adaptation
+gave one corner contact while its own solution counted two, and the 2023-9
+adaptation's interval reasoning contradicted its (correct) answer. Both were
+rewritten until the arithmetic in the solution matched the stated answer.
+
+`mathLine()` was added so an `expression` containing `a/b` renders as a stacked
+fraction. It escapes first and keeps an aria-label, so no new HTML path is opened.

@@ -9031,4 +9031,516 @@ export const coachGuides = {
       "credit": "Changed-number practice and coaching authored by Hermes Agent, using the same proportion."
     }
   },
+  "2023-6": {
+    "intro": "One of these four digits behaves very differently from the others depending on which box it lands in. Work out where it hurts least before you write anything down.",
+    "checks": [
+      {
+        "id": "check-6a",
+        "prompt": "Why can the digit 0 not be used as a base here?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because any factor with base 0 is 0, and the whole product becomes 0.",
+            "correct": true,
+            "feedback": "Exactly. 0 to any positive power is 0, and multiplying by that wipes out the other factor too, so a base of 0 can never give the maximum."
+          },
+          {
+            "id": "b",
+            "label": "Because a base of 0 is not allowed in exponential notation.",
+            "correct": false,
+            "feedback": "It is allowed — 0 to a positive power is perfectly well defined. The problem is the value it produces, not the notation."
+          }
+        ]
+      },
+      {
+        "id": "check-6b",
+        "prompt": "Once 0 is used as an exponent, why is the second factor 3² rather than 2³?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because the two leftover digits are 2 and 3, and 3² = 9 is larger than 2³ = 8.",
+            "correct": true,
+            "feedback": "Yes. For a fixed pair of digits, the larger number belongs in the base when the exponent is at least 2, so 3² beats 2³."
+          },
+          {
+            "id": "b",
+            "label": "Because the digits must stay in the order they were given.",
+            "correct": false,
+            "feedback": "The problem lets you place the digits anywhere. The order is a choice, and the choice that maximises the product is 3²."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-6-a",
+      "sourceProblem": "2023-6",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "The digits 1, 2, 3, and 4 are placed in the expression below, one digit per box. What is the maximum possible value of the expression?",
+      "expression": "□^□ × □^□",
+      "options": [
+        {
+          "letter": "A",
+          "value": 128,
+          "label": "128"
+        },
+        {
+          "letter": "B",
+          "value": 162,
+          "label": "162"
+        },
+        {
+          "letter": "C",
+          "value": 256,
+          "label": "256"
+        },
+        {
+          "letter": "D",
+          "value": 64,
+          "label": "64"
+        }
+      ],
+      "answer": 162,
+      "answerLabel": "(B) 162",
+      "solution": [
+        "With the digits 1, 2, 3 and 4 the awkward digit is the 1, because a power of 1 leaves its base unchanged and so wastes whichever digit it is paired with.",
+        "So the 1 belongs in a base, where it still lets the exponent do work — but then the other factor can only use two of 2, 3, 4, and 1² × 4³ = 64 is the best of those.",
+        "The stronger plan is to spend the 1 as an exponent on the smaller of the two remaining digits, keeping the big digit available as a base with a big exponent.",
+        "That gives 2¹ × 3⁴ = 2 × 81 = 162.",
+        "Check the near rivals: 4³ × 2¹ = 128, 3¹ × 4² = 48, 4² × 3¹ = 48, and 1² × 4³ = 64 — all below 162.",
+        "The maximum value is 162."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-6-a",
+        "prompt": "In this version the biggest digit 4 belongs in an exponent rather than in a base. Is that always the best place for the largest digit?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — the largest digit does more work as an exponent once the base is at least 2.",
+            "correct": true,
+            "feedback": "Right. 3⁴ = 81 dwarfs 4³ = 64, so with a base of 3 the exponent 4 wins. The exception is when the base would be 1, where the exponent changes nothing."
+          },
+          {
+            "id": "false",
+            "label": "False — the largest digit always goes in a base.",
+            "correct": false,
+            "feedback": "Not so: here 3⁴ = 81 beats 4³ = 64. Which position is better depends on the pair of digits, which is why listing the few arrangements is safer than a rule of thumb."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_6",
+      "credit": "Changed-digit practice authored by Hermes Agent."
+    }
+  },
+  "2023-7": {
+    "intro": "The rectangle is a very small window far out on the right. You do not need to plot the whole grid to find out whether the lines reach it.",
+    "checks": [
+      {
+        "id": "check-7a",
+        "prompt": "The rectangle sits between x = 15 and x = 16. Why is that enough to test both lines?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because a point is on the rectangle only for x in that range, so the lines matter only there.",
+            "correct": true,
+            "feedback": "Exactly. Any point with x below 15 or above 16 is not on the rectangle, however close the line passes."
+          },
+          {
+            "id": "b",
+            "label": "Because the lines stop existing outside that range.",
+            "correct": false,
+            "feedback": "The lines are infinite. They simply pass far above or far below the rectangle outside that narrow window."
+          }
+        ]
+      },
+      {
+        "id": "check-7b",
+        "prompt": "Line 1 is y = x/3. What is its height at x = 15, and what does that tell you?",
+        "options": [
+          {
+            "id": "a",
+            "label": "It is 5, exactly the top edge of the rectangle, so it touches that corner and is outside everywhere else in the window.",
+            "correct": true,
+            "feedback": "Yes. At x = 14 it is about 4.67 and at x = 16 it is about 5.33 — one below the rectangle, one above it — so the single contact is the corner."
+          },
+          {
+            "id": "b",
+            "label": "It is 45, far above the rectangle, so the line misses entirely.",
+            "correct": false,
+            "feedback": "That is x times 3, not x divided by 3. The slope 1/3 makes the line shallow: at x = 15 its height is only 5."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-7-a",
+      "sourceProblem": "2023-7",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A rectangle with sides parallel to the axes has opposite vertices at (10, 2) and (12, 5). One line is drawn through (0, 0) and (6, 1); another through (0, 8) and (4, 7). How many points of the rectangle lie on at least one of the two lines?",
+      "facts": [
+        "Rectangle corners: (10, 2), (12, 2), (12, 5), (10, 5)",
+        "Line 1 through (0, 0) and (6, 1)",
+        "Line 2 through (0, 8) and (4, 7)"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 0,
+          "label": "0"
+        },
+        {
+          "letter": "B",
+          "value": 1,
+          "label": "1"
+        },
+        {
+          "letter": "C",
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "letter": "D",
+          "value": 4,
+          "label": "4"
+        }
+      ],
+      "answer": 2,
+      "answerLabel": "(C) 2",
+      "solution": [
+        "Line 1 has slope 1/6, so its equation is y = x/6. At x = 10 it is 10/6 ≈ 1.67, below the bottom edge of 2; at x = 12 it is exactly 2.",
+        "At x = 12 the rectangle's bottom-right corner is (12, 2), so Line 1 passes through it. For x between 10 and 12 the line sits below 2, and above 12 it climbs past 5, so that corner is its only contact.",
+        "Line 2 has slope −1/4, so its equation is y = 8 − x/4. At x = 10 it is 5.5, above the top edge of 5; at x = 12 it is exactly 5.",
+        "At x = 12 the top-right corner is (12, 5), so Line 2 passes through it, and for x between 10 and 12 the line stays above 5, so that is its only contact.",
+        "The two corners are different points, and each lies on one of the lines.",
+        "So two points of the rectangle lie on at least one line."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-7-a",
+        "prompt": "Both lines in this version touch the rectangle, but only at its corners. Does a line that merely clips a corner count as a point on the rectangle?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — a corner is a point of the rectangle, so it counts.",
+            "correct": true,
+            "feedback": "Right. (12, 2) sits on Line 1 and (12, 5) sits on Line 2, and the corners belong to the rectangle — so both count, even though neither line passes through the interior."
+          },
+          {
+            "id": "false",
+            "label": "False — only points in the interior count.",
+            "correct": false,
+            "feedback": "The corners are part of the rectangle. That is precisely why the original problem's answer is 1 rather than 0."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_7",
+      "credit": "Changed-coordinate practice authored by Hermes Agent."
+    }
+  },
+  "2023-8": {
+    "intro": "This table is not a list of opponents. Work out what a column represents before you try to fill anything in.",
+    "checks": [
+      {
+        "id": "check-8a",
+        "prompt": "What does one column of the record table represent?",
+        "options": [
+          {
+            "id": "a",
+            "label": "One round, containing two matches — so it holds exactly two wins and two losses.",
+            "correct": true,
+            "feedback": "Yes. That is the invariant the whole problem rests on, and it works without knowing which players were paired."
+          },
+          {
+            "id": "b",
+            "label": "One player's results against a single opponent, so it can hold any number of wins.",
+            "correct": false,
+            "feedback": "If a column were one match-up it would hold exactly one 1 and one 0. Each column has more entries than that, so it must be a round."
+          }
+        ]
+      },
+      {
+        "id": "check-8b",
+        "prompt": "Column 2 reads 0, 1, 0 for the three known players. What must Tiyo's entry be, and why?",
+        "options": [
+          {
+            "id": "a",
+            "label": "1, because the column needs two wins and only one has appeared so far.",
+            "correct": true,
+            "feedback": "Exactly. Counting up to two is all the arithmetic this problem needs."
+          },
+          {
+            "id": "b",
+            "label": "0, because the column already has more losses than wins.",
+            "correct": false,
+            "feedback": "The column has two losses and one win, and a round must have two of each — so the missing entry has to be a win."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-8-a",
+      "sourceProblem": "2023-8",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Four players played a tournament in which each pair met exactly twice, and the six rounds are recorded column by column as before. The records of three players are Lola 101110, Lolo 010100 and Tiya 101001. What was the fourth player's record?",
+      "facts": [
+        "Four players, each pair plays exactly twice — six rounds of two matches",
+        "Each column is one round, reading Lola, Lolo, Tiya, fourth player",
+        "Lola 101110, Lolo 010100, Tiya 101001, fourth player ??????"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": "010011",
+          "label": "010011"
+        },
+        {
+          "letter": "B",
+          "value": "101100",
+          "label": "101100"
+        },
+        {
+          "letter": "C",
+          "value": "001101",
+          "label": "001101"
+        },
+        {
+          "letter": "D",
+          "value": "011010",
+          "label": "011010"
+        }
+      ],
+      "answer": "010011",
+      "answerLabel": "(A) 010011",
+      "solution": [
+        "Read the columns one at a time. Column 1 holds 1, 0, 1, so it already has two wins and the fourth player's entry is 0.",
+        "Column 2 holds 0, 1, 0 — one win, so the entry is 1.",
+        "Column 3 holds 1, 0, 1 — two wins, so 0.",
+        "Column 4 holds 1, 1, 0 — two wins, so 0.",
+        "Column 5 holds 1, 0, 0 — one win, so 1.",
+        "Column 6 holds 0, 0, 1 — one win, so 1.",
+        "The record reads 010011, which is choice A."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-8-a",
+        "prompt": "The fourth player's record has three wins. Could a player in this tournament finish with five wins?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — six matches, so five wins and one loss is possible.",
+            "correct": true,
+            "feedback": "Correct. Each player plays six matches, so any win total from 0 to 6 is arithmetically possible on its own; the column constraint is what limits which combinations can appear together."
+          },
+          {
+            "id": "false",
+            "label": "False — the column rule forces every player to have exactly three wins.",
+            "correct": false,
+            "feedback": "The column rule forces each round to have two wins, not each player. A player can win five and lose one as long as the columns stay balanced."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_8",
+      "credit": "Changed-record practice authored by Hermes Agent."
+    }
+  },
+  "2023-9": {
+    "intro": "The question asks for time, and the trail enters the band more than once. Shade the strip before you count.",
+    "checks": [
+      {
+        "id": "check-9a",
+        "prompt": "Why does time above 7 meters not count toward the answer?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because the band is between 4 and 7, so elevations above 7 are outside it.",
+            "correct": true,
+            "feedback": "Yes. Between 4 and 7 is a strip, not everything higher than 4."
+          },
+          {
+            "id": "b",
+            "label": "Because the question asks only about the first climb.",
+            "correct": false,
+            "feedback": "It asks for the total time in the band across the whole trail, which is why the stretches must be added."
+          }
+        ]
+      },
+      {
+        "id": "check-9b",
+        "prompt": "Why is the answer not simply the last exit time minus the first entry time?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because the trail leaves the band in between, and that gap is not time spent between 4 and 7.",
+            "correct": true,
+            "feedback": "Right. First entry at 2 s and last exit at 14 s would give 12, which counts the dip below 4 and the climb above 7."
+          },
+          {
+            "id": "b",
+            "label": "Because the graph is not drawn to scale.",
+            "correct": false,
+            "feedback": "The graph is reliable; the mistake is in the method, not the drawing."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-9-a",
+      "sourceProblem": "2023-9",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "On a different trail, a skier's elevation is recorded every 2 seconds. She is above 3 meters from 0 s to 4 s and again from 6 s to 12 s, and she is above 6 meters from 2 s to 8 s. For how many seconds is her elevation between 3 and 6 meters?",
+      "facts": [
+        "Above 3 m: 0–4 s and 6–12 s",
+        "Above 6 m: 2–8 s",
+        "The band of interest is 3 to 6 meters"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "letter": "B",
+          "value": 6,
+          "label": "6"
+        },
+        {
+          "letter": "C",
+          "value": 8,
+          "label": "8"
+        },
+        {
+          "letter": "D",
+          "value": 10,
+          "label": "10"
+        }
+      ],
+      "answer": 6,
+      "answerLabel": "(B) 6",
+      "solution": [
+        "Being between 3 and 6 meters means being above 3 but not above 6.",
+        "Above 3 meters she is on the trail from 0 s to 4 s and again from 6 s to 12 s.",
+        "Above 6 meters she is on the trail from 2 s to 8 s, and that whole stretch is outside the band.",
+        "From 0 s to 2 s she is above 3 and not yet above 6: 2 seconds in the band.",
+        "From 2 s to 4 s she is above 6, so outside the band. From 4 s to 6 s she is below 3, also outside.",
+        "From 6 s to 8 s she is above 3 but still above 6, so that stretch is outside the band too.",
+        "From 8 s to 12 s she is above 3 and has dropped below 6: 4 seconds in the band.",
+        "The time spent between the two levels is 2 + 4 = 6 seconds."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-9-a",
+        "prompt": "Here the two 'above 3' stretches overlap the 'above 6' stretch. Does that overlap make the band time longer or shorter?",
+        "options": [
+          {
+            "id": "true",
+            "label": "Shorter — the overlap is time above 6, which the band excludes.",
+            "correct": true,
+            "feedback": "Right. Overlapping the higher threshold removes time from the band instead of adding it, which is why the two intervals cannot simply be added."
+          },
+          {
+            "id": "false",
+            "label": "Longer — overlapping intervals always add together.",
+            "correct": false,
+            "feedback": "Only if you want the union of the regions. The band is between the two levels, so anything above the upper level is subtracted."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_9",
+      "credit": "Changed-graph practice authored by Hermes Agent."
+    }
+  },
+  "2023-10": {
+    "intro": "Each animal eats a share of what is in front of it, not a share of the original pie. That single difference decides the answer.",
+    "checks": [
+      {
+        "id": "check-10a",
+        "prompt": "After the moose eats a third of what it finds, what fraction of the original pie is left?",
+        "options": [
+          {
+            "id": "a",
+            "label": "One half, because three quarters times two thirds is one half.",
+            "correct": true,
+            "feedback": "Yes. The moose finds three quarters and leaves two thirds of that, which is half the pie."
+          },
+          {
+            "id": "b",
+            "label": "Five twelfths, because three quarters minus one third is five twelfths.",
+            "correct": false,
+            "feedback": "That subtracts a third of the original pie. The moose ate a third of the three quarters, which is a quarter — not a third."
+          }
+        ]
+      },
+      {
+        "id": "check-10b",
+        "prompt": "Why is adding the three eaten shares and subtracting from 1 the wrong method?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because the later shares are taken from a smaller pie, so they are not fractions of the original.",
+            "correct": true,
+            "feedback": "Exactly. Adding 1/4 + 1/3 + 1/3 counts each animal's share as if it were measured against the whole pie."
+          },
+          {
+            "id": "b",
+            "label": "Because the shares should be multiplied by 3 before adding.",
+            "correct": false,
+            "feedback": "Multiplying by 3 has no meaning here. The fix is to track what remains, not to rescale the shares."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-10-a",
+      "sourceProblem": "2023-10",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Harold eats 1/5 of a pie and leaves the rest. A moose then eats 1/4 of what Harold left, and a porcupine eats 1/3 of what the moose left. What fraction of the original pie remains?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "2/5",
+          "label": "2/5"
+        },
+        {
+          "letter": "B",
+          "value": "1/3",
+          "label": "1/3"
+        },
+        {
+          "letter": "C",
+          "value": "3/5",
+          "label": "3/5"
+        },
+        {
+          "letter": "D",
+          "value": "1/2",
+          "label": "1/2"
+        }
+      ],
+      "answer": "2/5",
+      "answerLabel": "(A) 2/5",
+      "solution": [
+        "Harold leaves 1 − 1/5 = 4/5 of the pie.",
+        "The moose eats 1/4 of that, so 3/4 of 4/5 survives: 4/5 × 3/4 = 3/5.",
+        "The porcupine eats 1/3 of that, so 2/3 of 3/5 survives: 3/5 × 2/3 = 2/5.",
+        "The fraction remaining is 2/5, which is choice A."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-10-a",
+        "prompt": "The remaining fraction here is 2/5. If one more animal ate a third of what was left, would the pie ever reach exactly zero?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — each step multiplies by a fraction less than 1, so it keeps shrinking toward zero.",
+            "correct": true,
+            "feedback": "Right. It approaches zero without ever arriving, which is exactly why successive fractions need multiplying rather than subtracting."
+          },
+          {
+            "id": "false",
+            "label": "False — after a few animals nothing is left at all.",
+            "correct": false,
+            "feedback": "A product of fractions below 1 gets smaller but never hits 0, so the pie always has something left in principle."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_10",
+      "credit": "Changed-fraction practice authored by Hermes Agent."
+    }
+  },
 };
