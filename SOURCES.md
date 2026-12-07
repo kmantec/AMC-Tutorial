@@ -104,3 +104,29 @@ they were fetched. Both sites print the same official MAA wording.
 - Walkthrough video: `DBqko2xATxs` ("2023 AMC 8 Full Solutions", Interstigation).
   Segment boundaries were read from the video's own captions, which announce each
   question number.
+
+### 2023 status: complete (25/25)
+
+Problems 1-25 are in the library and pass `verify.mjs`. Every answer was recomputed
+independently before it was written, and the independent value is what `verify.mjs`
+asserts — the key below is only a cross-check.
+
+| Range | Key | Independent check used |
+|---|---|---|
+| 1-5 | D E B D B | direct arithmetic, folding, grid diagram |
+| 6-10 | C B A B D | prime factorisation, line intersections, table scan |
+| 11-15 | C B D E B | unit conversion, area count, stamp search, rate algebra |
+| 16-20 | C A D C D | 20x20 enumeration, net folding, Diophantine search, ratio, exhaustive pairs |
+| 21-25 | C D C A A | partition enumeration, sequence search, 4^9 tiling enumeration, similarity equation, sequence search |
+
+Notes for future batches:
+
+- Problem 16's figure fixes the layout: the corner cell is Q, the letters advance
+  R, P along a row and P, R down a column. Any recount must use that layout, not an
+  assumed one — an off-by-one in the starting corner swaps which letter gets 134.
+- Problem 17's answer follows from faces 2, 3, 4, 5 forming one half of the
+  octahedron and 1, 6, 7, Q the other; LIVE by Po-Shen Loh's written solution uses
+  the same split.
+- Problem 23's figure is a composite of two source SVGs (`23a` the tiles, `23b` the
+  example tiling) stacked with a gap, because the problem needs both to be solvable.
+- Problem 24's figure is one source SVG holding both configurations side by side.

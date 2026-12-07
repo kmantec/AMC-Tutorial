@@ -159,3 +159,19 @@ rewritten until the arithmetic in the solution matched the stated answer.
 
 `mathLine()` was added so an `expression` containing `a/b` renders as a stacked
 fraction. It escapes first and keeps an aria-label, so no new HTML path is opened.
+
+## 2023 complete
+
+The 2023 paper is finished: 25/25 problems, each with a three-rung hint ladder, a
+worked solution, a coach guide with two binary checks and a checked adaptation, and
+a captioned video segment. `verify.mjs` recomputes every answer independently
+(partition enumeration, sequence search, exhaustive 4^9 tiling enumeration, the
+similarity equation, and the 20x20 table recount) rather than trusting the key.
+
+Two layout facts are easy to get wrong later:
+- 2023-16's grid starts with Q in the corner and advances R, P across and P, R down.
+  Recounting with a different corner changes which letter gets 134.
+- 2023-17 is solved by splitting the eight faces into halves (2, 3, 4, 5) and
+  (1, 6, 7, Q); the answer 1 is the face left unplaced in Q's half.
+
+Remaining target: 2022 (0/25). 175 total, 150 done.
