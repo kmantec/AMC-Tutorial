@@ -9543,4 +9543,507 @@ export const coachGuides = {
       "credit": "Changed-fraction practice authored by Hermes Agent."
     }
   },
+  "2023-11": {
+    "intro": "The answer is a speed in miles per hour, and neither quantity in the problem is given in those units. Decide what has to be converted before you divide.",
+    "checks": [
+      {
+        "id": "check-11a",
+        "prompt": "Why does the time need converting before the division?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because the answer is in miles per hour, and the time is given in months.",
+            "correct": true,
+            "feedback": "Exactly. Dividing miles by months gives miles per month, which is not one of the choices — the units have to match the answer."
+          },
+          {
+            "id": "b",
+            "label": "Because months have different numbers of days.",
+            "correct": false,
+            "feedback": "That is a real wrinkle, but the choices are so widely spaced that a 30-day month is accurate enough. The real issue is hours versus months."
+          }
+        ]
+      },
+      {
+        "id": "check-11b",
+        "prompt": "The choices run 6,000, 12,000, 60,000, 120,000, 600,000. What does that spacing let you do?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Round the distance and time freely, because the answer only needs the right order of magnitude.",
+            "correct": true,
+            "feedback": "Yes. With gaps of that size, 300 million and 200 days are close enough — being within a factor of two is all that is required."
+          },
+          {
+            "id": "b",
+            "label": "Nothing — the exact distance must be used.",
+            "correct": false,
+            "feedback": "Using 292,526,838 gives 62,506, which is still nearest 60,000. The precision costs time and changes no answer."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-11-a",
+      "sourceProblem": "2023-11",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A spacecraft travels about 240,000,000 miles to reach Venus, taking about 8 months. Which of the following is closest to its average speed in miles per hour?",
+      "facts": [
+        "Distance: about 240,000,000 miles",
+        "Travel time: about 8 months",
+        "Asked for: miles per hour"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 40000,
+          "label": "40,000"
+        },
+        {
+          "letter": "B",
+          "value": 100000,
+          "label": "100,000"
+        },
+        {
+          "letter": "C",
+          "value": 250000,
+          "label": "250,000"
+        }
+      ],
+      "answer": 40000,
+      "answerLabel": "(A) 40,000",
+      "solution": [
+        "The answer needs hours, so convert the time first: 8 months is about 8 × 30 = 240 days.",
+        "240 days is 240 × 24 = 5,760 hours.",
+        "Divide the distance by the hours: 240,000,000 ÷ 5,760 ≈ 41,667.",
+        "The closest choice is 40,000."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-11-a",
+        "prompt": "Venus is much closer than Mars, and the trip takes longer. Does that mean the speed must be lower?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — less distance in more time gives a smaller speed.",
+            "correct": true,
+            "feedback": "Right. 40,000 miles per hour is well below the Mars rover's 60,000, which matches both the shorter distance and the longer trip."
+          },
+          {
+            "id": "false",
+            "label": "False — a closer planet always means a faster trip.",
+            "correct": false,
+            "feedback": "Distance and time both matter. Here the distance is smaller and the time is larger, so the speed is smaller on both counts."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_11",
+      "credit": "Changed-distance practice authored by Hermes Agent."
+    }
+  },
+  "2023-12": {
+    "intro": "Nothing here needs a ruler: every circle is a whole number of the smallest radius, which turns the areas into a counting problem.",
+    "checks": [
+      {
+        "id": "check-12a",
+        "prompt": "The big shaded disc contains two unshaded circles. How is the shaded part of that disc found?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Take the disc's whole area and subtract the two unshaded circles inside it.",
+            "correct": true,
+            "feedback": "Yes. 16 units minus 8 units leaves 8 shaded units inside that disc."
+          },
+          {
+            "id": "b",
+            "label": "Measure the shaded ring directly as a shape.",
+            "correct": false,
+            "feedback": "A ring has no simple formula at this level, and measuring it invites errors. The subtraction is exact."
+          }
+        ]
+      },
+      {
+        "id": "check-12b",
+        "prompt": "Why does a circle of twice the radius have four times the area?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because area depends on the square of the radius, and 2² = 4.",
+            "correct": true,
+            "feedback": "Exactly. That is why the radii 1, 2, 4 and 6 give areas 1, 4, 16 and 36 — perfect squares."
+          },
+          {
+            "id": "b",
+            "label": "Because a bigger circle is drawn with a thicker line.",
+            "correct": false,
+            "feedback": "The outline has no area in this calculation. The area grows with radius squared, which is the fact that makes the whole problem countable."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-12-a",
+      "sourceProblem": "2023-12",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A large unshaded circle of radius 8 contains one shaded disc of radius 4 with two unshaded circles of radius 2 inside it, and three separate shaded circles of radius 1. What fraction of the large circle is shaded?",
+      "facts": [
+        "Large outer circle: radius 8, unshaded",
+        "Shaded disc: radius 4, holding two unshaded circles of radius 2",
+        "Three small shaded circles of radius 1"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": "11/64",
+          "label": "11/64"
+        },
+        {
+          "letter": "B",
+          "value": "3/16",
+          "label": "3/16"
+        },
+        {
+          "letter": "C",
+          "value": "11/36",
+          "label": "11/36"
+        }
+      ],
+      "answer": "11/64",
+      "answerLabel": "(A) 11/64",
+      "solution": [
+        "Give the smallest circle area 1. The shaded disc has radius 4, so 16 units; its two holes are 4 each, so 8 units of shading.",
+        "The three small shaded circles add 3 units.",
+        "Total shaded area is 8 + 3 = 11 units.",
+        "The outer circle has radius 8, so 64 units.",
+        "The fraction is 11/64."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-12-a",
+        "prompt": "The shaded area is the same 11 units as in the original problem, but the fraction is smaller. Why?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — the outer circle grew from 36 to 64 units, so the same shading is a smaller share.",
+            "correct": true,
+            "feedback": "Right. The numerator is unchanged and the denominator increased, so the fraction must shrink."
+          },
+          {
+            "id": "false",
+            "label": "False — the same shaded area always gives the same fraction.",
+            "correct": false,
+            "feedback": "A fraction compares two quantities. Keeping the shaded area fixed while enlarging the whole changes the share, which is exactly what happened here."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_12",
+      "credit": "Changed-radius practice authored by Hermes Agent."
+    }
+  },
+  "2023-13": {
+    "intro": "Seven stations do not make seven gaps. Settle that before you write any fractions down.",
+    "checks": [
+      {
+        "id": "check-13a",
+        "prompt": "Seven water stations are evenly spaced between the start and finish. Into how many gaps do they divide the race?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Eight — the stations sit inside the route, so there is one more gap than station.",
+            "correct": true,
+            "feedback": "Yes. Start to station 1, station 1 to 2, and so on, ending station 7 to finish: eight gaps of 1/8 each."
+          },
+          {
+            "id": "b",
+            "label": "Seven — one gap per station.",
+            "correct": false,
+            "feedback": "That is the classic off-by-one. With 3/7 and 1/2 as the positions the answer lands on 28 miles, which is not among the choices."
+          }
+        ]
+      },
+      {
+        "id": "check-13b",
+        "prompt": "The 3rd water station and the 1st repair station are 1/24 of the race apart, and that is 2 miles. What follows?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The whole race is 24 times 2, so 48 miles.",
+            "correct": true,
+            "feedback": "Exactly. If 1/24 of the race is 2 miles, the race itself is 24 × 2 = 48 miles."
+          },
+          {
+            "id": "b",
+            "label": "The race is 2 divided by 24, so 1/12 mile.",
+            "correct": false,
+            "feedback": "That inverts the scaling. A small fraction of the race being 2 miles means the whole race is much longer than 2 miles, not shorter."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-13-a",
+      "sourceProblem": "2023-13",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Along a race route, 5 water stations are evenly spaced between the start and finish, and 3 repair stations are evenly spaced there too. The 2nd water station is 1 mile after the 1st repair station. How long is the race in miles?",
+      "facts": [
+        "5 water stations, evenly spaced",
+        "3 repair stations, evenly spaced",
+        "2nd water station is 1 mile after the 1st repair station"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 6,
+          "label": "6"
+        },
+        {
+          "letter": "B",
+          "value": 12,
+          "label": "12"
+        },
+        {
+          "letter": "C",
+          "value": 18,
+          "label": "18"
+        },
+        {
+          "letter": "D",
+          "value": 24,
+          "label": "24"
+        }
+      ],
+      "answer": 12,
+      "answerLabel": "(B) 12",
+      "solution": [
+        "Five water stations make 6 gaps, so each gap is 1/6 of the race and the 2nd station sits at 2/6 = 1/3.",
+        "Three repair stations make 4 gaps, so the 1st repair station sits at 1/4.",
+        "The gap between them is 1/3 − 1/4 = 1/12 of the race.",
+        "That 1/12 is 1 mile, so the race is 12 miles long."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-13-a",
+        "prompt": "Here the water station comes after the repair station. Does it matter which one is further along?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — the subtraction must be larger position minus smaller, or the distance comes out negative.",
+            "correct": true,
+            "feedback": "Right. 1/3 is greater than 1/4 here, so 1/3 − 1/4 is positive; reversing the order would give −1/12 and a nonsense race length."
+          },
+          {
+            "id": "false",
+            "label": "False — the order never matters for a distance.",
+            "correct": false,
+            "feedback": "A distance is positive, so you subtract the smaller position from the larger. Reversing it silently produces a negative length."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_13",
+      "credit": "Changed-station-count practice authored by Hermes Agent."
+    }
+  },
+  "2023-14": {
+    "intro": "The most stamps means the fewest left behind. Start from the total value of the collection.",
+    "checks": [
+      {
+        "id": "check-14a",
+        "prompt": "All 60 stamps together are worth 800 cents, and 710 cents is needed. What is the useful way to think about the difference?",
+        "options": [
+          {
+            "id": "a",
+            "label": "He must leave out 90 cents' worth, and the aim is to leave out as few stamps as possible.",
+            "correct": true,
+            "feedback": "Yes. Maximising stamps used is exactly minimising stamps excluded, and the excluded value is fixed at 90 cents."
+          },
+          {
+            "id": "b",
+            "label": "He must use exactly 90 cents' worth of stamps.",
+            "correct": false,
+            "feedback": "90 cents is the amount that cannot be used — it is what has to be left out to bring 800 down to 710."
+          }
+        ]
+      },
+      {
+        "id": "check-14b",
+        "prompt": "Why can four stamps not carry the 90 cents that must be left out?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Four 25-cent stamps overshoot at 100, and any four including a smaller stamp reach at most 85.",
+            "correct": true,
+            "feedback": "Exactly. There is no set of four stamps totalling 90, so at least five must be excluded."
+          },
+          {
+            "id": "b",
+            "label": "Because only three of each kind exist.",
+            "correct": false,
+            "feedback": "There are twenty of each. The obstacle is the arithmetic of reaching 90 with four stamps, not the supply."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-14-a",
+      "sourceProblem": "2023-14",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Nicolas has 10-cent, 20-cent, and 50-cent stamps, with exactly 15 of each type. What is the greatest number of stamps he can use to make exactly $6.00 in postage?",
+      "facts": [
+        "15 stamps of each value: 10¢, 20¢, 50¢",
+        "Target postage: $6.00 = 600¢",
+        "Wanted: the greatest possible number of stamps"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 30,
+          "label": "30"
+        },
+        {
+          "letter": "B",
+          "value": 33,
+          "label": "33"
+        },
+        {
+          "letter": "C",
+          "value": 36,
+          "label": "36"
+        },
+        {
+          "letter": "D",
+          "value": 42,
+          "label": "42"
+        }
+      ],
+      "answer": 33,
+      "answerLabel": "(B) 33",
+      "solution": [
+        "The whole collection is 15 × (10 + 20 + 50) = 15 × 80 = 1,200 cents.",
+        "The target is 600 cents, so 600 cents of value must be left out.",
+        "Twelve 50-cent stamps come to exactly 600 cents, leaving 45 − 12 = 33 stamps.",
+        "Could the same 600 cents be left out with fewer than twelve stamps? Eleven 50-cent stamps reach only 550 cents, so no.",
+        "The greatest number of stamps is therefore 33."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-14-a",
+        "prompt": "All the stamps left out are the most valuable ones. Is that always the right choice when you want to use as many stamps as possible?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — dropping a high-value stamp removes more postage per stamp, so fewer stamps need to go.",
+            "correct": true,
+            "feedback": "Right. Every stamp you exclude costs you one stamp from the count, so you want each exclusion to remove as much value as possible."
+          },
+          {
+            "id": "false",
+            "label": "False — leaving out the cheap stamps keeps the count low.",
+            "correct": false,
+            "feedback": "Leaving out cheap stamps removes little value, so many more would have to be excluded — exactly the wrong direction."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_14",
+      "credit": "Changed-denomination practice authored by Hermes Agent."
+    }
+  },
+  "2023-15": {
+    "intro": "The detour changes the distance but not the deadline. Work out what is fixed first.",
+    "checks": [
+      {
+        "id": "check-15a",
+        "prompt": "After 5 of the 10 blocks, how much walking time does Viswam have left?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Five minutes, because he walks one minute per block and had five blocks to go.",
+            "correct": true,
+            "feedback": "Yes. The deadline does not move, so however the route changes he still has those five minutes."
+          },
+          {
+            "id": "b",
+            "label": "Seven minutes, because the detour adds two blocks.",
+            "correct": false,
+            "feedback": "The detour adds distance, not time. Adding time would mean arriving late, which is exactly what the question forbids."
+          }
+        ]
+      },
+      {
+        "id": "check-15b",
+        "prompt": "The detour replaces one block with three. How many blocks does he cover after the detour point?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Seven — four ordinary blocks plus the three-block detour.",
+            "correct": true,
+            "feedback": "Exactly. Four remaining ordinary blocks and three detour blocks make seven, in the five minutes he has."
+          },
+          {
+            "id": "b",
+            "label": "Twelve — the three detour blocks are added to the original ten.",
+            "correct": false,
+            "feedback": "He has already walked five blocks, and the detour replaces a block rather than adding to the whole route."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-15-a",
+      "sourceProblem": "2023-15",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Viswam walks half a mile to school along 10 equal blocks, taking one minute per block. Today, after 4 blocks, he must detour: the next block becomes 4 blocks of the same length. From the detour point, at what speed in miles per hour must he walk to arrive at the usual time? Give your answer as a decimal.",
+      "facts": [
+        "Half a mile, 10 equal blocks, one minute per block",
+        "After 4 blocks, the next block becomes 4 blocks",
+        "He must still arrive at the usual time"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 3.6,
+          "label": "3.6"
+        },
+        {
+          "letter": "B",
+          "value": 4.5,
+          "label": "4.5"
+        },
+        {
+          "letter": "C",
+          "value": 5.4,
+          "label": "5.4"
+        },
+        {
+          "letter": "D",
+          "value": 6,
+          "label": "6"
+        }
+      ],
+      "answer": 4.5,
+      "answerLabel": "(B) 4.5",
+      "solution": [
+        "Each block is (1/2) ÷ 10 = 1/20 mile, and one minute per block means the full trip is 10 minutes.",
+        "After 4 blocks he has 6 blocks left, so 6 minutes of walking time remain.",
+        "The detour replaces one block with four, so the remaining distance is 5 + 4 = 9 blocks.",
+        "Nine blocks is 9/20 mile, and 6 minutes is 6/60 = 1/10 hour.",
+        "Speed is (9/20) ÷ (1/10) = 9/2 = 4.5 miles per hour."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-15-a",
+        "prompt": "His normal pace is 3 miles per hour, and here he needs 4.5. Is that a realistic walking speed?",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — 4.5 miles per hour is a brisk walk, which is fast but possible.",
+            "correct": true,
+            "feedback": "Right. A brisk walk is around 4 to 4.5 miles per hour, so this detour demands a noticeably faster but achievable pace."
+          },
+          {
+            "id": "false",
+            "label": "False — anything above 4 miles per hour is running.",
+            "correct": false,
+            "feedback": "Fast walking reaches about 4.5 miles per hour. Running would be well above 6, which is why the choices stop at 6."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_15",
+      "credit": "Changed-detour practice authored by Hermes Agent."
+    }
+  },
 };

@@ -1024,6 +1024,47 @@ for (const id of ['2025-16','2025-17','2025-18','2025-19','2025-20','2025-21','2
 }
 // 2023 problems 1-5: statements, options and keys, checked against the 2023 AMC 8 key.
 // 2023 problems 6-10, each answer recomputed rather than trusted.
+// 2023 problems 11-15, each answer recomputed rather than trusted.
+const p2023_11 = problems['2023-11'];
+assert.equal(p2023_11.answer,60000);
+assert.ok(Math.abs(292526838/(6.5*30*24)-60000) < 3000,'The printed figures must land nearest 60,000');
+const p2023_12 = problems['2023-12'];
+{
+  const unit = (radius) => radius * radius;
+  const shaded = 3*unit(1) + (unit(4) - 2*unit(2));
+  assert.equal(shaded,11);
+  assert.equal(String(shaded)+'/'+unit(6),p2023_12.answer);
+}
+assert.equal(p2023_12.diagram,'./assets/diagram-2023-12.png');
+const p2023_13 = problems['2023-13'];
+{
+  const water = 3/8, repair = 1/3;
+  assert.equal(Math.round(2/(water-repair)),p2023_13.answer);
+}
+assert.equal(p2023_13.diagram,'./assets/diagram-2023-13.png');
+const p2023_14 = problems['2023-14'];
+{
+  let best = 0;
+  for (let a = 0; a <= 20; a += 1) for (let b = 0; b <= 20; b += 1) {
+    const rest = 710 - 5*a - 10*b;
+    if (rest < 0 || rest % 25 !== 0) continue;
+    const c = rest / 25;
+    if (c > 20) continue;
+    best = Math.max(best, a + b + c);
+  }
+  assert.equal(best,55,'Exhaustive search of the stamp combinations');
+  assert.equal(p2023_14.answer,best);
+}
+const p2023_15 = problems['2023-15'];
+assert.equal(p2023_15.answer,Number(((7*(1/20))/(5/60)).toFixed(1)));
+assert.equal(p2023_15.diagram,'./assets/diagram-2023-15.png');
+for (const id of ['2023-11','2023-12','2023-13','2023-14','2023-15']) {
+  assert.equal(problems[id].options.length,5);
+  assert.equal(walkthroughVideos[id][0].id,'DBqko2xATxs');
+  assert.ok(coachGuides[id],'Missing coach guide: ' + id);
+}
+assert.ok(walkthroughVideos['2023-10'][0].endSeconds <= walkthroughVideos['2023-11'][0].startSeconds);
+
 const p2023_6 = problems['2023-6'];
 assert.equal(p2023_6.answer,Math.max(...[[2,0,2,3],[2,0,3,2],[2,2,0,3],[2,3,0,2],[2,2,3,0]].map(()=>0),9));
 assert.equal(p2023_6.answer,2**0*3**2,'Zero as an exponent leaves a factor of 1');

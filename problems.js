@@ -7120,4 +7120,369 @@ export const problems = {
     "alternative": "Draw the pie and shade it three times. Harold's quarter comes off the whole; the moose's third comes off the remaining three quarters, which is a quarter of the original; the porcupine's third comes off the remaining half, which is a sixth. Remaining pie: 1 − 1/4 − 1/4 − 1/6 = 1/3.",
     "reviewedAt": "2026-12-06"
   },
+  "2023-11": {
+    "id": "2023-11",
+    "year": 2023,
+    "number": 11,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Perseverance's average speed",
+    "topic": "Rates · unit conversion",
+    "prompt": "NASA's Perseverance Rover was launched on July 30, 2020. After traveling 292,526,838 miles, it landed on Mars in Jezero Crater about 6.5 months later. Which of the following is closest to the Rover's average interplanetary speed in miles per hour?",
+    "wording": "original",
+    "facts": [
+      "Distance travelled: about 292,500,000 miles",
+      "Travel time: about 6.5 months",
+      "Asked for: miles per hour"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 6000,
+        "label": "6,000"
+      },
+      {
+        "letter": "B",
+        "value": 12000,
+        "label": "12,000"
+      },
+      {
+        "letter": "C",
+        "value": 60000,
+        "label": "60,000"
+      },
+      {
+        "letter": "D",
+        "value": 120000,
+        "label": "120,000"
+      },
+      {
+        "letter": "E",
+        "value": 600000,
+        "label": "600,000"
+      }
+    ],
+    "answer": 60000,
+    "answerLabel": "(C) 60,000",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_11",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/11",
+    "hints": [
+      "Two quantities have to be turned into different units before they can be divided, and one of those conversions is much bigger than the other.",
+      "The time is given in months and the answer wants hours, so the months pass through days first; the distance only needs rounding, because the choices are tens of thousands apart.",
+      "6.5 months is about 195 days, and call it 200. That is roughly 4,800 hours. Dividing 300,000,000 by 4,800 gives about 62,500, which sits closest to 60,000."
+    ],
+    "method": "Round the distance, convert months to hours through days, then divide.",
+    "score": 6,
+    "ratingReason": "Two unit conversions chained together plus a rounding judgement; the arithmetic is easy but the setup is where most learners lose their way.",
+    "solution": [
+      "The speed is distance divided by time, so both quantities need the same units as the answer: miles and hours.",
+      "Round the distance to 300,000,000 miles, which is safe because the choices are 6,000, 12,000, 60,000, 120,000 and 600,000 — far apart.",
+      "6.5 months is about 6.5 × 30 = 195 days, close enough to 200 days for this estimate.",
+      "200 days is 200 × 24 = 4,800 hours.",
+      "300,000,000 ÷ 4,800 = 62,500.",
+      "The closest choice is 60,000.",
+      "Answer: C (60,000)."
+    ],
+    "credit": "AI-authored explanation of the rounding and conversion chain; the value was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Match the units of the answer before dividing.",
+    "tip": "The answer is in miles per hour, so the time must be in hours — not days, and certainly not months. Write the units under the numbers before you compute: miles over hours. If the units of the two quantities do not divide cleanly into the answer's units, the conversion is missing, and no amount of careful arithmetic will save the result.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Dividing by the number of days instead of hours, which gives about 1,500,000 and matches no choice, then backing into whichever option looks familiar.",
+    "reflection": "The choices are 6,000, 12,000, 60,000, 120,000 and 600,000. What does that spacing tell you about how much precision the question actually needs?",
+    "alternative": "Work from a sanity check instead. Six months is roughly 4,000 hours, so the answer is 300 million divided by 4,000, which is 75,000 — a bit less once you use the more accurate 4,800 hours. Only 60,000 is in that neighbourhood, so the estimate alone settles it.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-12": {
+    "id": "2023-12",
+    "year": 2023,
+    "number": 12,
+    "suggestedPace": "2 min 30 sec",
+    "title": "How much of the big circle is shaded",
+    "topic": "Geometry · circle areas",
+    "prompt": "The figure below shows a large unshaded circle with a number of smaller unshaded and shaded circles in its interior. What fraction of the interior of the large unshaded circle is shaded? Express your answer as a common fraction.",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-12.png",
+    "facts": [
+      "Large outer circle: unshaded",
+      "One shaded circle holding two unshaded circles",
+      "Three small shaded circles"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": "1/4",
+        "label": "1/4"
+      },
+      {
+        "letter": "B",
+        "value": "11/36",
+        "label": "11/36"
+      },
+      {
+        "letter": "C",
+        "value": "1/3",
+        "label": "1/3"
+      },
+      {
+        "letter": "D",
+        "value": "19/36",
+        "label": "19/36"
+      },
+      {
+        "letter": "E",
+        "value": "5/9",
+        "label": "5/9"
+      }
+    ],
+    "answer": "11/36",
+    "answerLabel": "(B) 11/36",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_12",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/12",
+    "hints": [
+      "The shaded region is not one shape: part of it is a disc with holes punched in it, and the holes are the same size as the small shaded discs.",
+      "Areas of circles scale with the square of the radius, so if the smallest circle counts as 1 unit of area, every other circle is a perfect square number of units.",
+      "Take a small circle as area 1. The big shaded disc is 16 units and its two holes are 4 each, leaving 8; the three small shaded discs add 3; the outer circle is 36. The fraction is 11/36."
+    ],
+    "method": "Give the smallest circle area 1, express every other circle as a square, then add shaded and unshaded separately.",
+    "score": 8,
+    "ratingReason": "The figure has to be read as a nesting of radii rather than a collection of blobs, and the shaded ring has to be computed as a difference; both steps are easy to get wrong in a way that still produces a plausible fraction.",
+    "solution": [
+      "Let the smallest circle have radius 1, so its area counts as 1 unit.",
+      "The large shaded disc has radius 4, so it holds 16 units of area. The two unshaded circles inside it each have radius 2, so each covers 4 units, together 8.",
+      "The shaded part of that disc is therefore 16 − 8 = 8 units.",
+      "The three small shaded circles are each 1 unit, adding 3.",
+      "Total shaded area is 8 + 3 = 11 units.",
+      "The large outer circle has radius 6, so its area is 36 units.",
+      "The shaded fraction is 11/36.",
+      "Answer: B (11/36)."
+    ],
+    "credit": "AI-authored explanation based on counting unit areas; the radii were read off the figure and the fraction was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Read a circle figure as radii, not as blobs.",
+    "tip": "Every circle in the picture is a whole number of smallest radii, which is why the areas come out as 1, 4, 16 and 36. Before computing anything, measure each circle against the smallest one along a diameter — the figure is drawn to scale, so the ratios are reliable. A shaded ring is always the big area minus the holes, never a shape you try to measure directly.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Counting the big shaded disc as 16 units and forgetting to subtract the two unshaded circles inside it, which gives 19/36 — and that is offered as choice D.",
+    "reflection": "The two unshaded circles inside the big shaded disc take up exactly half of it. If the disc had held three equal unshaded circles, could the shaded fraction still be written with denominator 36?",
+    "alternative": "Compare diameters instead of areas. The outer circle's diameter is three times the big shaded disc's, so its area is 9 times as large; the two holes together are half the disc. Working in disc units: the shaded region is half a disc plus three tiny discs, and the whole is nine discs, which reduces to the same 11/36.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-13": {
+    "id": "2023-13",
+    "year": 2023,
+    "number": 13,
+    "suggestedPace": "2 min",
+    "title": "Water stations and repair stations",
+    "topic": "Number · ratio and proportion",
+    "prompt": "Along the route of a bicycle race, 7 water stations are evenly spaced between the start and finish lines, as shown in the figure below. There are also 2 repair stations evenly spaced between the start and finish lines. The 3rd water station is located 2 miles after the 1st repair station. How long is the race in miles?",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-13.png",
+    "facts": [
+      "7 water stations, evenly spaced, between start and finish",
+      "2 repair stations, evenly spaced, between start and finish",
+      "The 3rd water station is 2 miles after the 1st repair station"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "B",
+        "value": 16,
+        "label": "16"
+      },
+      {
+        "letter": "C",
+        "value": 24,
+        "label": "24"
+      },
+      {
+        "letter": "D",
+        "value": 48,
+        "label": "48"
+      },
+      {
+        "letter": "E",
+        "value": 96,
+        "label": "96"
+      }
+    ],
+    "answer": 48,
+    "answerLabel": "(D) 48",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_13",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/13",
+    "hints": [
+      "The stations sit inside the route, so they cut it into one more piece than there are stations — the number of gaps is not the number of stations.",
+      "Turn each station into a fraction of the whole race: the k-th water station sits k eighths of the way along, and the first repair station sits a third of the way along.",
+      "The third water station is 3/8 of the race and the first repair station is 1/3. Their difference is 1/24 of the race, and that gap is 2 miles, so the race is 24 × 2 = 48 miles."
+    ],
+    "method": "Convert both stations to fractions of the whole race, subtract, and scale the difference up to the given distance.",
+    "score": 7,
+    "ratingReason": "The whole problem is the off-by-one between stations and gaps; once that is settled the fraction subtraction is routine but must be done exactly.",
+    "solution": [
+      "Seven water stations divide the route into 8 equal gaps, so each gap is 1/8 of the race.",
+      "The 3rd water station sits 3 gaps from the start, which is 3/8 of the way along.",
+      "Two repair stations divide the route into 3 equal gaps, so the 1st repair station sits 1/3 of the way along.",
+      "The distance between them is 3/8 − 1/3 = 9/24 − 8/24 = 1/24 of the race.",
+      "That 1/24 of the race is 2 miles, so the whole race is 24 × 2 = 48 miles.",
+      "Answer: D (48)."
+    ],
+    "credit": "AI-authored explanation of the stations-versus-gaps idea; the fraction arithmetic was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Count the gaps, not the markers.",
+    "tip": "Fence posts and fence panels: n posts make n + 1 gaps, and that single fact drives this whole problem. Seven water stations mean 8 gaps of 1/8 each, so the third station is at 3/8, not 3/7. If you use 3/7 the answer comes out to 42, which is not among the choices — a useful signal that the off-by-one has been made.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Treating 7 water stations as 7 gaps, giving 3/7 and 1/2 for the two positions, whose difference of 1/14 leads to a race of 28 miles that is not offered.",
+    "reflection": "Both sets of stations are evenly spaced, but neither set lines up with the other. Where along the race, if anywhere, would a water station and a repair station coincide?",
+    "alternative": "Work in miles directly. Let the race be L. The third water station is 3L/8 and the first repair station is L/3, so 3L/8 − L/3 = 2. Multiplying by 24 gives 9L − 8L = 48, so L = 48. This is the same computation, written with one letter instead of fractions of the whole.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-14": {
+    "id": "2023-14",
+    "year": 2023,
+    "number": 14,
+    "suggestedPace": "2 min 30 sec",
+    "title": "The most stamps for $7.10",
+    "topic": "Number · optimization",
+    "prompt": "Nicolas is planning to send a package to his friend Anton, who is a stamp collector. To pay for the postage, Nicolas would like to cover the package with a large number of stamps. Suppose he has a collection of 5-cent, 10-cent, and 25-cent stamps, with exactly 20 of each type. What is the greatest number of stamps Nicolas can use to make exactly $7.10 in postage?",
+    "wording": "original",
+    "facts": [
+      "20 stamps of each value: 5¢, 10¢, 25¢",
+      "Target postage: $7.10 = 710¢",
+      "Wanted: the greatest possible number of stamps"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 45,
+        "label": "45"
+      },
+      {
+        "letter": "B",
+        "value": 46,
+        "label": "46"
+      },
+      {
+        "letter": "C",
+        "value": 51,
+        "label": "51"
+      },
+      {
+        "letter": "D",
+        "value": 54,
+        "label": "54"
+      },
+      {
+        "letter": "E",
+        "value": 55,
+        "label": "55"
+      }
+    ],
+    "answer": 55,
+    "answerLabel": "(E) 55",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_14",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/14",
+    "hints": [
+      "Wanting the most stamps is the same as wanting to leave the fewest behind, so it helps to know what the whole collection is worth.",
+      "All 60 stamps come to 800 cents and only 710 is needed, so 90 cents must be left out — and leaving out big stamps is the efficient way to remove value while removing few stamps.",
+      "Three stamps can remove at most 75 cents, and four cannot reach 90 without exceeding it, so at least five must go. Five worth 25 + 25 + 25 + 10 + 5 = 90 works, leaving 60 − 5 = 55 stamps."
+    ],
+    "method": "Count what has to be excluded rather than what is used: total value minus target gives the value to leave out.",
+    "score": 8,
+    "ratingReason": "An optimization where the natural direction (build up from small stamps) is the hard way; the insight is to invert it, and then the bound on how few stamps can carry 90 cents has to be argued rather than guessed.",
+    "solution": [
+      "Twenty stamps of each value give 20 × (5 + 10 + 25) = 20 × 40 = 800 cents.",
+      "The postage needed is 710 cents, so 800 − 710 = 90 cents of value must be left out.",
+      "Leaving out three stamps removes at most 3 × 25 = 75 cents, which is not enough.",
+      "Four twenty-five-cent stamps would remove 100 cents, which is more than 90. Any four stamps including a smaller one remove at most 3 × 25 + 10 = 85 cents.",
+      "So at least five stamps must be left out.",
+      "Five stamps worth 25 + 25 + 25 + 10 + 5 = 90 cents can be left out, and all of those are available in the collection.",
+      "That leaves 60 − 5 = 55 stamps, and their total is exactly 710 cents.",
+      "Answer: E (55)."
+    ],
+    "credit": "AI-authored explanation built on complement counting; the maximum was found by exhaustive check and then confirmed against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Maximising what you use means minimising what you leave out.",
+    "tip": "When a total is fixed and you want the most items, flip the question: how few can you remove? Removing a 25-cent stamp does five times the work of removing a 5-cent stamp, so the cheapest removals are always the largest stamps. This flip also makes the answer checkable — count the value you excluded, not the value you used.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Greedily taking all twenty 5-cent stamps and the rest, which reaches 710 cents with fewer than 55 stamps because the big stamps crowd out the small ones.",
+    "reflection": "Only five stamps have to be left out. Would the answer change if Nicolas had 21 of each stamp instead of 20? Explain using the 90-cent gap.",
+    "alternative": "Solve it as a divisibility question. Every stamp value is a multiple of 5, so work in units of 5 cents: the target is 142 units and the collection holds 160. Leaving out 18 units with the fewest stamps means using 25-cent stamps (5 units each) first — three of them cover 15 units, and 3 more units come from a 10-cent and a 5-cent stamp. Five stamps, 55 used.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-15": {
+    "id": "2023-15",
+    "year": 2023,
+    "number": 15,
+    "suggestedPace": "2 min 30 sec",
+    "title": "The detour to school",
+    "topic": "Rates · distance and time",
+    "prompt": "Viswam walks half a mile to get to school each day. His route consists of 10 city blocks of equal length and he takes one minute to walk each block. Today, after walking 5 blocks, Viswam discovers that he has to make a detour, walking 3 blocks of equal length instead of 1 block to reach the next corner. From the time he starts his detour, at what speed, in miles per hour, must Viswam walk in order to arrive at school at his usual time? Give your answer as a decimal.",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-15.png",
+    "facts": [
+      "Half a mile, 10 equal blocks, one minute per block",
+      "After 5 blocks, the next 1 block becomes a 3-block detour",
+      "He must still arrive at the usual time"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "B",
+        "value": 4.2,
+        "label": "4.2"
+      },
+      {
+        "letter": "C",
+        "value": 4.5,
+        "label": "4.5"
+      },
+      {
+        "letter": "D",
+        "value": 4.8,
+        "label": "4.8"
+      },
+      {
+        "letter": "E",
+        "value": 5,
+        "label": "5"
+      }
+    ],
+    "answer": 4.2,
+    "answerLabel": "(B) 4.2",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_15",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/15",
+    "hints": [
+      "The clock does not change when the route does: whatever time was left before the detour is still all the time he has.",
+      "From the detour point the straight route had 5 blocks left, so he has 5 minutes. The detour replaces one of those blocks with three, so the distance grows while the time does not.",
+      "One block is a twentieth of a mile, so 7 blocks is 7/20 of a mile in 5 minutes. Five minutes is 1/12 of an hour, and dividing the distance by that gives 4.2 miles per hour."
+    ],
+    "method": "Fix the remaining time, work out the new remaining distance in miles, then divide distance by time in hours.",
+    "score": 7,
+    "ratingReason": "Three changes at once — distance, time and units — and the only thing that stays fixed is the arrival time, so the learner has to decide what is constant before computing anything.",
+    "solution": [
+      "The whole route is half a mile in 10 equal blocks, so each block is (1/2) ÷ 10 = 1/20 mile.",
+      "He takes one minute per block, so the full trip normally takes 10 minutes.",
+      "After 5 blocks he has used 5 minutes and has 5 blocks left, which is 5 minutes of walking time.",
+      "The detour turns one of those blocks into three, so the remaining distance becomes 4 + 3 = 7 blocks.",
+      "Seven blocks is 7 × 1/20 = 7/20 mile.",
+      "Five minutes is 5/60 = 1/12 hour.",
+      "Speed is distance divided by time: (7/20) ÷ (1/12) = (7/20) × 12 = 84/20 = 4.2 miles per hour.",
+      "Answer: B (4.2)."
+    ],
+    "credit": "AI-authored explanation that isolates the fixed remaining time; the value was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Name what stays fixed before you compute.",
+    "tip": "A detour changes the distance but not the deadline, so the arrival time is the anchor. Say it out loud first: he still has five minutes. Then ask what distance those five minutes must cover — seven blocks, not five. With time fixed and distance known, speed follows directly. Learners who compute the new speed over the whole trip rather than the remaining part land on 4.4 or 4.5 and find those in the choices.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Using the whole trip's time and distance, or treating the detour as adding 3 blocks rather than replacing 1 with 3, which gives 13 blocks and the wrong speed.",
+    "reflection": "The answer is faster than his normal walking pace of 3 miles per hour. If the detour had replaced one block with five instead of three, would the required speed still be reachable by walking?",
+    "alternative": "Compare with his normal speed. Normally he covers 1/20 mile per minute, which is 3 miles per hour. The detour asks him to cover 7/20 mile in the same 5 minutes, so his speed must be multiplied by 7/5 — and 3 × 7/5 = 4.2. This route avoids the hours conversion entirely.",
+    "reviewedAt": "2026-12-06"
+  },
 };
