@@ -10046,4 +10046,523 @@ export const coachGuides = {
       "credit": "Changed-detour practice authored by Hermes Agent."
     }
   },
+  "2023-16": {
+    "intro": "Three letters, 400 cells. The counts will be nearly equal, so find the leftovers before you count anything long.",
+    "checks": [
+      {
+        "id": "check-16a",
+        "prompt": "400 cells split among three letters as evenly as the pattern allows: what must the three counts be?",
+        "options": [
+          {
+            "id": "a",
+            "label": "133, 133 and 134 — one letter gets the single extra cell.",
+            "correct": true,
+            "feedback": "Yes. 400 = 3 × 133 + 1, so the three counts cannot be equal, and only one of them can be the larger."
+          },
+          {
+            "id": "b",
+            "label": "About 133 each, but the pattern might make them differ by more than one.",
+            "correct": false,
+            "feedback": "In a repeating three-letter pattern the columns differ by at most one appearance, so no letter can pull far ahead."
+          }
+        ]
+      },
+      {
+        "id": "check-16b",
+        "prompt": "In one column of 20 cells the cycle runs six full times with two cells left over. How many times does each letter appear in that column?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Two letters appear 7 times and one appears 6 times.",
+            "correct": true,
+            "feedback": "Exactly. 18 cells make six of each, and the two leftovers go to the next two letters in the cycle."
+          },
+          {
+            "id": "b",
+            "label": "All three appear 6 times, with two cells empty.",
+            "correct": false,
+            "feedback": "No cell is empty — the two leftover cells are filled by the next letters in the cycle, which is what makes the counts uneven."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-16-a",
+      "sourceProblem": "2023-16",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "The letters P, Q and R are entered into a 20 × 20 table in the same style of pattern, but with the order P, Q, R running along a row and also down a column, and P in the top-left cell. How many Qs appear in the completed 400-cell table?",
+      "facts": [
+        "20 × 20 = 400 cells",
+        "Top-left cell is P",
+        "The order P, Q, R runs along every row and down every column"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 133,
+          "label": "133"
+        },
+        {
+          "letter": "B",
+          "value": 134,
+          "label": "134"
+        },
+        {
+          "letter": "C",
+          "value": 132,
+          "label": "132"
+        },
+        {
+          "letter": "D",
+          "value": 135,
+          "label": "135"
+        }
+      ],
+      "answer": 134,
+      "answerLabel": "(B) 134",
+      "solution": [
+        "Number the letters P = 0, Q = 1, R = 2. With P in the corner and the order P, Q, R running both ways, the cell in row r, column c holds position (r + c) mod 3.",
+        "A column of 20 cells completes the three-letter cycle six times (18 cells) and leaves two cells, so in every column two letters appear 7 times and one appears 6 times.",
+        "The letter that appears only 6 times is the third one the column reaches. Columns start with P, Q, R in turn, so the short letter runs R, P, Q, R, P, Q and Q is short in only 6 of the 20 columns.",
+        "Q appears 7 times in the other 14 columns and 6 times in those 6, giving 14 × 7 + 6 × 6 = 98 + 36 = 134.",
+        "P and R split the remaining 400 − 134 = 266 cells evenly, 133 each.",
+        "Answer: B (134)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-16-a",
+        "prompt": "In this adapted table the letter with 134 is P, and P also sits in the corner cell. In the original table the letter with 134 was Q, which also sat in the corner where the pattern was shown.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — in both tables the corner letter is the one that gains the extra cell.",
+            "correct": true,
+            "feedback": "Right. The corner is where the row cycle and the column cycle agree, so the corner letter's diagonal class is the largest of the three."
+          },
+          {
+            "id": "false",
+            "label": "False — the letter that gains the extra cell has nothing to do with which letter sits in the corner.",
+            "correct": false,
+            "feedback": "The corner does matter, but only because of how the two cycles interact there; change the direction of one cycle and the extra cell moves to a different letter, so the link is about the layout, not about the letter's name."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_16",
+      "credit": "Changed-pattern practice authored by Hermes Agent."
+    }
+  },
+  "2023-17": {
+    "intro": "A net is a folding instruction. Split the eight faces into the two halves of the octahedron first, then place Q's neighbours.",
+    "checks": [
+      {
+        "id": "check-17a",
+        "prompt": "How many faces does an octahedron have, and how are they grouped when you fold it?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Eight faces, in two halves of four that meet around a square middle.",
+            "correct": true,
+            "feedback": "Yes. Think of two square pyramids glued base to base; each pyramid is four triangles."
+          },
+          {
+            "id": "b",
+            "label": "Eight faces, all meeting at a single point.",
+            "correct": false,
+            "feedback": "Only four faces meet at any one vertex, so they cannot all share a point."
+          }
+        ]
+      },
+      {
+        "id": "check-17b",
+        "prompt": "Faces 2, 3, 4 and 5 fold together into one half. What does that tell you about Q?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Q belongs to the other half, together with 1, 6 and 7.",
+            "correct": true,
+            "feedback": "Right — the remaining four faces must form the opposite half, so Q's neighbours on the ring are 6 and 1."
+          },
+          {
+            "id": "b",
+            "label": "Q must be adjacent to 3, 4 and 5 as well.",
+            "correct": false,
+            "feedback": "Faces in the same half touch each other; a face in the other half only shares the square rim, not the side faces."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-17-a",
+      "sourceProblem": "2023-17",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "The same octahedron net is folded, but this time the shaded face Q is the triangle in the middle of the strip instead of the end. How many of the other seven faces touch Q along an edge?",
+      "facts": [
+        "Eight equilateral triangle faces",
+        "Q is in the middle of the six-triangle strip",
+        "Each face of an octahedron has three edges"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "letter": "B",
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "letter": "C",
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "letter": "D",
+          "value": 5,
+          "label": "5"
+        }
+      ],
+      "answer": 3,
+      "answerLabel": "(B) 3",
+      "solution": [
+        "Every face of an octahedron is a triangle, so it has exactly three edges.",
+        "Each edge is shared with exactly one other face.",
+        "Therefore exactly three faces touch any given face.",
+        "Q's position in the net does not change this: folding never changes how many edges a face has.",
+        "Answer: B (3)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-17-a",
+        "prompt": "A face of an octahedron has three edges but four neighbouring faces, so one neighbour must meet it only at a vertex.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — three neighbours share an edge and the fourth shares only a vertex.",
+            "correct": true,
+            "feedback": "Correct. Four faces meet at each vertex, which is exactly why a face can have a fourth neighbour without a fourth edge."
+          },
+          {
+            "id": "false",
+            "label": "False — every neighbour of a face must share one of its three edges with it.",
+            "correct": false,
+            "feedback": "An octahedron has eight faces and each face has three edges, giving 8 × 3 ÷ 2 = 12 edge-pairs. Count the neighbours of one face and you find four, not three — the extra one comes from a vertex."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_17",
+      "credit": "Changed-position practice authored by Hermes Agent."
+    }
+  },
+  "2023-18": {
+    "intro": "Two jump sizes, one target. The remainder decides how many backward jumps are forced.",
+    "checks": [
+      {
+        "id": "check-18a",
+        "prompt": "2023 divided by 5 leaves remainder 3. What does that remainder force?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Some left jumps, because right jumps alone can only land on multiples of 5.",
+            "correct": true,
+            "feedback": "Yes — and each left jump shifts the landing spot by 3 backwards, so the remainder tells you how many are needed."
+          },
+          {
+            "id": "b",
+            "label": "Nothing: 405 right jumps land on 2025, close enough.",
+            "correct": false,
+            "feedback": "Close is not on the pad. Greta must land exactly on 2023, so the off-by-two has to be repaired."
+          }
+        ]
+      },
+      {
+        "id": "check-18b",
+        "prompt": "Each left jump costs one jump and moves her back 3 pads. Adding five left jumps also keeps the remainder correct. Why is that worse?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because it needs more right jumps too, so the total grows.",
+            "correct": true,
+            "feedback": "Exactly. Five extra left jumps move her 15 pads back, which costs three more right jumps to recover — eight extra jumps for nothing."
+          },
+          {
+            "id": "b",
+            "label": "Because five left jumps would make her land past the target.",
+            "correct": false,
+            "feedback": "She can always compensate with right jumps; the problem is the cost, not the direction."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-18-a",
+      "sourceProblem": "2023-18",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Greta can jump 7 pads to the right or 4 pads to the left. What is the fewest jumps she needs to reach the pad exactly 2023 pads to the right?",
+      "facts": [
+        "Right jump: 7 pads",
+        "Left jump: 4 pads",
+        "Target: 2023 pads to the right"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 289,
+          "label": "289"
+        },
+        {
+          "letter": "B",
+          "value": 290,
+          "label": "290"
+        },
+        {
+          "letter": "C",
+          "value": 291,
+          "label": "291"
+        },
+        {
+          "letter": "D",
+          "value": 292,
+          "label": "292"
+        }
+      ],
+      "answer": 289,
+      "answerLabel": "(A) 289",
+      "solution": [
+        "Let r be right jumps and l left jumps, so 7r − 4l = 2023.",
+        "Modulo 7, this gives −4l ≡ 2023 ≡ 0, so 4l ≡ 0 and l ≡ 0 (mod 7).",
+        "The total is r + l = (2023 + 4l)/7 + l = (2023 + 11l)/7, which grows with l, so take the smallest l, namely 0.",
+        "Then r = 2023/7 = 289 and the total is 289 jumps.",
+        "Answer: A (289)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-18-a",
+        "prompt": "In the 7-and-4 version the target 2023 divided evenly, so no left jump was needed. If a target divided by 7 with remainder 1, some left jumps would be forced.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — a nonzero remainder modulo 7 forces left jumps to repair it.",
+            "correct": true,
+            "feedback": "Right. Right jumps only reach multiples of 7, so any other remainder has to be supplied by the 4-pad moves, each of which shifts the landing point 4 back."
+          },
+          {
+            "id": "false",
+            "label": "False — left jumps are never forced; enough right jumps can always land on the target.",
+            "correct": false,
+            "feedback": "Enough right jumps only reach multiples of 7, so a target with remainder 1 is unreachable using right jumps alone no matter how many you take."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_18",
+      "credit": "Changed-jump practice authored by Hermes Agent."
+    }
+  },
+  "2023-19": {
+    "intro": "Two similar triangles and three equal trapezoids. The only quantity you need is the fraction of the whole that is left over.",
+    "checks": [
+      {
+        "id": "check-19a",
+        "prompt": "The inner side is 2/3 of the outer side. What fraction of the outer area is the inner triangle?",
+        "options": [
+          {
+            "id": "a",
+            "label": "4/9, because areas of similar figures compare as the square of the side ratio.",
+            "correct": true,
+            "feedback": "Yes. (2/3)² = 4/9; forgetting the square is the common slip."
+          },
+          {
+            "id": "b",
+            "label": "2/3, because the sides are in that ratio.",
+            "correct": false,
+            "feedback": "That is a length ratio. Area grows with two dimensions, so the ratio gets squared."
+          }
+        ]
+      },
+      {
+        "id": "check-19b",
+        "prompt": "The gap between the triangles is 5/9 of the outer triangle and splits into three congruent trapezoids. What is one trapezoid, compared with the inner triangle?",
+        "options": [
+          {
+            "id": "a",
+            "label": "One trapezoid is 5/27 of the outer triangle, so the ratio is 5/27 to 4/9.",
+            "correct": true,
+            "feedback": "Right, and simplifying 5/27 ÷ 4/9 gives 5/12."
+          },
+          {
+            "id": "b",
+            "label": "One trapezoid is 5/9 of the outer triangle.",
+            "correct": false,
+            "feedback": "That is all three trapezoids together. The three are congruent, so divide by three."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-19-a",
+      "sourceProblem": "2023-19",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "An equilateral triangle sits inside a larger equilateral triangle, and the region between them divides into three congruent trapezoids. This time the inner side is 3/4 of the outer side. What is the ratio of the area of one trapezoid to the area of the inner triangle? Give it as a ratio of relatively prime integers.",
+      "facts": [
+        "Both triangles equilateral",
+        "Inner side is 3/4 of the outer side",
+        "Gap = three congruent trapezoids"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": "7:27",
+          "label": "7:27"
+        },
+        {
+          "letter": "B",
+          "value": "7:16",
+          "label": "7:16"
+        },
+        {
+          "letter": "C",
+          "value": "3:4",
+          "label": "3:4"
+        },
+        {
+          "letter": "D",
+          "value": "9:16",
+          "label": "9:16"
+        }
+      ],
+      "answer": "7:27",
+      "answerLabel": "(A) 7:27",
+      "solution": [
+        "Take the outer triangle's area as 1.",
+        "The inner triangle is (3/4)² = 9/16 of it.",
+        "The gap is 1 − 9/16 = 7/16.",
+        "One trapezoid is 7/16 ÷ 3 = 7/48 of the outer triangle.",
+        "The ratio to the inner triangle is (7/48) ÷ (9/16) = (7/48) × (16/9) = 7/27.",
+        "Answer: A (7:27)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-19-a",
+        "prompt": "Comparing 7:27 with 5:12, the trapezoids take a smaller share of the inner triangle in the 3/4 version than in the 2/3 version.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — 7:27 is less than 5:12, and a larger inner triangle leaves a thinner band.",
+            "correct": true,
+            "feedback": "Correct: 7/27 ≈ 0.259 and 5/12 ≈ 0.417. The band is a fixed share of the outer triangle, but the inner triangle it is compared with has grown."
+          },
+          {
+            "id": "false",
+            "label": "False — a larger inner triangle leaves a wider band, so the ratio must be bigger.",
+            "correct": false,
+            "feedback": "The band is 1 − (side ratio)², which shrinks as the inner triangle grows: 5/9 for 2/3 but only 7/16 for 3/4."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_19",
+      "credit": "Changed-ratio practice authored by Hermes Agent."
+    }
+  },
+  "2023-20": {
+    "intro": "Range, median and mode all respond to the two new numbers. Find which statistic actually blocks you.",
+    "checks": [
+      {
+        "id": "check-20a",
+        "prompt": "The original range is 25 and must double. The list already contains 3, so what is the largest entry that can be added?",
+        "options": [
+          {
+            "id": "a",
+            "label": "53, because 53 − 3 = 50.",
+            "correct": true,
+            "feedback": "Yes. The minimum cannot rise above 3, so the maximum must reach 3 + 50."
+          },
+          {
+            "id": "b",
+            "label": "50, because the range itself is 50.",
+            "correct": false,
+            "feedback": "The range is a distance, not a value. The top number has to be 3 + 50."
+          }
+        ]
+      },
+      {
+        "id": "check-20b",
+        "prompt": "The other new number must not disturb the mode or the median. What is the largest it can be?",
+        "options": [
+          {
+            "id": "a",
+            "label": "7, because 8 would create a second mode and push the median.",
+            "correct": true,
+            "feedback": "Right — 3 must stay the only mode, and the fourth-smallest entry must stay 8."
+          },
+          {
+            "id": "b",
+            "label": "11, because the list already contains 11.",
+            "correct": false,
+            "feedback": "Repeating a value already present would give that value two copies, tying it with 3."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-20-a",
+      "sourceProblem": "2023-20",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Two integers are inserted into the list 4, 4, 9, 12, 27 to double its range, and the mode and median stay the same. What is the maximum possible sum of the two added numbers?",
+      "facts": [
+        "Starting list: 4, 4, 9, 12, 27",
+        "Current range: 27 − 4 = 23",
+        "Median of the new seven-entry list must stay 9, mode must stay 4"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 56,
+          "label": "56"
+        },
+        {
+          "letter": "B",
+          "value": 57,
+          "label": "57"
+        },
+        {
+          "letter": "C",
+          "value": 58,
+          "label": "58"
+        },
+        {
+          "letter": "D",
+          "value": 60,
+          "label": "60"
+        }
+      ],
+      "answer": 58,
+      "answerLabel": "(C) 58",
+      "solution": [
+        "The new range must be 46 and the minimum stays 4, so the largest new entry is 4 + 46 = 50.",
+        "The median of seven entries is the fourth smallest, and it must stay 9; that forces the smaller added number to be at most 8.",
+        "The mode must stay 4 with two copies, so no other value may appear twice. A value already in the list would arrive with one copy and would tie 4 at two copies, so the smaller addition must avoid 4, 9, 12 and 27.",
+        "The largest integer at most 8 that is not already in the list is 8 itself, which appears once — the list becomes 4, 4, 8, 9, 12, 27, 50.",
+        "Its range is 46, its median is 9, and its only mode is 4.",
+        "The maximum sum is 8 + 50 = 58.",
+        "Answer: C (58)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-20-a",
+        "prompt": "Adding 8 was legal in this adapted list but impossible in the original, because the original list already contained an 8.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — a value already present picks up a second copy and ties the mode.",
+            "correct": true,
+            "feedback": "Exactly. The mode rule counts copies, so a value already in the list is the one to avoid, while a brand-new value arrives with a single copy and changes nothing."
+          },
+          {
+            "id": "false",
+            "label": "False — what matters is the value being small, not whether it is already in the list.",
+            "correct": false,
+            "feedback": "The value 8 is small in both lists; the difference is that it appeared once already in the original, which would have made two copies and tied it with 3."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_20",
+      "credit": "Changed-list practice authored by Hermes Agent."
+    }
+  },
 };

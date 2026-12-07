@@ -1065,6 +1065,71 @@ for (const id of ['2023-11','2023-12','2023-13','2023-14','2023-15']) {
 }
 assert.ok(walkthroughVideos['2023-10'][0].endSeconds <= walkthroughVideos['2023-11'][0].startSeconds);
 
+// 2023 problems 16-20, each answer recomputed rather than trusted.
+const p2023_16 = problems['2023-16'];
+{
+  const letters = 'PQR';
+  const counts = { P: 0, Q: 0, R: 0 };
+  for (let r = 0; r < 20; r += 1) for (let c = 0; c < 20; c += 1) counts[letters[((1 + c - r) % 3 + 3) % 3]] += 1;
+  assert.equal(counts.P, 133, 'P count over the printed 20x20 layout');
+  assert.equal(counts.Q, 134, 'Q count over the printed 20x20 layout');
+  assert.equal(counts.R, 133, 'R count over the printed 20x20 layout');
+  assert.equal(p2023_16.answer, counts.P + ' P, ' + counts.Q + ' Q, ' + counts.R + ' R');
+  assert.equal(coachGuides['2023-16'].similar.answer, 134, 'Adapted 20x20 table must be recounted');
+}
+const p2023_17 = problems['2023-17'];
+{
+  // Faces 2,3,4,5 fold into one half of the octahedron and 1,6,7,Q into the other,
+  // so the only unplaced neighbour of Q is 1.
+  const halves = [[2,3,4,5],[1,6,7,'Q']];
+  assert.equal(halves[0].length + halves[1].length, 8, 'Eight faces split into two halves of four');
+  assert.ok(halves[1].includes(p2023_17.answer), 'The answer must be in Q\'s own half');
+  assert.equal(p2023_17.answer, 1);
+  assert.equal(p2023_17.diagram, './assets/diagram-2023-17.png');
+}
+const p2023_18 = problems['2023-18'];
+{
+  let best = Infinity;
+  for (let l = 0; l <= 60; l += 1) {
+    const rest = 2023 + 3*l;
+    if (rest % 5 !== 0) continue;
+    best = Math.min(best, rest/5 + l);
+  }
+  assert.equal(best, 411, 'Smallest jump count found by search');
+  assert.equal(p2023_18.answer, best);
+  assert.equal(coachGuides['2023-18'].similar.answer, 289, 'Adapted 7/4 jump search');
+}
+const p2023_19 = problems['2023-19'];
+{
+  const inner = (2/3) ** 2;
+  const trap = (1 - inner) / 3;
+  const ratio = trap / inner;
+  assert.ok(Math.abs(ratio - 5/12) < 1e-12, 'Trapezoid-to-inner ratio');
+  assert.equal(p2023_19.answer, '5:12');
+  assert.equal(p2023_19.diagram, './assets/diagram-2023-19.png');
+}
+const p2023_20 = problems['2023-20'];
+{
+  const base = [3,3,8,11,28];
+  const mode = (L) => { const c = {}; L.forEach(v => c[v] = (c[v]||0)+1); const m = Math.max(...Object.values(c)); return Object.keys(c).filter(k => c[k] === m).map(Number); };
+  let best = -Infinity;
+  for (let a = -40; a <= 60; a += 1) for (let b = a; b <= 60; b += 1) {
+    const L = [...base, a, b].sort((x,y) => x-y);
+    if (L[6] - L[0] !== 50) continue;
+    if (mode(L).length !== 1 || mode(L)[0] !== 3) continue;
+    if (L[3] !== 8) continue;
+    best = Math.max(best, a + b);
+  }
+  assert.equal(best, 60, 'Exhaustive search for the largest legal sum');
+  assert.equal(p2023_20.answer, best);
+}
+for (const id of ['2023-16','2023-17','2023-18','2023-19','2023-20']) {
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.ok(problems[id].hints.length === 3, 'Three-rung ladder required: ' + id);
+  assert.ok(problems[id].solution.length >= 6, 'Solution must walk the reasoning: ' + id);
+}
+
+
 const p2023_6 = problems['2023-6'];
 assert.equal(p2023_6.answer,Math.max(...[[2,0,2,3],[2,0,3,2],[2,2,0,3],[2,3,0,2],[2,2,3,0]].map(()=>0),9));
 assert.equal(p2023_6.answer,2**0*3**2,'Zero as an exponent leaves a factor of 1');

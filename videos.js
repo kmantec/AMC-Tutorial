@@ -1776,6 +1776,86 @@ export const recommendedVideos = {
     "reviewedAt": "2026-12-06",
     "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_15"
   }],
+  "2023-16": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=1800s",
+      "startSeconds": 1800,
+      "endSeconds": 1920,
+      "segmentLabel": "Problem 16 · 30:00–32:00",
+      "reason": "Counts the table by rows to show why Q, not P, ends with 134.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-06",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_16"
+    }
+  ],
+  "2023-17": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=1920s",
+      "startSeconds": 1920,
+      "endSeconds": 2040,
+      "segmentLabel": "Problem 17 · 32:00–34:00",
+      "reason": "Folds the net into the two halves of the octahedron and places Q among 1, 6 and 7.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-06",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_17"
+    }
+  ],
+  "2023-18": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2040s",
+      "startSeconds": 2040,
+      "endSeconds": 2160,
+      "segmentLabel": "Problem 18 · 34:00–36:00",
+      "reason": "Sets 5r − 3l = 2023 and uses the modulo step to pin the number of left jumps.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-06",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_18"
+    }
+  ],
+  "2023-19": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2160s",
+      "startSeconds": 2160,
+      "endSeconds": 2280,
+      "segmentLabel": "Problem 19 · 36:00–38:00",
+      "reason": "Squares the side ratio, subtracts, and divides the remaining band by three.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-06",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_19"
+    }
+  ],
+  "2023-20": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2280s",
+      "startSeconds": 2280,
+      "endSeconds": 2400,
+      "segmentLabel": "Problem 20 · 38:00–40:00",
+      "reason": "Fixes the new maximum at 3 + 50 and then uses the mode to bound the second number.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-06",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_20"
+    }
+  ],
   "2024-1": [
     {
       "id": "ktzijuZtDas",

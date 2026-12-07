@@ -7485,4 +7485,369 @@ export const problems = {
     "alternative": "Compare with his normal speed. Normally he covers 1/20 mile per minute, which is 3 miles per hour. The detour asks him to cover 7/20 mile in the same 5 minutes, so his speed must be multiplied by 7/5 — and 3 × 7/5 = 4.2. This route avoids the hours conversion entirely.",
     "reviewedAt": "2026-12-06"
   },
+  "2023-16": {
+    "id": "2023-16",
+    "year": 2023,
+    "number": 16,
+    "suggestedPace": "2 min 30 sec",
+    "title": "How many of each letter",
+    "topic": "Number Theory · cyclic patterns",
+    "prompt": "The letters P, Q, and R are entered into a 20 × 20 table according to the pattern shown below. How many Ps, Qs, and Rs will appear in the completed table?",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-16.png",
+    "facts": [
+      "Table is 20 rows by 20 columns — 400 cells",
+      "The pattern repeats every three cells down each column",
+      "Each column starts one letter further along the cycle than the one before"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": "132 P, 134 Q, 134 R",
+        "label": "132 Ps, 134 Qs, 134 Rs"
+      },
+      {
+        "letter": "B",
+        "value": "133 P, 133 Q, 134 R",
+        "label": "133 Ps, 133 Qs, 134 Rs"
+      },
+      {
+        "letter": "C",
+        "value": "133 P, 134 Q, 133 R",
+        "label": "133 Ps, 134 Qs, 133 Rs"
+      },
+      {
+        "letter": "D",
+        "value": "134 P, 132 Q, 134 R",
+        "label": "134 Ps, 132 Qs, 134 Rs"
+      },
+      {
+        "letter": "E",
+        "value": "134 P, 133 Q, 133 R",
+        "label": "134 Ps, 133 Qs, 133 Rs"
+      }
+    ],
+    "answer": "133 P, 134 Q, 133 R",
+    "answerLabel": "(C) 133 Ps, 134 Qs, 133 Rs",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_16",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/16",
+    "hints": [
+      "400 cells and three letters: the counts are bound to be close together, so the question is only which letter gets the two spare cells and where they come from.",
+      "Twenty is two more than a multiple of three, so in every line two letters get seven appearances and the third gets only six — and in each column the letter that loses out is the same one relative to where the column starts.",
+      "In 13 of the 20 columns, P is one of the two letters that appear 7 times, and in the other 7 it appears 6 times. That gives 13 × 7 + 7 × 6 = 133, and R behaves the same way, leaving 400 − 266 = 134 for Q."
+    ],
+    "method": "Count one letter column by column using 20 = 3 × 6 + 2, then get the third count by subtraction.",
+    "score": 9,
+    "ratingReason": "Requires seeing that the surplus of 2 in each line is always taken by the same two letters in a given column, and that the column starting letter rotates; there is no shortcut that avoids this two-level structure.",
+    "solution": [
+      "The table has 20 × 20 = 400 cells, and the letters cycle in order down each column and across each row, so cell (row, column) holds letter number (row + column) counted mod 3.",
+      "In one column of 20 cells the cycle runs 6 full times, which is 18 cells, with 2 left over. So two of the letters appear 7 times in that column and the third appears 6 times.",
+      "The letter that appears only 6 times is the one in the position the cycle reaches last, which shifts by one from column to column.",
+      "Across the 20 columns, P is the short letter in 7 columns and one of the long letters in 13.",
+      "P therefore appears 13 × 7 + 7 × 6 = 91 + 42 = 133 times.",
+      "The same argument applies to R, so R also appears 133 times.",
+      "The remaining cells are Q: 400 − 133 − 133 = 134.",
+      "Answer: C (133 Ps, 134 Qs, 133 Rs)."
+    ],
+    "credit": "AI-authored explanation of the per-column surplus; all three counts were recomputed over the full 20 × 20 grid and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Three letters, 400 cells — find the spares.",
+    "tip": "When the letters are spread as evenly as a repeating pattern allows, do not count all 400 cells. Count the leftovers: 400 = 3 × 133 + 1, so one letter must appear 134 times and the other two 133. That single fact eliminates three of the five choices before you understand the pattern at all, and then you only have to decide which letter is the extra one.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Assuming the three counts must be equal or nearly equal in the order P, Q, R, which picks 133/133/134 and misses that the surplus sits on the middle letter.",
+    "reflection": "The counts are 133, 134, 133. If the table were 21 × 20 instead, would all three letters appear equally often? Explain using 21 = 3 × 7.",
+    "alternative": "Colour the grid by diagonals. Cells with the same (row + column) mod 3 form diagonals of the table, and within a 20 × 20 grid the three diagonals classes have sizes 134, 133 and 133 — the middle class is the one that starts in the corner and ends in the corner. Counting along the longest diagonal identifies the extra letter immediately.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-17": {
+    "id": "2023-17",
+    "year": 2023,
+    "number": 17,
+    "suggestedPace": "2 min 30 sec",
+    "title": "Which face lands right of Q",
+    "topic": "Geometry · nets and polyhedra",
+    "prompt": "A regular octahedron has eight equilateral triangle faces with four faces meeting at each vertex. Jun will make the regular octahedron shown in the figure by folding the piece of paper below. Which numbered face will end up to the right of the shaded region Q?",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-17.png",
+    "facts": [
+      "Eight equilateral triangle faces",
+      "The net has a strip of six triangles, with one above and one below",
+      "Face Q is shaded and sits at the right end of the strip"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "B",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "C",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "D",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "E",
+        "value": 5,
+        "label": "5"
+      }
+    ],
+    "answer": 1,
+    "answerLabel": "(A) 1",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_17",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/17",
+    "hints": [
+      "An octahedron is two pyramids glued at their square middle, and a net like this folds into two groups of four faces — the question is which face is alone in Q's group.",
+      "The faces round the bottom cap close together as one group of four, so whatever is left over belongs to Q's half; count the leftovers before you try to follow every fold.",
+      "Faces 2, 3, 4, 5 form one half and 1, 6, 7, Q the other. In Q's half, 7 goes over the top and 6 sits beside Q on the left, leaving 1 on the right."
+    ],
+    "method": "Split the eight faces into the two halves of the octahedron, then place the faces left over in Q's half.",
+    "score": 9,
+    "ratingReason": "A spatial task with no formula: the answer depends entirely on tracking adjacency through the fold, and the two caps must be placed correctly or the four neighbours of Q come out wrong.",
+    "solution": [
+      "The net is a strip of six triangles with alternating orientation, plus one triangle above the strip and one below.",
+      "Folded up, faces 2, 3, 4 and 5 close into one half of the octahedron — a cap (2) sitting on three faces (3, 4, 5).",
+      "The other four faces, 1, 6, 7 and Q, must then form the opposite half.",
+      "Within that half, 7 folds over the top of the cap position and 6 sits beside Q, so 7 is beyond 6 and 6 is immediately left of Q.",
+      "That accounts for both of Q's neighbours inside its own half; the only face left unplaced is 1.",
+      "So 1 is the face to the right of Q.",
+      "Answer: A (1)."
+    ],
+    "credit": "AI-authored explanation of the two-halves split, checked against LIVE by Po-Shen Loh's written solution and the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "An octahedron is two pyramids on one square.",
+    "tip": "Think of the solid as two square pyramids glued base to base. Each pyramid is four triangles: one face on top and three around it. A net question becomes easy once you decide which four faces close into the first pyramid, because the other four must close into the second — and the face you are asked about is then one of only four candidates.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Reading the net as a flat map and assuming the face to the right of Q is simply the next one drawn, or that the strip stays open so the ends are far apart.",
+    "reflection": "Q has four neighbours: 6 and 1 across its two side edges, and one cap above or below. Which of them can you see without folding anything at all?",
+    "alternative": "Count faces instead of chasing folds. An octahedron has 8 faces and 12 edges, so 8 × 3 ÷ 2 = 12 shared edges. A single face has 3 edges, so 3 neighbours share an edge with it, and the fourth neighbour — the one that closes the solid — meets it at a vertex. Placing 1 as that fourth neighbour is consistent with the count and with the fold.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-18": {
+    "id": "2023-18",
+    "year": 2023,
+    "number": 18,
+    "suggestedPace": "2 min 30 sec",
+    "title": "Greta's fewest jumps",
+    "topic": "Number Theory · modular arithmetic",
+    "prompt": "Greta Grasshopper sits on a long line of lily pads in a pond. From any lily pad, Greta can jump 5 pads to the right or 3 pads to the left. What is the fewest number of jumps Greta must make to reach the lily pad located 2023 pads to the right of her starting position?",
+    "wording": "original",
+    "facts": [
+      "Right jump: 5 pads",
+      "Left jump: 3 pads",
+      "Target: 2023 pads to the right"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 405,
+        "label": "405"
+      },
+      {
+        "letter": "B",
+        "value": 407,
+        "label": "407"
+      },
+      {
+        "letter": "C",
+        "value": 409,
+        "label": "409"
+      },
+      {
+        "letter": "D",
+        "value": 411,
+        "label": "411"
+      },
+      {
+        "letter": "E",
+        "value": 413,
+        "label": "413"
+      }
+    ],
+    "answer": 411,
+    "answerLabel": "(D) 411",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_18",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/18",
+    "hints": [
+      "Two jump sizes and one target: the answer is not simply the target divided by the bigger jump, because that division does not come out even.",
+      "Using only right jumps gets close, and the shortfall has to be repaired by swapping some right jumps for left ones — but each swap changes the position by more than it looks.",
+      "404 right jumps reach 2020, so 3 more pads are needed. One right jump and one left jump together move 2 pads net, and five right with four left move 13 net; the smallest repair that works is four left jumps with 407 right, giving 411 jumps in all."
+    ],
+    "method": "Write 5r − 3l = 2023, reduce modulo 5 to pin l, then take the smallest l that works.",
+    "score": 9,
+    "ratingReason": "A Diophantine optimisation compressed into a contest problem: the learner must both find a combination that works and argue that no smaller total does, and the modulo step is not obvious at this level.",
+    "solution": [
+      "Let r be the number of right jumps and l the number of left jumps. The net displacement is 5r − 3l, which must equal 2023.",
+      "Working modulo 5, the 5r term vanishes, so −3l ≡ 2023 ≡ 3 (mod 5), which means 3l ≡ 2 (mod 5) and then l ≡ 4 (mod 5).",
+      "The total number of jumps is r + l, and from 5r = 2023 + 3l the total equals (2023 + 3l)/5 + l = (2023 + 8l)/5. This grows as l grows, so the smallest allowed l gives the fewest jumps.",
+      "The smallest l with l ≡ 4 (mod 5) is l = 4.",
+      "Then 5r = 2023 + 12 = 2035, so r = 407.",
+      "The total is 407 + 4 = 411 jumps.",
+      "Answer: D (411)."
+    ],
+    "credit": "AI-authored explanation of the modulo step and the minimisation; the minimum was confirmed by exhaustive search and against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Fix the remainder first, then count.",
+    "tip": "Check the last digit before doing anything else. Right jumps land on multiples of 5, so the gap between where she can land and 2023 is decided entirely by the left jumps — and 2023 ends in 3, which is why four left jumps are needed rather than one. Once the number of left jumps is pinned, the right jumps follow from a single division.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Dividing 2023 by 5, rounding up to 405 jumps and stopping there, which reaches only 2025 and ignores that jumps cannot be split.",
+    "reflection": "The answer uses only four left jumps. Why does adding five more left jumps not help, even though it is allowed?",
+    "alternative": "Try adding jump pairs. One right and one left together move 2 pads right using 2 jumps, which is worse than a single right jump's 5 pads, so extra pairs never help efficiency — they only fix the remainder. That is why the solution uses exactly the four left jumps needed for the remainder and no more.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-19": {
+    "id": "2023-19",
+    "year": 2023,
+    "number": 19,
+    "suggestedPace": "2 min",
+    "title": "One trapezoid against the inner triangle",
+    "topic": "Geometry · area ratio",
+    "prompt": "An equilateral triangle is placed inside a larger equilateral triangle so that the region between them can be divided into three congruent trapezoids, as shown below. The side length of the inner triangle is 2/3 the side length of the larger triangle. What is the ratio of the area of one trapezoid to the area of the inner triangle? Give the ratio in the form a:b, where a and b are relatively prime positive integers.",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-19.png",
+    "facts": [
+      "Outer and inner triangles are both equilateral",
+      "Inner side is 2/3 of the outer side",
+      "The gap is three congruent trapezoids"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": "1:3",
+        "label": "1:3"
+      },
+      {
+        "letter": "B",
+        "value": "3:8",
+        "label": "3:8"
+      },
+      {
+        "letter": "C",
+        "value": "5:12",
+        "label": "5:12"
+      },
+      {
+        "letter": "D",
+        "value": "7:16",
+        "label": "7:16"
+      },
+      {
+        "letter": "E",
+        "value": "4:9",
+        "label": "4:9"
+      }
+    ],
+    "answer": "5:12",
+    "answerLabel": "(C) 5:12",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_19",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/19",
+    "hints": [
+      "Nothing here needs a side length in inches: the whole question is about how much of the big triangle is left over once the small one is removed.",
+      "Similar triangles compare areas by the square of their side ratio, so the inner triangle takes a fixed fraction of the whole before the trapezoids are even mentioned.",
+      "The inner triangle is (2/3)² = 4/9 of the outer one, so the three trapezoids share the other 5/9. One trapezoid is 5/27 of the outer triangle, and comparing it with the inner 4/9 gives 5/12."
+    ],
+    "method": "Take the outer triangle as area 1, square the side ratio, subtract, divide by three, then compare with the inner area.",
+    "score": 7,
+    "ratingReason": "Two chained ratios — side to area, then remaining area split three ways — with a final comparison; each step is standard but a learner who forgets to square will answer 2/3-flavoured nonsense that is not offered.",
+    "solution": [
+      "Let the outer triangle have area 1.",
+      "Similar figures compare areas as the square of the side ratio, so the inner triangle has area (2/3)² = 4/9.",
+      "The region between the triangles therefore has area 1 − 4/9 = 5/9.",
+      "That region is three congruent trapezoids, so one trapezoid has area (5/9) ÷ 3 = 5/27.",
+      "The ratio of one trapezoid to the inner triangle is (5/27) ÷ (4/9) = (5/27) × (9/4) = 5/12.",
+      "Written as a ratio of integers, that is 5:12.",
+      "Answer: C (5:12)."
+    ],
+    "credit": "AI-authored explanation of the two chained ratios; the value was re-derived independently and checked against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Side ratios square; they do not carry over.",
+    "tip": "A side ratio of 2/3 does not mean the small triangle is 2/3 of the area — it is 4/9. Whenever a problem gives lengths and asks about areas, square the ratio immediately, before subtracting anything. Forgetting the square is the single most common error here, and it produces answers like 1/3 that look reasonable but are not among the choices.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Subtracting the side ratio instead of the area ratio, giving 1/3 for the gap and an answer of 1:4 that is not offered.",
+    "reflection": "The inner triangle is 4/9 of the outer one, so the three trapezoids together are larger than the inner triangle. Does that match what you see in the figure?",
+    "alternative": "Use real side lengths instead of fractions of the whole. Let the outer side be 3 and the inner side 2. Then the outer area is (√3/4) × 9 and the inner area is (√3/4) × 4. The gap between them is (√3/4) × 5, so one trapezoid is (√3/4) × 5/3. Comparing that with the inner triangle gives (5/3) : 4, which is 5 : 12.",
+    "reviewedAt": "2026-12-06"
+  },
+  "2023-20": {
+    "id": "2023-20",
+    "year": 2023,
+    "number": 20,
+    "suggestedPace": "2 min 30 sec",
+    "title": "Double the range, keep the mode",
+    "topic": "Data · range, median and mode",
+    "prompt": "Two integers are inserted into the list 3, 3, 8, 11, 28 to double its range. The mode and median remain unchanged. What is the maximum possible sum of the two additional numbers?",
+    "wording": "original",
+    "facts": [
+      "Starting list: 3, 3, 8, 11, 28",
+      "Current range: 28 − 3 = 25",
+      "New range must be 50, with mode and median unchanged"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 56,
+        "label": "56"
+      },
+      {
+        "letter": "B",
+        "value": 57,
+        "label": "57"
+      },
+      {
+        "letter": "C",
+        "value": 58,
+        "label": "58"
+      },
+      {
+        "letter": "D",
+        "value": 60,
+        "label": "60"
+      },
+      {
+        "letter": "E",
+        "value": 61,
+        "label": "61"
+      }
+    ],
+    "answer": 60,
+    "answerLabel": "(D) 60",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_20",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/20",
+    "hints": [
+      "The range is a gap between the smallest and largest entries, so doubling it does not mean doubling a number — it means stretching the gap to fifty.",
+      "The smallest entry cannot go up, because 3 is already in the list, so only the largest can move; and the smaller of the two new numbers is constrained by the mode.",
+      "The largest possible entry is 3 + 50 = 53. The other new number must stay below 8, or 8 would tie 3 as a mode, so it is at most 7. The sum is 7 + 53 = 60."
+    ],
+    "method": "Fix the new maximum from 3 + 50, then bound the other entry so 3 stays the only mode.",
+    "score": 8,
+    "ratingReason": "Three statistics interact, and the binding constraint is the mode rather than the range; the learner has to notice that keeping the median leaves room but keeping the mode does not.",
+    "solution": [
+      "The current range is 28 − 3 = 25, so the new range must be 50.",
+      "The list still contains 3, so the new minimum is at most 3. For the range to be as large as possible the minimum stays at 3.",
+      "That forces the new maximum to be 3 + 50 = 53, so no added number can exceed 53.",
+      "For the mode to stay 3, no other value may occur as often. There are two 3s, so the other numbers may appear at most twice — and if an added number were 8, then 8 would also appear twice and 3 would no longer be the unique mode.",
+      "The smaller added number must therefore be at most 7.",
+      "Adding 7 and 53 gives the list 3, 3, 7, 8, 11, 28, 53, whose range is 50, whose median is the fourth entry 8, and whose only mode is 3.",
+      "The maximum sum is 7 + 53 = 60.",
+      "Answer: D (60)."
+    ],
+    "credit": "AI-authored explanation of the interacting constraints; the maximum was confirmed by exhaustive search over integer pairs and against the 2023 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Range is a gap, not a number.",
+    "tip": "Doubling the range does not double anything you can point at: it doubles the distance between the smallest and largest entries. Since the smallest entry is already present and cannot rise, all the stretching happens at the top. After that, the mode is what stops you pushing further — check whether the number you want to add would tie the current mode before assuming it is allowed.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Trying to double 28, or adding 8 as the small number without noticing that it ties the two 3s and destroys the unique mode.",
+    "reflection": "The answer adds 7 and 53. Why is adding 8 and 52 not allowed, even though 8 is closer to the middle and the range still works?",
+    "alternative": "Work backwards from each choice. The median of seven entries is the fourth smallest, so 8 must sit in that position, which forces the smaller addition below 8. Testing the largest choice 61 needs the additions to sum to 61 with one of them at most 7, forcing the other to 54 — and 54 exceeds the maximum entry 53.",
+    "reviewedAt": "2026-12-06"
+  },
 };
