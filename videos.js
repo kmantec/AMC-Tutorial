@@ -1856,6 +1856,86 @@ export const recommendedVideos = {
       "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_20"
     }
   ],
+  "2023-21": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2400s",
+      "startSeconds": 2400,
+      "endSeconds": 2580,
+      "segmentLabel": "Problem 21 · 40:00–43:00",
+      "reason": "Fixes the target sum at 15 and follows the group containing 9 through both cases.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_21"
+    }
+  ],
+  "2023-22": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2580s",
+      "startSeconds": 2580,
+      "endSeconds": 2700,
+      "segmentLabel": "Problem 22 · 43:00–45:00",
+      "reason": "Writes the sequence in two letters, reaches x cubed y to the fifth, and matches the prime exponents.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_22"
+    }
+  ],
+  "2023-23": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2700s",
+      "startSeconds": 2700,
+      "endSeconds": 2880,
+      "segmentLabel": "Problem 23 · 45:00–48:00",
+      "reason": "Counts the four possible diamond blocks, notes they cannot overlap, and divides by four to the ninth.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_23"
+    }
+  ],
+  "2023-24": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=2880s",
+      "startSeconds": 2880,
+      "endSeconds": 3060,
+      "segmentLabel": "Problem 24 · 48:00–51:00",
+      "reason": "Sets the trapezoid area equal to the triangle area using squared ratios and solves for h.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_24"
+    }
+  ],
+  "2023-25": [
+    {
+      "id": "DBqko2xATxs",
+      "title": "2023 AMC 8 Full Solutions",
+      "channel": "Interstigation",
+      "watchUrl": "https://www.youtube.com/watch?v=DBqko2xATxs&t=3060s",
+      "startSeconds": 3060,
+      "endSeconds": 3240,
+      "segmentLabel": "Problem 25 · 51:00–54:00",
+      "reason": "Bounds the common difference from both ends, pins the gap at 17, then uses the second term to pin the start.",
+      "reviewNote": "Hermes Agent recommendation: segment boundaries were read from the video's own English captions, which announce each question number.",
+      "reviewBasis": "Video captions with per-question timestamps",
+      "reviewedAt": "2026-12-07",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_25"
+    }
+  ],
   "2024-1": [
     {
       "id": "ktzijuZtDas",

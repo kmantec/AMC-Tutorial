@@ -7850,4 +7850,369 @@ export const problems = {
     "alternative": "Work backwards from each choice. The median of seven entries is the fourth smallest, so 8 must sit in that position, which forces the smaller addition below 8. Testing the largest choice 61 needs the additions to sum to 61 with one of them at most 7, forcing the other to 54 — and 54 exceeds the maximum entry 53.",
     "reviewedAt": "2026-12-06"
   },
+  "2023-21": {
+    "id": "2023-21",
+    "year": 2023,
+    "number": 21,
+    "suggestedPace": "3 min",
+    "title": "Three groups, one sum",
+    "topic": "Number Theory · partitions",
+    "prompt": "Alina writes the numbers 1, 2, 3, …, 9 on separate cards, one number per card. She wishes to divide the cards into 3 groups of 3 cards so that the sum of the numbers in each group will be the same. In how many ways can this be done?",
+    "wording": "original",
+    "facts": [
+      "Cards are 1 through 9, one card each",
+      "Three groups of three cards",
+      "Every group must have the same sum"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "C",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "D",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "E",
+        "value": 4,
+        "label": "4"
+      }
+    ],
+    "answer": 2,
+    "answerLabel": "(C) 2",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_21",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/21",
+    "hints": [
+      "Nine cards, three equal piles, and every pile must hold the same total: something about the cards is fixed before any arrangement is chosen.",
+      "Once that target is fixed, the pile holding the largest card is almost completely determined — the other two cards in it have only a few ways to reach the target.",
+      "The total is 45, so each group sums to 15. With 9 in a group the partners must add to 6: either 1 and 5 or 2 and 4. Following each case to the end gives exactly 2 groupings."
+    ],
+    "method": "Fix the common sum, then branch on the group containing the largest card.",
+    "score": 9,
+    "ratingReason": "The two cases look symmetric but do not behave alike: one forces a unique completion and the other forces a different one, and counting arrangements rather than groups is the trap.",
+    "solution": [
+      "The total of the cards is 1 + 2 + … + 9 = 45, so each of the three groups must sum to 45 ÷ 3 = 15.",
+      "Look at the group containing 9. Its other two cards must add to 6, so the possibilities are 1 and 5, or 2 and 4.",
+      "Case 1: the group is 9, 1, 5. The remaining cards are 2, 3, 4, 6, 7, 8. The group containing 8 needs partners adding to 7, and only 3 and 4 are available, so that group is 8, 3, 4 and the last group is 7, 2, 6. Both sum correctly, so this case gives one grouping.",
+      "Case 2: the group is 9, 2, 4. The remaining cards are 1, 3, 5, 6, 7, 8. The group containing 8 needs partners adding to 7, and only 1 and 6 are available, so that group is 8, 1, 6 and the last group is 7, 3, 5. This also sums correctly, giving a second grouping.",
+      "No other option existed for 9's partners, so the list is complete: two groupings.",
+      "Answer: C (2)."
+    ],
+    "credit": "AI-authored case analysis; the count of 2 was confirmed by exhaustive enumeration of all partitions of 1–9 into three triples summing to 15.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Find the target sum first.",
+    "tip": "Whenever a problem asks you to split numbers into equal-sum groups, the common sum is not a mystery — it is the total divided by the number of groups. Compute it before you look at the numbers, because every later step is a search for pairs that reach a fixed target rather than open-ended guessing.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Reporting the number of arrangements (with the groups in order) instead of the number of groupings, or stopping after finding the first case.",
+    "reflection": "Both cases used the group containing 9. Why is starting from the largest card a better plan than starting from 1?",
+    "alternative": "List every triple that sums to 15 instead of branching on 9. There are only eight: 1-5-9, 1-6-8, 2-4-9, 2-5-8, 2-6-7, 3-4-8, 3-5-7 and 4-5-6. Now look for three of them that use each digit exactly once, and exactly two combinations work: 1-5-9 with 2-6-7 and 3-4-8, or 1-6-8 with 2-4-9 and 3-5-7. The list is short enough to write out, and it confirms the case analysis rather than replacing it with a guess.",
+    "reviewedAt": "2026-12-07"
+  },
+  "2023-22": {
+    "id": "2023-22",
+    "year": 2023,
+    "number": 22,
+    "suggestedPace": "3 min",
+    "title": "The sixth term tells all",
+    "topic": "Algebra · recursion and prime factors",
+    "prompt": "In a sequence of positive integers, each term after the second is the product of the previous two terms. The sixth term in the sequence is 4000. What is the first term?",
+    "wording": "original",
+    "facts": [
+      "Positive integers only",
+      "Each term is the product of the two before it",
+      "Sixth term is 4000"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "B",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "C",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "D",
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "letter": "E",
+        "value": 10,
+        "label": "10"
+      }
+    ],
+    "answer": 5,
+    "answerLabel": "(D) 5",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_22",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/22",
+    "hints": [
+      "Nothing here is arithmetic on numbers you know: the first two terms are unknown, so every later term is built out of them.",
+      "Write the first few terms with letters instead of numbers and watch the exponents of the first term and the second term — they follow a pattern of their own.",
+      "If the terms are x, y, xy, xy², x²y³, x³y⁵, then the sixth is x³y⁵ = 4000 = 2⁵ · 5³. A fifth power dividing 4000 must be 1 or 32, and 32 forces y = 2 and x = 5."
+    ],
+    "method": "Express the sixth term in terms of the first two, then match prime exponents.",
+    "score": 8,
+    "ratingReason": "Requires two independent moves — symbolic recursion to get x³y⁵ and a prime-factorisation check — and the exponent pattern is easy to mis-tally.",
+    "solution": [
+      "Let the first term be x and the second be y.",
+      "Then the third is xy, the fourth is y · xy = xy², the fifth is xy · xy² = x²y³, and the sixth is xy² · x²y³ = x³y⁵.",
+      "So x³y⁵ = 4000, and 4000 = 2⁵ × 5³ = 32 × 125.",
+      "Because x and y are positive integers, y⁵ must divide 4000. A fifth power dividing 4000 can only be 1 or 32, and y⁵ = 1 would need x³ = 4000, which is impossible since 4000 is not a perfect cube.",
+      "So y⁵ = 32 and y = 2.",
+      "Then x³ = 4000 ÷ 32 = 125, giving x = 5.",
+      "Check: 5, 2, 10, 20, 200, 4000.",
+      "Answer: D (5)."
+    ],
+    "credit": "AI-authored explanation of the exponent pattern and the fifth-power check; the solution was confirmed by searching all positive integer starting pairs.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Unknown starts mean letters, not numbers.",
+    "tip": "When a sequence is defined by multiplying previous terms and you are told a late term, the first two terms are the only unknowns — so write the sequence in letters. The exponents you get are Fibonacci-shaped, and that shape is the whole problem: match it to the prime factorisation of the given number and the unknowns drop out.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Assuming the six terms grow like an arithmetic sequence, or forgetting that y⁵ could be 1 before checking whether 4000 is a perfect cube.",
+    "reflection": "The exponents 1, 1, 2, 3, 5 appear on x and y in a Fibonacci pattern. Where does that pattern come from?",
+    "alternative": "Work backwards from 4000 instead. The sixth term is the product of the fifth and fourth, and the fifth is the product of the fourth and third — so dividing 4000 by a candidate fifth term must leave a whole number that itself splits the same way. Trying the small divisors of 4000 recovers 200 and 20 quickly.",
+    "reviewedAt": "2026-12-07"
+  },
+  "2023-23": {
+    "id": "2023-23",
+    "year": 2023,
+    "number": 23,
+    "suggestedPace": "3 min",
+    "title": "Looking for the shaded diamond",
+    "topic": "Probability · counting outcomes",
+    "prompt": "Each square in a 3 × 3 grid is randomly filled with one of the 4 shaded-and-unshaded tiles shown below. Choose a tile independently for each square, with all four tiles equally likely. What is the probability that the tiling will contain a large shaded diamond in one of the smaller 2 × 2 grids? Express your answer as a common fraction. Below is an example of such a tiling.",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-23.png",
+    "facts": [
+      "Nine cells, four equally likely tiles each",
+      "A diamond needs a 2 × 2 block",
+      "Four possible 2 × 2 blocks in a 3 × 3 grid"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": "1/1024",
+        "label": "1/1024"
+      },
+      {
+        "letter": "B",
+        "value": "1/256",
+        "label": "1/256"
+      },
+      {
+        "letter": "C",
+        "value": "1/64",
+        "label": "1/64"
+      },
+      {
+        "letter": "D",
+        "value": "1/16",
+        "label": "1/16"
+      },
+      {
+        "letter": "E",
+        "value": "1/4",
+        "label": "1/4"
+      }
+    ],
+    "answer": "1/64",
+    "answerLabel": "(C) 1/64",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_23",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/23",
+    "hints": [
+      "Nine independent choices, so the bottom of the fraction is fixed — the work is entirely in counting the tilings that contain the diamond.",
+      "A diamond lives in one 2 × 2 block, and there are four such blocks; inside a block the diamond forces all four tiles, while the other five cells stay free.",
+      "Each of the 4 blocks can be completed in 4⁵ ways, giving 4 × 4⁵ = 4⁶ favourable tilings. Two blocks cannot both hold a diamond, so nothing is double-counted, and 4⁶/4⁹ = 1/64."
+    ],
+    "method": "Count the favourable tilings block by block, then divide by 4⁹.",
+    "score": 9,
+    "ratingReason": "The counting is easy once you see that a diamond forces a whole 2 × 2 block, but the overlap argument is what stops a learner from double counting, and it is the part most likely to be skipped.",
+    "solution": [
+      "There are nine cells and four choices each, so the number of tilings is 4⁹.",
+      "A shaded diamond is formed around one interior lattice point, so it occupies one of the four 2 × 2 blocks of the grid.",
+      "Fix one such block. For the four tiles in it to form the diamond, each must have its shaded corner pointing at the shared centre — one specific tile per cell, so the block is forced.",
+      "The other five cells are unconstrained, so each chosen block gives 4⁵ = 1024 tilings, and the four blocks give 4 × 4⁵ = 4⁶ tilings in total.",
+      "Two different blocks cannot both contain a diamond: they would share a cell, and the shared cell would need two different tiles at once.",
+      "So the favourable count is exactly 4⁶, and the probability is 4⁶/4⁹ = 1/4³ = 1/64.",
+      "Answer: C (1/64)."
+    ],
+    "credit": "AI-authored explanation of the forcing and the overlap argument; the answer was confirmed by exhaustive enumeration of all 4⁹ tilings under the tile model.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "One forced block, five free cells.",
+    "tip": "When a shape has to appear somewhere in a grid, count by choosing where it appears and then count what is still free. The fixed shape usually pins a small group of cells completely, and the rest of the grid multiplies freely — that is what turns a scary 4⁹ into a short product.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Multiplying 4 by 4⁹ or 4⁵ by 4⁵, which treats the four possible positions as independent when they are mutually exclusive.",
+    "reflection": "Two diamonds cannot share a cell. What does that tell you about adding the four cases instead of multiplying them?",
+    "alternative": "Count the complement another way. A tiling with no diamond means that at each of the four interior vertices, at least one of the four surrounding tiles points away from it. Inclusion-exclusion over the four vertices would give the same 4⁹ − 4⁶ count, which is a longer route to the same fraction and a check on the no-overlap claim.",
+    "reviewedAt": "2026-12-07"
+  },
+  "2023-24": {
+    "id": "2023-24",
+    "year": 2023,
+    "number": 24,
+    "suggestedPace": "3 min",
+    "title": "Equal shaded areas, two heights",
+    "topic": "Geometry · similar triangles",
+    "prompt": "Isosceles triangle ABC has equal side lengths AB and BC. In the figures below, segments are drawn parallel to AC so that the shaded portions of triangle ABC have the same area. The heights of the two unshaded portions are 11 and 5 units, respectively. What is the height h of triangle ABC? Give your answer as a decimal.",
+    "wording": "original",
+    "diagram": "./assets/diagram-2023-24.png",
+    "facts": [
+      "AB = BC, so the altitude from B meets AC at its midpoint",
+      "Each figure cuts the triangle with a segment parallel to AC",
+      "The two shaded regions have equal area",
+      "Unshaded heights are 11 (top triangle) and 5 (bottom trapezoid)"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 14.6,
+        "label": "14.6"
+      },
+      {
+        "letter": "B",
+        "value": 14.8,
+        "label": "14.8"
+      },
+      {
+        "letter": "C",
+        "value": 15,
+        "label": "15"
+      },
+      {
+        "letter": "D",
+        "value": 15.2,
+        "label": "15.2"
+      },
+      {
+        "letter": "E",
+        "value": 15.4,
+        "label": "15.4"
+      }
+    ],
+    "answer": 14.6,
+    "answerLabel": "(A) 14.6",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_24",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/24",
+    "hints": [
+      "Two pictures, one triangle: the shaded shape is a trapezoid in one and a triangle in the other, and only their equality links the two.",
+      "Both figures contain a triangle cut off by a line parallel to the base, so each piece is similar to the whole — express each area as a squared fraction of the whole.",
+      "Left figure: the shaded trapezoid is 1 − (11/h)² of the whole. Right figure: the shaded triangle is ((h−5)/h)² of the whole. Setting them equal gives h² − 121 = h² − 10h + 25, so h = 14.6."
+    ],
+    "method": "Write both shaded areas as fractions of the whole triangle using squared similarity ratios, then equate.",
+    "score": 10,
+    "ratingReason": "The hardest problem in the paper: it needs similarity twice, in two different configurations, and the habit of measuring a height from the apex rather than from the base.",
+    "solution": [
+      "Let the whole triangle have area a. A segment parallel to the base cuts off a smaller triangle similar to ABC, with heights in the same ratio as the areas' square roots.",
+      "Left figure: the unshaded triangle at the top has height 11 and is similar to ABC with linear ratio 11/h, so its area is a(11/h)². The shaded trapezoid therefore has area a(1 − (11/h)²).",
+      "Right figure: the shaded triangle at the top has height h − 5, so its linear ratio is (h − 5)/h and its area is a((h − 5)/h)².",
+      "The two shaded areas are equal, so 1 − (11/h)² = ((h − 5)/h)².",
+      "Multiply through by h²: h² − 121 = (h − 5)² = h² − 10h + 25.",
+      "The h² terms cancel, leaving −121 = −10h + 25, so 10h = 146 and h = 14.6.",
+      "Answer: A (14.6)."
+    ],
+    "credit": "AI-authored explanation of the two similarity ratios; the value was confirmed by solving the equation symbolically and checking that both shaded areas agree numerically.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Heights from the apex, areas from the square.",
+    "tip": "In a triangle cut by a line parallel to the base, always measure the small triangle's height from the apex. The similarity ratio is that height over h, and the area ratio is the square of it. The trapezoid is then simply the leftover 1 minus that square, which turns a picture problem into a one-line equation.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Treating the shaded trapezoid's area as proportional to 11/h rather than to 1 − (11/h)², or measuring the right-hand height as 5 instead of h − 5.",
+    "reflection": "The h² terms cancelled. What would have happened if only one side had been squared?",
+    "alternative": "Test the choices instead of solving. For each candidate h, compute 1 − (11/h)² and compare with ((h − 5)/h)². Only h = 14.6 makes both equal, and the values are far enough apart that one decimal place is decisive.",
+    "reviewedAt": "2026-12-07"
+  },
+  "2023-25": {
+    "id": "2023-25",
+    "year": 2023,
+    "number": 25,
+    "suggestedPace": "3 min",
+    "title": "Fifteen equally spaced integers",
+    "topic": "Algebra · arithmetic sequences",
+    "prompt": "Fifteen integers a₁, a₂, a₃, …, a₁₅ are arranged in order on a number line. The integers are equally spaced and have the property that 1 ≤ a₁ ≤ 10, 13 ≤ a₂ ≤ 20, and 241 ≤ a₁₅ ≤ 250. What is the sum of the digits of a₁₄?",
+    "wording": "original",
+    "facts": [
+      "Fifteen terms, equally spaced, all integers",
+      "1 ≤ a₁ ≤ 10",
+      "13 ≤ a₂ ≤ 20",
+      "241 ≤ a₁₅ ≤ 250"
+    ],
+    "options": [
+      {
+        "letter": "A",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "B",
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "letter": "C",
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "letter": "D",
+        "value": 11,
+        "label": "11"
+      },
+      {
+        "letter": "E",
+        "value": 12,
+        "label": "12"
+      }
+    ],
+    "answer": 8,
+    "answerLabel": "(A) 8",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_25",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2023/problem/25",
+    "hints": [
+      "Fifteen equally spaced integers are one arithmetic sequence, so the whole thing is decided by the first term and the gap.",
+      "The gap is squeezed from both directions: the largest possible first term with the smallest possible fifteenth term gives a lower bound, and the reverse gives an upper bound.",
+      "Those bounds make the gap exactly 17. Then a₁₅ ≥ 241 forces a₁ ≥ 3, while a₂ ≤ 20 forbids a₁ > 3, so a₁ = 3 and a₁₄ = 3 + 13 × 17 = 224, whose digits sum to 8."
+    ],
+    "method": "Bound the common difference from both ends, pin it, then use a₂ to pin the first term.",
+    "score": 9,
+    "ratingReason": "Two rounds of bounding — first on the gap, then on the start — and each round needs the tightest possible extremes rather than a rough estimate.",
+    "solution": [
+      "Because the fifteen integers are equally spaced, a₁₅ = a₁ + 14d where d is the common difference.",
+      "Using the largest possible a₁ = 10 and the smallest possible a₁₅ = 241 gives d ≥ (241 − 10)/14 = 16.5, and since d is an integer, d ≥ 17.",
+      "Using the smallest possible a₁ = 1 and the largest possible a₁₅ = 250 gives d ≤ (250 − 1)/14 ≈ 17.8, and since d is an integer, d ≤ 17.",
+      "So d = 17 exactly, and a₁₅ = a₁ + 238.",
+      "The condition a₁₅ ≥ 241 gives a₁ ≥ 3, while a₂ = a₁ + 17 ≤ 20 gives a₁ ≤ 3.",
+      "Therefore a₁ = 3 and d = 17, so a₁₄ = 3 + 13 × 17 = 224.",
+      "The sum of the digits of 224 is 2 + 2 + 4 = 8.",
+      "Answer: A (8)."
+    ],
+    "credit": "AI-authored explanation of the two-sided bound; the sequence was confirmed by searching every starting value and gap that satisfies all three conditions.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Squeeze the gap from both ends.",
+    "tip": "When a problem gives ranges for the first and last terms of an arithmetic sequence, the gap is trapped between two fractions: one from the largest start with the smallest end, one from the smallest start with the largest end. If those two bounds round to the same integer, the gap is not a guess — it is forced, and everything else follows by substitution.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Using the middle of each range instead of its extremes, which gives a gap of 17.1 and then a fractional or wrong sequence.",
+    "reflection": "The gap was forced to 17 before a₁ was known. Why does a₂, not a₁, decide the final value?",
+    "alternative": "Work from a₂ instead of a₁. Writing a₂ = b and a₁₅ = b + 13d gives 13d between 221 and 237, so d is 17 again, and b between 13 and 20 with a₁ = b − 17 between 1 and 10 forces b = 20 and a₁ = 3.",
+    "reviewedAt": "2026-12-07"
+  },
 };

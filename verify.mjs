@@ -1123,6 +1123,82 @@ const p2023_20 = problems['2023-20'];
   assert.equal(best, 60, 'Exhaustive search for the largest legal sum');
   assert.equal(p2023_20.answer, best);
 }
+
+// 2023 problems 21-25, each answer recomputed rather than trusted.
+const p2023_21 = problems['2023-21'];
+{
+  const triples = [[1,5,9],[1,6,8],[2,4,9],[2,5,8],[2,6,7],[3,4,8],[3,5,7],[4,5,6]];
+  let ways = 0;
+  for (let a = 0; a < triples.length; a += 1) for (let b = a+1; b < triples.length; b += 1) for (let c = b+1; c < triples.length; c += 1) {
+    const used = [...triples[a], ...triples[b], ...triples[c]].sort((x,y) => x-y);
+    if (used.join(',') === '1,2,3,4,5,6,7,8,9') ways += 1;
+  }
+  assert.equal(ways, 2, 'Partitions of 1..9 into three triples summing to 15');
+  assert.equal(p2023_21.answer, ways);
+}
+const p2023_22 = problems['2023-22'];
+{
+  let found = null;
+  for (let x = 1; x <= 40 && !found; x += 1) for (let y = 1; y <= 40 && !found; y += 1) {
+    const s = [x, y];
+    for (let i = 0; i < 4; i += 1) s.push(s[s.length-1] * s[s.length-2]);
+    if (s[5] === 4000) found = x;
+  }
+  assert.equal(found, 5, 'Only one positive integer starting pair reaches 4000');
+  assert.equal(p2023_22.answer, found);
+}
+const p2023_23 = problems['2023-23'];
+{
+  const dirs = { BR: 0, BL: 1, TR: 2, TL: 3 };
+  const need = { '0,0': 'BR', '0,1': 'BL', '1,0': 'TR', '1,1': 'TL' };
+  let fav = 0;
+  for (let mask = 0; mask < 4 ** 9; mask += 1) {
+    const g = [];
+    let m = mask;
+    for (let i = 0; i < 9; i += 1) { g.push(m % 4); m = Math.floor(m / 4); }
+    let hit = false;
+    for (let r = 0; r < 2 && !hit; r += 1) for (let c = 0; c < 2 && !hit; c += 1) {
+      let ok = true;
+      for (const [key, d] of Object.entries(need)) {
+        const [dr, dc] = key.split(',').map(Number);
+        if (g[(r+dr)*3 + (c+dc)] !== dirs[d]) ok = false;
+      }
+      if (ok) hit = true;
+    }
+    if (hit) fav += 1;
+  }
+  assert.equal(fav, 4096, 'Favourable tilings out of 4^9');
+  assert.equal(p2023_23.answer, '1/64');
+  assert.equal(p2023_23.diagram, './assets/diagram-2023-23.png');
+}
+const p2023_24 = problems['2023-24'];
+{
+  const h = 146 / 10;
+  assert.ok(Math.abs((1 - (11/h) ** 2) - ((h - 5)/h) ** 2) < 1e-9, 'Both shaded areas must agree at h = 14.6');
+  assert.equal(p2023_24.answer, h);
+  assert.equal(p2023_24.diagram, './assets/diagram-2023-24.png');
+  const h2 = 180 / 12;
+  assert.ok(Math.abs((1 - (12/h2) ** 2) - ((h2 - 6)/h2) ** 2) < 1e-9, 'Adapted heights must agree at h = 15');
+  assert.equal(coachGuides['2023-24'].similar.answer, h2);
+}
+const p2023_25 = problems['2023-25'];
+{
+  const hits = [];
+  for (let a1 = 1; a1 <= 10; a1 += 1) for (let d = 1; d <= 40; d += 1) {
+    if (13 <= a1 + d && a1 + d <= 20 && 241 <= a1 + 14*d && a1 + 14*d <= 250) hits.push([a1, d]);
+  }
+  assert.deepEqual(hits, [[3, 17]], 'Exactly one sequence satisfies all three conditions');
+  const a14 = 3 + 13 * 17;
+  assert.equal(String(a14).split('').reduce((s, ch) => s + Number(ch), 0), 8);
+  assert.equal(p2023_25.answer, 8);
+  assert.equal(coachGuides['2023-25'].similar.answer, String(3 + 12*17).split('').reduce((s, ch) => s + Number(ch), 0));
+}
+for (const id of ['2023-21','2023-22','2023-23','2023-24','2023-25']) {
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.ok(problems[id].hints.length === 3, 'Three-rung ladder required: ' + id);
+  assert.equal(walkthroughVideos[id][0].id, 'DBqko2xATxs');
+}
+
 for (const id of ['2023-16','2023-17','2023-18','2023-19','2023-20']) {
   assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
   assert.ok(problems[id].hints.length === 3, 'Three-rung ladder required: ' + id);

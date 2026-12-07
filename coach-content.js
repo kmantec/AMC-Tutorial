@@ -10565,4 +10565,523 @@ export const coachGuides = {
       "credit": "Changed-list practice authored by Hermes Agent."
     }
   },
+  "2023-21": {
+    "intro": "Before you arrange anything, the sum each group needs is already decided by the total.",
+    "checks": [
+      {
+        "id": "check-21a",
+        "prompt": "The nine cards sum to 45 and must split into three equal groups. What is each group's sum?",
+        "options": [
+          {
+            "id": "a",
+            "label": "15, because 45 ÷ 3 = 15.",
+            "correct": true,
+            "feedback": "Yes — and every later step is just finding triples that reach 15."
+          },
+          {
+            "id": "b",
+            "label": "9, because the middle card is 5 and the group has three cards.",
+            "correct": false,
+            "feedback": "The middle card is not the group sum; the total has to be shared out, and 45 ÷ 3 is what shares it."
+          }
+        ]
+      },
+      {
+        "id": "check-21b",
+        "prompt": "The group containing 9 needs two more cards summing to 6. Which pairs are possible?",
+        "options": [
+          {
+            "id": "a",
+            "label": "1 and 5, or 2 and 4.",
+            "correct": true,
+            "feedback": "Right, and those two options are what make the two separate cases."
+          },
+          {
+            "id": "b",
+            "label": "3 and 3, or 1 and 5, or 2 and 4.",
+            "correct": false,
+            "feedback": "There is only one card of each number, so 3 and 3 is impossible — no repeats allowed."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-21-a",
+      "sourceProblem": "2023-21",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "The numbers 1, 2, 3, …, 8 are written on separate cards, one number per card. In how many ways can the cards be divided into 2 groups of 4 cards so that the two groups have the same sum?",
+      "facts": [
+        "Cards are 1 through 8",
+        "Two groups of four cards",
+        "Both groups must have the same sum"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "letter": "B",
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "letter": "C",
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "letter": "D",
+          "value": 5,
+          "label": "5"
+        }
+      ],
+      "answer": 4,
+      "answerLabel": "(C) 4",
+      "solution": [
+        "The cards sum to 1 + 2 + … + 8 = 36, so each group of four must sum to 18.",
+        "The group containing 1 needs three more cards summing to 17 from 2 to 8.",
+        "Those triples are 2-7-8, 3-6-8, 4-5-8 and 4-6-7 — four of them, and no others.",
+        "Each triple determines the whole division, because the remaining four cards must sum to 36 − 18 = 18 automatically.",
+        "The two groups are not labelled, so counting the group containing 1 counts every division exactly once.",
+        "Answer: C (4)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-21-a",
+        "prompt": "The count of groupings is half the number of ways to choose the first group, because the two groups are interchangeable.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — choosing a group and choosing its complement give the same division.",
+            "correct": true,
+            "feedback": "Exactly. Listing groups of four counts every split twice, once from each side, so the answer is the number of legal first groups."
+          },
+          {
+            "id": "false",
+            "label": "False — each group is labelled, so the two choices are different divisions.",
+            "correct": false,
+            "feedback": "The problem asks for divisions, not labelled groups, so a division and its mirror image are the same division."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_21",
+      "credit": "Changed-size practice authored by Hermes Agent."
+    }
+  },
+  "2023-22": {
+    "intro": "Two unknown starting numbers control everything: write the sequence in letters before touching 4000.",
+    "checks": [
+      {
+        "id": "check-22a",
+        "prompt": "If the first two terms are x and y, what is the fourth term?",
+        "options": [
+          {
+            "id": "a",
+            "label": "xy², because the fourth is the second times the third.",
+            "correct": true,
+            "feedback": "Right: y · xy = xy², and the exponents start following their own pattern."
+          },
+          {
+            "id": "b",
+            "label": "x²y, because each term multiplies both previous terms.",
+            "correct": false,
+            "feedback": "Only the two immediately previous terms are multiplied, so the third is xy and the fourth is y times that."
+          }
+        ]
+      },
+      {
+        "id": "check-22b",
+        "prompt": "The sixth term works out to x³y⁵ = 4000 = 2⁵ · 5³. What does that force?",
+        "options": [
+          {
+            "id": "a",
+            "label": "y⁵ must be 1 or 32; 32 works, giving y = 2 and x = 5.",
+            "correct": true,
+            "feedback": "Yes — and y⁵ = 1 would need 4000 to be a perfect cube, which it is not."
+          },
+          {
+            "id": "b",
+            "label": "y = 2 because 5³ must sit under y⁵.",
+            "correct": false,
+            "feedback": "Check the actual division: 4000 ÷ 32 = 125 = 5³, so x = 5 comes after y is fixed, not before."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-22-a",
+      "sourceProblem": "2023-22",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "In a sequence of positive integers, each term after the second is the product of the previous two terms. The sixth term is 1944. What is the first term?",
+      "facts": [
+        "Positive integers",
+        "Each term is the product of the two before it",
+        "Sixth term is 1944"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "letter": "B",
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "letter": "C",
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "letter": "D",
+          "value": 6,
+          "label": "6"
+        }
+      ],
+      "answer": 2,
+      "answerLabel": "(A) 2",
+      "solution": [
+        "Write the sequence with first term x and second term y: x, y, xy, xy², x²y³, x³y⁵.",
+        "So x³y⁵ = 1944. Factorising, 1944 = 2³ × 3⁵ = 8 × 243.",
+        "Because x and y are positive integers, y⁵ must divide 1944, and the only fifth powers of integers dividing it are 1, 32 and 243.",
+        "y⁵ = 1 would need x³ = 1944, not a perfect cube. y⁵ = 32 would need x³ = 60.75, not an integer. So y⁵ = 243 and y = 3.",
+        "Then x³ = 1944 ÷ 243 = 8, so x = 2.",
+        "Check: 2, 3, 6, 18, 108, 1944.",
+        "Answer: A (2)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-22-a",
+        "prompt": "Here y = 3 gave the clean division, not y = 2. The fifth power has to divide the sixth term exactly.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — y⁵ divides x³y⁵, so the right fifth power is the one that leaves a perfect cube.",
+            "correct": true,
+            "feedback": "Exactly. Both conditions have to hold at once: y⁵ divides the number, and what remains must be a perfect cube."
+          },
+          {
+            "id": "false",
+            "label": "False — any integer y works as long as x is allowed to be a fraction.",
+            "correct": false,
+            "feedback": "The sequence is made of positive integers, so x must be a whole number too, which is what rules out the other fifth powers."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_22",
+      "credit": "Changed-target practice authored by Hermes Agent."
+    }
+  },
+  "2023-23": {
+    "intro": "A diamond needs a whole 2 × 2 block to agree. Count the blocks, then count what stays free.",
+    "checks": [
+      {
+        "id": "check-23a",
+        "prompt": "How many tilings are possible in total?",
+        "options": [
+          {
+            "id": "a",
+            "label": "4⁹, because nine cells each choose freely among four tiles.",
+            "correct": true,
+            "feedback": "Yes, and that is the denominator — the whole problem is counting the numerator."
+          },
+          {
+            "id": "b",
+            "label": "9⁴, because four tiles and nine cells.",
+            "correct": false,
+            "feedback": "Each of the nine cells picks a tile, so the base is the number of tiles and the exponent is the number of cells."
+          }
+        ]
+      },
+      {
+        "id": "check-23b",
+        "prompt": "Once a 2 × 2 block is fixed to contain the diamond, how many cells remain free?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Five, so each chosen block gives 4⁵ tilings.",
+            "correct": true,
+            "feedback": "Right: nine cells minus the four in the block, and those five are unconstrained."
+          },
+          {
+            "id": "b",
+            "label": "Four, because the other block might also need to match.",
+            "correct": false,
+            "feedback": "Nothing forces the remaining cells; only the diamond's own block is pinned, and the other four cells are free."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-23-a",
+      "sourceProblem": "2023-23",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "The same four tiles fill a 2 × 3 grid, one tile per square, independently and equally likely. What is the probability that the tiling contains a large shaded diamond in one of the 2 × 2 blocks? Express your answer as a common fraction.",
+      "facts": [
+        "Six cells, four equally likely tiles each",
+        "A diamond needs a 2 × 2 block",
+        "A 2 × 3 grid has two such blocks"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": "1/64",
+          "label": "1/64"
+        },
+        {
+          "letter": "B",
+          "value": "1/128",
+          "label": "1/128"
+        },
+        {
+          "letter": "C",
+          "value": "1/32",
+          "label": "1/32"
+        },
+        {
+          "letter": "D",
+          "value": "1/16",
+          "label": "1/16"
+        }
+      ],
+      "answer": "1/128",
+      "answerLabel": "(B) 1/128",
+      "solution": [
+        "There are six cells and four choices each, so 4⁶ = 4096 tilings in total.",
+        "The 2 × 3 grid has two 2 × 2 blocks, one on the left and one on the right.",
+        "For a chosen block to hold the diamond, all four of its tiles are forced; the other two cells are free, giving 4² = 16 tilings per block.",
+        "The two blocks cannot both hold a diamond, since their shared column would need two different tiles in the same cell.",
+        "So the favourable count is 2 × 16 = 32 and the probability is 32/4096 = 1/128.",
+        "Answer: B (1/128)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-23-a",
+        "prompt": "The favourable count was 2 × 4², not 2 × 4⁴, because only two cells lie outside the chosen block.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — the free cells are everything except the four inside the chosen block.",
+            "correct": true,
+            "feedback": "Exactly. Six cells minus four in the block leaves two free, which is where the 4² comes from."
+          },
+          {
+            "id": "false",
+            "label": "False — the whole other block stays free, so it should be 4⁴.",
+            "correct": false,
+            "feedback": "The other block is inside the free cells, but it is only four cells in total and the two blocks overlap, so counting it separately would double count."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_23",
+      "credit": "Changed-grid practice authored by Hermes Agent."
+    }
+  },
+  "2023-24": {
+    "intro": "Both shaded shapes are pieces of the same triangle, so write each area as a fraction of the whole.",
+    "checks": [
+      {
+        "id": "check-24a",
+        "prompt": "A line parallel to the base cuts off a top triangle of height 11 from a triangle of height h. What fraction of the area is the top triangle?",
+        "options": [
+          {
+            "id": "a",
+            "label": "(11/h)², because similar figures compare areas by the square of the ratio.",
+            "correct": true,
+            "feedback": "Yes — the heights give the linear ratio, and the area ratio is its square."
+          },
+          {
+            "id": "b",
+            "label": "11/h, because the height ratio is the area ratio.",
+            "correct": false,
+            "feedback": "That is the linear ratio. Area has two dimensions, which is why it gets squared."
+          }
+        ]
+      },
+      {
+        "id": "check-24b",
+        "prompt": "In the right-hand figure the shaded top triangle has height h − 5. Why h − 5 and not 5?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because 5 is the unshaded part below the cut, so the shaded top is h − 5.",
+            "correct": true,
+            "feedback": "Right — the two pieces fill the height h, and the shaded one is everything above the cut."
+          },
+          {
+            "id": "b",
+            "label": "Because 5 is measured from the apex rather than from the base.",
+            "correct": false,
+            "feedback": "The 5 is measured from the base up to the cut, so the shaded region above it is the remainder of the height."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-24-a",
+      "sourceProblem": "2023-24",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "In an isosceles triangle with the same two figures, the unshaded heights are 12 and 6 units instead of 11 and 5, and the two shaded portions still have equal area. What is the height h of the triangle? Give your answer as a decimal.",
+      "facts": [
+        "Same two configurations",
+        "Unshaded heights are 12 (top triangle) and 6 (bottom trapezoid)",
+        "The shaded areas are equal"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 14.5,
+          "label": "14.5"
+        },
+        {
+          "letter": "B",
+          "value": 15,
+          "label": "15"
+        },
+        {
+          "letter": "C",
+          "value": 15.5,
+          "label": "15.5"
+        },
+        {
+          "letter": "D",
+          "value": 16,
+          "label": "16"
+        }
+      ],
+      "answer": 15,
+      "answerLabel": "(B) 15",
+      "solution": [
+        "Left figure: the unshaded top triangle has height 12, so the shaded area is 1 − (12/h)² of the whole.",
+        "Right figure: the unshaded bottom trapezoid has height 6, so the shaded top triangle has height h − 6 and area ((h − 6)/h)².",
+        "Set them equal: 1 − (12/h)² = ((h − 6)/h)².",
+        "Multiply by h²: h² − 144 = h² − 12h + 36.",
+        "So 12h = 180 and h = 15.",
+        "Answer: B (15)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-24-a",
+        "prompt": "Changing 11 to 12 and 5 to 6 moved the answer only from 14.6 to 15, not by the same factor.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — the equation is linear in h once the squares cancel, so h grows much more slowly.",
+            "correct": true,
+            "feedback": "Right. Equal areas give a linear equation in h once the squares cancel, so a small change in the given heights moves h only a little."
+          },
+          {
+            "id": "false",
+            "label": "False — scaling both given heights should scale h by the same factor.",
+            "correct": false,
+            "feedback": "Scaling every length would scale h, but 11→12 and 5→6 are not the same factor, so the triangle genuinely changes shape."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_24",
+      "credit": "Changed-height practice authored by Hermes Agent."
+    }
+  },
+  "2023-25": {
+    "intro": "One arithmetic sequence, two ranges. The gap is trapped between two bounds before anything else is known.",
+    "checks": [
+      {
+        "id": "check-25a",
+        "prompt": "a₁₅ = a₁ + 14d. Using the widest possible spread (a₁ = 10, a₁₅ = 241), what does that say about d?",
+        "options": [
+          {
+            "id": "a",
+            "label": "d ≥ 16.5, so as an integer d ≥ 17.",
+            "correct": true,
+            "feedback": "Yes — that is the lower bound, and being an integer is what turns 16.5 into 17."
+          },
+          {
+            "id": "b",
+            "label": "d = 16.5 exactly, because that is the division.",
+            "correct": false,
+            "feedback": "The division gives a bound on a number that must be a whole number, so the integer restriction sharpens it."
+          }
+        ]
+      },
+      {
+        "id": "check-25b",
+        "prompt": "With d = 17, a₁₅ = a₁ + 238, so a₁₅ ≥ 241 gives a₁ ≥ 3. What does a₂ tell you?",
+        "options": [
+          {
+            "id": "a",
+            "label": "a₂ = a₁ + 17 ≤ 20, so a₁ ≤ 3, which pins a₁ = 3.",
+            "correct": true,
+            "feedback": "Exactly — the two bounds meet, so the whole sequence is now determined."
+          },
+          {
+            "id": "b",
+            "label": "Nothing new, because a₂ is already inside its range for several values of a₁.",
+            "correct": false,
+            "feedback": "Only a₁ = 3 keeps a₂ ≤ 20; a₁ = 4 would put a₂ at 21, outside the allowed range."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2023-25-a",
+      "sourceProblem": "2023-25",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Fifteen integers a₁, …, a₁₅ are equally spaced with 1 ≤ a₁ ≤ 10, 13 ≤ a₂ ≤ 20 and 241 ≤ a₁₅ ≤ 250, exactly as in the original problem. What is the sum of the digits of a₁₃?",
+      "facts": [
+        "Same sequence as the original",
+        "a₁ = 3 and d = 17",
+        "a₁₃ = a₁ + 12d"
+      ],
+      "options": [
+        {
+          "letter": "A",
+          "value": 8,
+          "label": "8"
+        },
+        {
+          "letter": "B",
+          "value": 9,
+          "label": "9"
+        },
+        {
+          "letter": "C",
+          "value": 10,
+          "label": "10"
+        },
+        {
+          "letter": "D",
+          "value": 11,
+          "label": "11"
+        }
+      ],
+      "answer": 9,
+      "answerLabel": "(B) 9",
+      "solution": [
+        "From the original argument, d = 17 and a₁ = 3.",
+        "Then a₁₃ = 3 + 12 × 17 = 3 + 204 = 207.",
+        "The digits of 207 sum to 2 + 0 + 7 = 9.",
+        "Answer: B (9)."
+      ],
+      "reflection": {
+        "id": "adapted-reflection-2023-25-a",
+        "prompt": "a₁₃ and a₁₄ differ by exactly 17, so their digit sums need not be close.",
+        "options": [
+          {
+            "id": "true",
+            "label": "True — 207 and 224 differ by 17 but their digit sums are 9 and 8.",
+            "correct": true,
+            "feedback": "Right, a carry changes the digit sum by more than the difference suggests, so each term has to be computed."
+          },
+          {
+            "id": "false",
+            "label": "False — adding 17 always changes the digit sum by the same amount.",
+            "correct": false,
+            "feedback": "Digit sums depend on carries; 207→224 loses a 7 and gains a 4, changing the sum by one while the number changes by 17."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2023_AMC_8_Problems/Problem_25",
+      "credit": "Changed-term practice authored by Hermes Agent."
+    }
+  },
 };
