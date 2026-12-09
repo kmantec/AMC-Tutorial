@@ -1199,6 +1199,124 @@ for (const id of ['2023-21','2023-22','2023-23','2023-24','2023-25']) {
   assert.equal(walkthroughVideos[id][0].id, 'DBqko2xATxs');
 }
 
+// --- 2022, batch 1-5 -------------------------------------------------------
+const p2022_1 = problems['2022-1'];
+{
+  const poly = [[1,4],[2,3],[1,2],[2,1],[3,2],[4,1],[5,2],[4,3],[5,4],[4,5],[3,4],[2,5]];
+  let twice = 0;
+  for (let i = 0; i < poly.length; i += 1) {
+    const [x1,y1] = poly[i], [x2,y2] = poly[(i+1) % poly.length];
+    twice += x1*y2 - x2*y1;
+  }
+  assert.equal(Math.abs(twice) / 2, 10, 'Shoelace on the twelve corners gives 10');
+  const onEdge = ([x,y]) => poly.some(([x1,y1], i) => {
+    const [x2,y2] = poly[(i+1) % poly.length];
+    return (x-x1)*(y2-y1) === (y-y1)*(x2-x1) && Math.min(x1,x2) <= x && x <= Math.max(x1,x2) && Math.min(y1,y2) <= y && y <= Math.max(y1,y2);
+  });
+  const inside = ([x,y]) => {
+    let flip = false;
+    for (let i = 0; i < poly.length; i += 1) {
+      const [x1,y1] = poly[i], [x2,y2] = poly[(i+1) % poly.length];
+      if ((y1 > y) !== (y2 > y) && x < x1 + (y-y1)*(x2-x1)/(y2-y1)) flip = !flip;
+    }
+    return flip;
+  };
+  const pts = [];
+  for (let x = 0; x <= 6; x += 1) for (let y = 0; y <= 6; y += 1) pts.push([x,y]);
+  const boundary = pts.filter(onEdge).length;
+  const inner = pts.filter((pt) => inside(pt) && !onEdge(pt)).length;
+  assert.deepEqual([boundary, inner], [12, 5], 'Pick count for the logo');
+  assert.equal(inner + boundary/2 - 1, 10, 'Picks theorem must agree with shoelace');
+  assert.equal(p2022_1.answer, 10);
+  assert.equal(p2022_1.diagram, './assets/diagram-2022-1.png');
+  // Adapted: four squares, diagonals 4 => area 4 * 8 = 32
+  assert.equal(coachGuides['2022-1'].similar.answer, 4 * (4*4/2));
+}
+const p2022_2 = problems['2022-2'];
+{
+  const diamond = (a,b) => a*a - b*b;
+  const star = (a,b) => (a-b) ** 2;
+  assert.equal(star(diamond(5,3),6), 100);
+  assert.equal(p2022_2.answer, 100);
+  assert.equal(star(diamond(7,4),5), 784);
+  assert.equal(coachGuides['2022-2'].similar.answer, 784);
+}
+const p2022_3 = problems['2022-3'];
+{
+  const count = (n) => {
+    const found = [];
+    for (let a = 1; a <= n; a += 1) for (let b = a+1; b <= n; b += 1) {
+      if (n % (a*b) !== 0) continue;
+      const c = n / (a*b);
+      if (c > b) found.push([a,b,c]);
+    }
+    return found;
+  };
+  const triples100 = count(100);
+  assert.deepEqual(triples100, [[1,2,50],[1,4,25],[1,5,20],[2,5,10]], 'Exactly four triples for 100');
+  assert.equal(p2022_3.answer, triples100.length);
+  assert.equal(count(60).length, 8, 'Adapted product 60 gives eight triples');
+  assert.equal(coachGuides['2022-3'].similar.answer, 8);
+}
+const p2022_4 = problems['2022-4'];
+{
+  // Frame-relative coordinates: x right, y down, both 0..1. The mirror q is the main diagonal
+  // x + y = 1 and the mirror p is the horizontal midline y = 1/2.
+  const inQ = ([x, y]) => [1 - y, 1 - x];
+  const inP = ([x, y]) => [x, 1 - y];
+  const composed = (pt) => inP(inQ(pt));
+  // The linear part of the composition, read off the two unit directions.
+  const linear = [[1, 0], [0, 1]].map((d) => {
+    const at = composed([d[0], d[1]]);
+    const zero = composed([0, 0]);
+    return [at[0] - zero[0], at[1] - zero[1]];
+  });
+  assert.deepEqual(linear, [[0, 1], [-1, 0]], 'Two reflections at 45 degrees compose to a quarter-turn');
+
+  const frameMin = 116.435 + 0.996264 * 0.250937;
+  const frameMax = 116.435 + 0.996264 * 120.251;
+  const span = frameMax - frameMin;
+  const unit = ([x, y]) => [(x - frameMin) / span, (y - frameMin) / span];
+  // matrix(a b c d e f) sends (x, y) to (a x + c y + e, b x + d y + f).
+  const place = (m, [ux, uy]) => [m[0] * ux + m[2] * uy + m[4], m[1] * ux + m[3] * uy + m[5]];
+  const original = unit(place([1, 0, 0, 1, 0, 0], [182.575337, 148.113109]));
+  const expected = composed(original);
+  const figures = {
+    A: [0, -1, 1, 0, 20.548, 392.158, 200.508089, 189.956198],
+    B: [0, 1, -1, 0, 308.472, -20.548, 158.665001, 148.113109],
+    C: [0, -1, 1, 0, -15.318, 308.472, 140.732249, 166.045861],
+    D: [-1, 0, 0, -1, 329.02, 407.476, 158.665001, 207.88895],
+    E: [0, 1, -1, 0, 392.158, -20.548, 200.508089, 189.956198],
+  };
+  const ranked = Object.entries(figures)
+    .map(([letter, m]) => [letter, Math.hypot(...unit(place(m.slice(0, 6), m.slice(6))).map((v, k) => v - expected[k]))])
+    .sort((a, b) => a[1] - b[1]);
+  assert.equal(ranked[0][0], 'E', 'Only figure E puts the turned M where the two reflections send it');
+  assert.ok(ranked[1][1] > 2 * ranked[0][1], 'The runner-up must be clearly farther away, not a near tie');
+  // B and E carry the right quarter-turn but the wrong or right placement; A, C and D carry the wrong turn.
+  assert.deepEqual([figures.B.slice(0, 4), figures.E.slice(0, 4)], [[0, 1, -1, 0], [0, 1, -1, 0]]);
+  for (const letter of ['A', 'C']) assert.deepEqual(figures[letter].slice(0, 4), [0, -1, 1, 0]);
+  assert.deepEqual(figures.D.slice(0, 4), [-1, 0, 0, -1]);
+  assert.equal(p2022_4.answer, 'E');
+  assert.equal(p2022_4.options.length, 5);
+  assert.equal(p2022_4.diagram, './assets/diagram-2022-4.png');
+}
+const p2022_5 = problems['2022-5'];
+{
+  const bella = 6 + 5, kitten = 5;
+  const anna = 30 - bella - kitten;
+  assert.equal(anna - bella, 3);
+  assert.equal(p2022_5.answer, anna - bella);
+  assert.equal(34 - 11 - 5 - 11, 7, 'Adapted total 34 widens the gap by four years');
+  assert.equal(coachGuides['2022-5'].similar.answer, 7);
+}
+for (const id of ['2022-1','2022-2','2022-3','2022-4','2022-5']) {
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);
+  assert.equal(walkthroughVideos[id][0].id, 'oUEa7AjMF2A');
+  assert.ok(walkthroughVideos[id][0].endSeconds > walkthroughVideos[id][0].startSeconds);
+}
+
 for (const id of ['2023-16','2023-17','2023-18','2023-19','2023-20']) {
   assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
   assert.ok(problems[id].hints.length === 3, 'Three-rung ladder required: ' + id);

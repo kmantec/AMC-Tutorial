@@ -174,4 +174,6 @@ Two layout facts are easy to get wrong later:
 - 2023-17 is solved by splitting the eight faces into halves (2, 3, 4, 5) and
   (1, 6, 7, Q); the answer 1 is the face left unplaced in Q's half.
 
-Remaining target: 2022 (0/25). 175 total, 150 done.
+2022 batch 1-5 is in: 155 total, 2022 at 5/25.
+
+Remaining target: 2022 problems 6-25. 175 total, 155 done.

@@ -130,3 +130,25 @@ Notes for future batches:
 - Problem 23's figure is a composite of two source SVGs (`23a` the tiles, `23b` the
   example tiling) stacked with a gap, because the problem needs both to be solvable.
 - Problem 24's figure is one source SVG holding both configurations side by side.
+
+## 2022
+
+Problems 1-5 were taken from the Po-Shen Loh LIVE past-contest pages
+(`live.poshenloh.com/past-contests/amc8/2022/problem/1` to `/5`), with AoPS as the
+cross-check. Answer key for 1-5: A, D, E, E, C.
+
+- Figures: the original SVGs from the Loh pages, rasterised locally. Problem 1 uses
+  `1.svg` (the logo on its grid); problem 4 uses `4.svg` plus the five option files
+  `4a`-`4e`, stacked into one composite image because the question and every option
+  are pictures. No figure was redrawn by hand.
+- Problem 1: the area was recomputed twice — shoelace on the twelve corner points,
+  and Pick's theorem on the same lattice polygon (12 boundary points, 5 interior) —
+  and both give 10.
+- Problem 4: the five options carry explicit transform matrices. Composing the two
+  reflections in the drawing's own frame gives the quarter-turn `[0 1; -1 0]`, which
+  B and E share; applying the composite to the original M's anchor point puts it at
+  (0.737, 0.551) in frame-relative coordinates, and E's anchor lands at (0.745, 0.549)
+  while B's is 0.5 away. `verify.mjs` asserts both the matrix and that ranking.
+- Walkthrough video: `oUEa7AjMF2A` ("AMC 8 2022 Full solutions", MATH-X). Segment
+  boundaries are the creator's own chapter list, one chapter per problem, read from
+  the public YouTube metadata rather than guessed from captions.

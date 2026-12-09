@@ -6,7 +6,12 @@ export const homeTopics = {
   '2026-2': ['Number arrays', 'Explore a number array.'],
   '2026-3': ['Geometry', 'Explore shapes and perimeter.'],
   '2026-4': ['Percentages', 'Explore changing percentages.'],
-  '2026-5': ['Speed & time', 'Explore a journey with a stop.']
+  '2026-5': ['Speed & time', 'Explore a journey with a stop.'],
+  '2022-1': ['Geometry · area on a grid', 'Measure a tilted shape by its diagonals.'],
+  '2022-2': ['Algebra · custom operations', 'Read two made-up operations inside-out.'],
+  '2022-3': ['Number theory · factors and ordering', 'Count ordered triples with a fixed product.'],
+  '2022-4': ['Geometry · composition of reflections', 'Turn two mirrors into one rotation.'],
+  '2022-5': ['Algebra · ages', 'Move three ages to the present before adding.'],
 };
 
 // Map every topic string to a parent category for the breakdown chart.

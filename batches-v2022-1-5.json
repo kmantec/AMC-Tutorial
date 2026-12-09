@@ -1,0 +1,82 @@
+{
+  "2022-1": [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=62s",
+      "startSeconds": 62,
+      "endSeconds": 123,
+      "segmentLabel": "Problem 1 · 1:02–2:03",
+      "reason": "Cuts the logo into five tilted squares and reads each area from its diagonals.",
+      "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-09",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_1"
+    }
+  ],
+  "2022-2": [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=123s",
+      "startSeconds": 123,
+      "endSeconds": 221,
+      "segmentLabel": "Problem 2 · 2:03–3:41",
+      "reason": "Defines both symbols on the spot, then substitutes inside-out.",
+      "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-09",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_2"
+    }
+  ],
+  "2022-3": [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=221s",
+      "startSeconds": 221,
+      "endSeconds": 320,
+      "segmentLabel": "Problem 3 · 3:41–5:20",
+      "reason": "Bounds the smallest factor and lists the pairs, arriving at four triples.",
+      "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-09",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_3"
+    }
+  ],
+  "2022-4": [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=320s",
+      "startSeconds": 320,
+      "endSeconds": 585,
+      "segmentLabel": "Problem 4 · 5:20–9:45",
+      "reason": "Flips the letter over q, then over p, and compares with each printed figure.",
+      "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-09",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_4"
+    }
+  ],
+  "2022-5": [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=585s",
+      "startSeconds": 585,
+      "endSeconds": 677,
+      "segmentLabel": "Problem 5 · 9:45–11:17",
+      "reason": "Moves Bella and the kitten to the present, then subtracts to get the gap.",
+      "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-09",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_5"
+    }
+  ]
+}

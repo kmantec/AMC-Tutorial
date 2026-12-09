@@ -120,6 +120,36 @@ export const distractorsByProblem = {
     "6": "You counted only the six triples whose smallest cut is 1 and missed the two starting with 2.",
     "7": "You found the eight triples and then discarded one that is actually legal, usually (1,1,4) or (2,2,3)."
   },
+  "2022-1": {
+    "12": "You counted whole and half grid cells arm by arm and double-counted the corners where two arms touch.",
+    "13": "You read each arm as a 2 by 2 block minus one small triangle; the arm is a full tilted square, area 2.",
+    "14": "You used the outline's bounding frame or its twelve edges instead of the five tilted squares that fill it.",
+    "15": "You multiplied a side length by a count somewhere; half the product of diagonals is the rule for these arms."
+  },
+  "2022-2": {
+    "220": "You squared 16 and 6 separately and subtracted, 256 − 36. The star squares the difference, not each number.",
+    "16": "You stopped after the inner diamond operation and never applied the star to 16 and 6.",
+    "4": "You squared the wrong pair, usually 6 − 4, instead of taking the difference of 16 and 6.",
+    "-20": "You subtracted the squares in the wrong order somewhere and let the result stay negative before squaring."
+  },
+  "2022-3": {
+    "0": "You required all three numbers to be different primes or consecutive, so nothing survived the product condition.",
+    "1": "You found only the triple with smallest number 1 and largest 50, missing the other three factor pairs.",
+    "2": "You stopped after a = 1 or after a = 2, leaving half the triples unlisted.",
+    "3": "You listed only the three triples whose smallest number is 1, dropping (2, 5, 10)."
+  },
+  "2022-4": {
+    "A": "That figure is the single reflection in q, before p is applied at all.",
+    "B": "That is the other sideways M — one reflection, not the composition of both mirrors.",
+    "C": "You flipped the letter but left it standing upright, which neither mirror preserves.",
+    "D": "That is the upright M turned upside down, a 180° turn, not a 90° turn composed from the two mirrors."
+  },
+  "2022-5": {
+    "1": "You subtracted one age from the total instead of both, so the remaining gap came out one year short.",
+    "2": "You gave the kitten 6 years instead of 5, which shifts Anna down by one and the gap down with it.",
+    "4": "You counted the kitten as newborn today, adding a spare year to the total.",
+    "5": "You answered with the kitten's age, which is not what the question asks for."
+  },
 };
 
 // Per-problem guard for the problems above: the answer is never a distractor.

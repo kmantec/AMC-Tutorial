@@ -11084,4 +11084,463 @@ export const coachGuides = {
       "credit": "Changed-term practice authored by Hermes Agent."
     }
   },
+  "2022-1": {
+      "intro": "The outline looks like one odd shape, but it is built from a few copies of the same simple piece. Find that piece first.",
+      "checks": [
+        {
+          "id": "arm-shape",
+          "prompt": "What shape is one arm of the symbol?",
+          "options": [
+            {
+              "id": "a",
+              "label": "A square standing on a corner, tilted against the grid",
+              "correct": true,
+              "feedback": "Yes. Each arm is a square whose corners sit on grid points and whose sides run diagonally, so its diagonals lie along the grid lines."
+            },
+            {
+              "id": "b",
+              "label": "A triangle with a curved edge",
+              "correct": false,
+              "feedback": "The outline is made only of straight grid-diagonal edges; there are no curves in the logo at all."
+            }
+          ]
+        },
+        {
+          "id": "diagonal-length",
+          "prompt": "What is the length of one diagonal of an arm?",
+          "options": [
+            {
+              "id": "a",
+              "label": "2 inches, the width of two grid squares",
+              "correct": true,
+              "feedback": "Right. The arm spans exactly two grid squares across, so a diagonal runs from one grid point to the point two squares away."
+            },
+            {
+              "id": "b",
+              "label": "1 inch, one grid square",
+              "correct": false,
+              "feedback": "One grid square is only half the span of an arm. Measure from one corner of the arm to the opposite corner, not across a single cell."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-1-a",
+        "sourceProblem": "2022-1",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A different logo is drawn on the same 1-inch grid. It is made of four congruent squares, each tilted so that its diagonals lie along grid lines and are 4 inches long. What is the area of this logo, in square inches?",
+        "options": [
+          {
+            "letter": "A",
+            "value": 32,
+            "label": "32"
+          },
+          {
+            "letter": "B",
+            "value": 16,
+            "label": "16"
+          },
+          {
+            "letter": "C",
+            "value": 24,
+            "label": "24"
+          }
+        ],
+        "answer": 32,
+        "answerLabel": "(A) 32",
+        "solution": [
+          "Each tilted square has diagonals of length 4, so its area is 4 × 4 ÷ 2 = 8 square inches.",
+          "There are four such squares, and they meet only at their corners, so the areas add.",
+          "Total area: 4 × 8 = 32 square inches."
+        ],
+        "reflection": {
+          "id": "adapted-diagonal-gap",
+          "prompt": "If each arm's diagonal is doubled, what happens to the logo's total area?",
+          "options": [
+            {
+              "id": "a",
+              "label": "It becomes four times as large",
+              "correct": true,
+              "feedback": "Correct. Area of a tilted square is half the product of its diagonals, so doubling both diagonals multiplies the area by 2 × 2 = 4."
+            },
+            {
+              "id": "b",
+              "label": "It becomes twice as large",
+              "correct": false,
+              "feedback": "Doubling one length multiplies an area by that factor squared, not by the factor itself."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_1",
+        "credit": "Changed-figure practice and coaching authored by Hermes Agent, applying the same diagonal-area rule."
+      }
+    },
+  "2022-2": {
+      "intro": "Two made-up symbols, one inside the other. Decide which one the brackets ask for first.",
+      "checks": [
+        {
+          "id": "inner-first",
+          "prompt": "In (5 ⧫ 3) ⋆ 6, which operation is carried out first?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The diamond operation, because it sits inside the brackets",
+              "correct": true,
+              "feedback": "Exactly. The brackets mark the inner expression, and its value becomes the left input of the star operation."
+            },
+            {
+              "id": "b",
+              "label": "The star operation, because it comes last",
+              "correct": false,
+              "feedback": "The star operation cannot start: its left input is the whole bracket, which has no value yet."
+            }
+          ]
+        },
+        {
+          "id": "star-meaning",
+          "prompt": "The definition says a ⋆ b = (a − b)². What is squared?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The difference of the two numbers",
+              "correct": true,
+              "feedback": "Right. Subtract first, then square the single result — that is what the brackets around a − b enforce."
+            },
+            {
+              "id": "b",
+              "label": "Each number separately, then subtracted",
+              "correct": false,
+              "feedback": "Squaring each number separately would be a² − b², which is the other operation in this problem, not this one."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-2-a",
+        "sourceProblem": "2022-2",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Using the same two definitions, a ⧫ b = a² − b² and a ⋆ b = (a − b)², compute (7 ⧫ 4) ⋆ 5.",
+        "expression": "(7 ⧫ 4) ⋆ 5 = ((7² − 4²) − 5)²",
+        "options": [
+          {
+            "letter": "A",
+            "value": 784,
+            "label": "784"
+          },
+          {
+            "letter": "B",
+            "value": 676,
+            "label": "676"
+          },
+          {
+            "letter": "C",
+            "value": 144,
+            "label": "144"
+          }
+        ],
+        "answer": 784,
+        "answerLabel": "(A) 784",
+        "solution": [
+          "Inner operation: 7² − 4² = 49 − 16 = 33.",
+          "Outer operation: (33 − 5)² = 28².",
+          "28² = 784."
+        ],
+        "reflection": {
+          "id": "adapted-order-trap",
+          "prompt": "A classmate computes 33² − 5² and gets 1064. What did they do wrong?",
+          "options": [
+            {
+              "id": "a",
+              "label": "They squared each number separately instead of squaring the difference",
+              "correct": true,
+              "feedback": "Correct. The definition squares (a − b) as a single quantity, so 33² − 5² is a different expression entirely."
+            },
+            {
+              "id": "b",
+              "label": "Nothing — the two operations give the same value",
+              "correct": false,
+              "feedback": "The two operations do not agree: (a − b)² and a² − b² differ whenever both numbers are nonzero."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_2",
+        "credit": "Changed-number practice and coaching authored by Hermes Agent, applying the same substitution."
+      }
+    },
+  "2022-3": {
+      "intro": "Three different numbers, one fixed product. Something has to give — start by asking how large the smallest one can possibly be.",
+      "checks": [
+        {
+          "id": "bound",
+          "prompt": "Why must the smallest of the three numbers be small?",
+          "options": [
+            {
+              "id": "a",
+              "label": "If all three were equal to it, their product would already be too big",
+              "correct": true,
+              "feedback": "Yes. Because a < b < c, the product abc is larger than a³, so a³ is less than 100 and a is at most 4."
+            },
+            {
+              "id": "b",
+              "label": "Because the smallest number is always 1",
+              "correct": false,
+              "feedback": "The smallest number need not be 1 — (2, 5, 10) is a valid triple with smallest number 2."
+            }
+          ]
+        },
+        {
+          "id": "divisibility",
+          "prompt": "Besides being at most 4, what else must the smallest number satisfy?",
+          "options": [
+            {
+              "id": "a",
+              "label": "It must divide 100 exactly",
+              "correct": true,
+              "feedback": "Right. The three numbers multiply to 100, so each of them is a factor of 100."
+            },
+            {
+              "id": "b",
+              "label": "It must be even",
+              "correct": false,
+              "feedback": "Nothing forces it to be even: 1 and 5 both appear as smallest numbers in valid triples."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-3-a",
+        "sourceProblem": "2022-3",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Three positive integers a, b and c have product 60, with a < b < c. In how many ways can the three numbers be chosen?",
+        "options": [
+          {
+            "letter": "A",
+            "value": 8,
+            "label": "8"
+          },
+          {
+            "letter": "B",
+            "value": 6,
+            "label": "6"
+          },
+          {
+            "letter": "C",
+            "value": 12,
+            "label": "12"
+          }
+        ],
+        "answer": 8,
+        "answerLabel": "(A) 8",
+        "solution": [
+          "Here a³ < 60, so a ≤ 3, and a must divide 60: a is 1, 2 or 3.",
+          "With a = 1: bc = 60 gives (2, 30), (3, 20), (4, 15), (5, 12), (6, 10) — five triples.",
+          "With a = 2: bc = 30 gives (3, 10) and (5, 6) — two triples.",
+          "With a = 3: bc = 20 gives (4, 5) — one triple.",
+          "Total: 5 + 2 + 1 = 8."
+        ],
+        "reflection": {
+          "id": "adapted-miss-double",
+          "prompt": "Which mistake explains an answer of 12?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Counting (3, 4, 5) and (4, 5, 3) as different choices",
+              "correct": true,
+              "feedback": "Correct. The condition a < b < c fixes the order, so each set of three numbers is one choice, not several."
+            },
+            {
+              "id": "b",
+              "label": "Forgetting the triples that start with 1",
+              "correct": false,
+              "feedback": "Leaving out a = 1 would give a smaller count, not a larger one."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_3",
+        "credit": "Changed-product practice and coaching authored by Hermes Agent, with the count checked by exhaustive factorisation."
+      }
+    },
+  "2022-4": {
+      "intro": "A slant mirror and a flat mirror. Rather than flipping the letter twice on paper, ask what the pair of mirrors does as a single move.",
+      "checks": [
+        {
+          "id": "fixed-point",
+          "prompt": "The two mirror lines cross at one point. Where does that point end up after both reflections?",
+          "options": [
+            {
+              "id": "a",
+              "label": "It stays exactly where it is",
+              "correct": true,
+              "feedback": "Yes. A point on a mirror line does not move under that reflection, so the crossing point survives both reflections untouched."
+            },
+            {
+              "id": "b",
+              "label": "It moves to the opposite side of the figure",
+              "correct": false,
+              "feedback": "Only points off both lines move. The crossing point lies on each line in turn, so neither reflection displaces it."
+            }
+          ]
+        },
+        {
+          "id": "angle-double",
+          "prompt": "The lines meet at 45°. What single rotation is the same as reflecting in one and then the other?",
+          "options": [
+            {
+              "id": "a",
+              "label": "A 90° turn about the crossing point",
+              "correct": true,
+              "feedback": "Correct. Two reflections in crossing lines compose to a rotation through twice the angle between them, and 2 × 45° = 90°."
+            },
+            {
+              "id": "b",
+              "label": "A 45° turn about the crossing point",
+              "correct": false,
+              "feedback": "The rotation angle is twice the angle between the lines, not equal to it."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-4-a",
+        "sourceProblem": "2022-4",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A figure is reflected over a horizontal line, then reflected over a vertical line that crosses the first one. Which single transformation gives the same result?",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "A half-turn (180° rotation) about the crossing point"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "A reflection over the diagonal through the crossing point"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "A translation to the other side of both lines"
+          }
+        ],
+        "answer": "A",
+        "answerLabel": "(A) A half-turn about the crossing point",
+        "solution": [
+          "The lines are perpendicular, so the angle between them is 90°.",
+          "Two reflections in crossing lines act as one rotation through twice that angle.",
+          "Twice 90° is 180°, a half-turn about the crossing point.",
+          "A half-turn is not a reflection and not a translation, so the matching choice is the rotation."
+        ],
+        "reflection": {
+          "id": "adapted-parallel",
+          "prompt": "What single move is produced by two reflections in parallel lines?",
+          "options": [
+            {
+              "id": "a",
+              "label": "A translation",
+              "correct": true,
+              "feedback": "Correct. Parallel mirrors never meet, so there is no fixed point; the pair slides the figure by twice the gap between the lines."
+            },
+            {
+              "id": "b",
+              "label": "A rotation about a point between them",
+              "correct": false,
+              "feedback": "A rotation needs a fixed point, and two parallel reflections have none — every point moves."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_4",
+        "credit": "Changed-configuration practice and coaching authored by Hermes Agent, applying the reflection-composition rule."
+      }
+    },
+  "2022-5": {
+      "intro": "Three ages, one total, and a question about a gap. Get each age onto today's date before adding anything.",
+      "checks": [
+        {
+          "id": "bella-now",
+          "prompt": "Five years ago Bella turned 6. How old is she today?",
+          "options": [
+            {
+              "id": "a",
+              "label": "11",
+              "correct": true,
+              "feedback": "Yes. Add the five years that have passed since that birthday: 6 + 5 = 11."
+            },
+            {
+              "id": "b",
+              "label": "6",
+              "correct": false,
+              "feedback": "That was her age five years ago. Every age in the problem has to be moved to today first."
+            }
+          ]
+        },
+        {
+          "id": "question-type",
+          "prompt": "What is the question actually asking for?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The difference between Anna's and Bella's ages",
+              "correct": true,
+              "feedback": "Right. It asks how many years older Anna is, which is a gap, not an age."
+            },
+            {
+              "id": "b",
+              "label": "Anna's age",
+              "correct": false,
+              "feedback": "Anna's age is a step in the working, and it is not one of the five choices."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-5-a",
+        "sourceProblem": "2022-5",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Five years ago Bella turned 6 and received a newborn kitten. Today the ages of Bella, Anna and the kitten add to 34 years. How many years older than Bella is Anna?",
+        "options": [
+          {
+            "letter": "A",
+            "value": 7,
+            "label": "7"
+          },
+          {
+            "letter": "B",
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "letter": "C",
+            "value": 11,
+            "label": "11"
+          }
+        ],
+        "answer": 7,
+        "answerLabel": "(A) 7",
+        "solution": [
+          "Bella is 6 + 5 = 11 today, and the kitten is 5.",
+          "Anna is 34 − 11 − 5 = 18.",
+          "The gap is 18 − 11 = 7 years."
+        ],
+        "reflection": {
+          "id": "adapted-total-shift",
+          "prompt": "If the total rose from 30 to 34 while Bella and the kitten stayed the same age, which quantity absorbed the extra 4 years?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The gap between Anna and Bella",
+              "correct": true,
+              "feedback": "Correct. Bella and the kitten are pinned by the birthday, so every extra year in the total goes to Anna and widens the gap by the same amount."
+            },
+            {
+              "id": "b",
+              "label": "Bella's age",
+              "correct": false,
+              "feedback": "Bella's age is fixed by the birthday five years ago, so it cannot absorb anything."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_5",
+        "credit": "Changed-total practice and coaching authored by Hermes Agent, applying the same age bookkeeping."
+      }
+    },
 };

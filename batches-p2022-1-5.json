@@ -1,0 +1,331 @@
+{
+  "2022-1": {
+    "id": "2022-1",
+    "year": 2022,
+    "number": 1,
+    "suggestedPace": "1 min 30 sec",
+    "title": "The multiplication-symbol logo",
+    "topic": "Geometry · area on a grid",
+    "prompt": "The Math Team designed a logo in the shape of a multiplication symbol, drawn on a grid of 1-inch squares as shown. What is the area of the logo, in square inches?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-1.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "letter": "B",
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "letter": "C",
+        "value": 13,
+        "label": "13"
+      },
+      {
+        "letter": "D",
+        "value": 14,
+        "label": "14"
+      },
+      {
+        "letter": "E",
+        "value": 15,
+        "label": "15"
+      }
+    ],
+    "answer": 10,
+    "answerLabel": "(A) 10",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_1",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/1",
+    "hints": [
+      "The logo is not one shape. Look at how the outline can be cut into separate pieces of the same kind.",
+      "Each arm of the symbol is a square standing on a corner rather than on a side, and those tilted squares share only their corners with the grid lines.",
+      "Five tilted squares, each with diagonals of length 2, so each has area 2 · 2 ÷ 2 = 2 square inches, giving 5 × 2 = 10."
+    ],
+    "method": "Cut the outline into congruent tilted squares and use half the product of the diagonals.",
+    "score": 3,
+    "ratingReason": "A first-step area problem: the only real move is seeing the arms as tilted squares on the grid rather than counting whole grid cells.",
+    "solution": [
+      "The logo is built from five congruent squares, each tilted so that its diagonals lie along grid lines.",
+      "Each tilted square spans two grid squares across and two down, so both of its diagonals have length 2 inches.",
+      "The area of a square is half the product of its diagonals: 2 · 2 ÷ 2 = 2 square inches.",
+      "Five such squares give 5 × 2 = 10 square inches.",
+      "Answer: A (10)."
+    ],
+    "credit": "AI-authored explanation; the area was recomputed from the corner coordinates of the twelve-sided outline with the shoelace formula and matched the 2022 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "A tilted square is easier to measure by its diagonals.",
+    "tip": "Counting grid squares inside a tilted shape always leaves awkward half cells. A square whose corners sit on grid points has diagonals along the grid, and half the product of those diagonals gives the area without any counting at all.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Counting the four half-squares around each arm and reaching 12 or 13 — the arms overlap the grid in a way that makes cell-counting double-count corners.",
+    "reflection": "If the logo were enlarged so each arm spanned three grid squares instead of two, would the total area triple, or grow by a different factor?",
+    "alternative": "Count lattice points instead of triangles. The twelve corners of the outline all sit on grid points, so Pick's theorem applies: there are 12 grid points on the boundary and 5 strictly inside, giving area = 5 + 12/2 − 1 = 10 square inches with no shape-cutting at all.",
+    "reviewedAt": "2026-12-09"
+  },
+  "2022-2": {
+    "id": "2022-2",
+    "year": 2022,
+    "number": 2,
+    "suggestedPace": "1 min",
+    "title": "Two new operations",
+    "topic": "Algebra · custom operations",
+    "prompt": "Two operations are defined as follows: a ⧫ b = a² − b², and a ⋆ b = (a − b)². Compute the value of (5 ⧫ 3) ⋆ 6.",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": -20,
+        "label": "−20"
+      },
+      {
+        "letter": "B",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "C",
+        "value": 16,
+        "label": "16"
+      },
+      {
+        "letter": "D",
+        "value": 100,
+        "label": "100"
+      },
+      {
+        "letter": "E",
+        "value": 220,
+        "label": "220"
+      }
+    ],
+    "answer": 100,
+    "answerLabel": "(D) 100",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_2",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/2",
+    "hints": [
+      "Two symbols are defined here, and the brackets decide which one is used first.",
+      "The brackets put the diamond-shaped operation inside, so that result becomes the left input of the star-shaped operation.",
+      "Inside: 25 − 9 = 16. Outside: (16 − 6)² = 10² = 100."
+    ],
+    "method": "Evaluate the inner operation, then feed its value into the outer definition.",
+    "score": 2,
+    "ratingReason": "Pure substitution with one bracketed step; the only trap is squaring before subtracting in the second operation.",
+    "solution": [
+      "Read the brackets: the diamond operation is evaluated first.",
+      "Apply a ⧫ b = a² − b² with a = 5 and b = 3: 25 − 9 = 16.",
+      "That 16 becomes the left input of the star operation with 6 on the right: (16 − 6)².",
+      "Subtract first: 16 − 6 = 10, then square: 10² = 100.",
+      "Answer: D (100)."
+    ],
+    "credit": "AI-authored explanation; the value was recomputed from the definitions and checked against the 2022 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "New symbols obey brackets, not habit.",
+    "tip": "A made-up symbol carries no memory of what it \"usually\" means, so the only guide is the brackets. Work from the inside out and rewrite the expression after each step, replacing one symbol at a time.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Squaring 16 and 6 separately and subtracting, 256 − 36 = 220 — the star operation squares the difference, not each number.",
+    "reflection": "Would 5 ⧫ 3 and 3 ⧫ 5 give the same value? What about 5 ⋆ 3 and 3 ⋆ 5?",
+    "alternative": "Work backwards from the choices. The final step is a square, so the value must be a perfect square: only 4, 16 and 100 survive. Of those, 100 = 10² needs the inner value to be 16, which is exactly 25 − 9.",
+    "reviewedAt": "2026-12-09"
+  },
+  "2022-3": {
+    "id": "2022-3",
+    "year": 2022,
+    "number": 3,
+    "suggestedPace": "2 min",
+    "title": "Three factors of 100",
+    "topic": "Number theory · factors and ordering",
+    "prompt": "Three positive integers a, b and c multiply to 100, with a < b < c. In how many ways can the three numbers be chosen?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "C",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "D",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "E",
+        "value": 4,
+        "label": "4"
+      }
+    ],
+    "answer": 4,
+    "answerLabel": "(E) 4",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_3",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/3",
+    "hints": [
+      "The numbers are all different and the smallest of them is squeezed from two sides at once.",
+      "Because the three are distinct and increasing, the smallest one cannot be large: its cube would already exceed the product. Then that smallest number still has to divide the product.",
+      "With a³ < 100 only a = 1, 2, 3, 4 survive, and a must divide 100, so a is 1, 2 or 4; listing the pairs leaves exactly four triples."
+    ],
+    "method": "Bound the smallest factor, then list the factor pairs of what remains.",
+    "score": 5,
+    "ratingReason": "Requires two constraints at once — an inequality that bounds the smallest number and a divisibility condition — and an organised list so nothing is missed or repeated.",
+    "solution": [
+      "Since a < b < c and abc = 100, the smallest number satisfies a³ < 100, so a ≤ 4.",
+      "Because a divides 100, the only candidates are a = 1, 2, 4.",
+      "With a = 1: bc = 100 gives (2, 50), (4, 25), (5, 20) — three triples.",
+      "With a = 2: bc = 50 gives only (5, 10) — one triple. With a = 4: bc = 25 needs b > 4 and c > b, which is impossible.",
+      "Total: 3 + 1 = 4 triples, so the answer is 4.",
+      "Answer: E (4)."
+    ],
+    "credit": "AI-authored explanation; the count was verified by an exhaustive search over all factorisations of 100 and matches the 2022 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Order plus a product bounds the smallest piece.",
+    "tip": "When three different positive numbers have a fixed product, the smallest one is trapped: making all three equal would already use up the product at the cube root. That bound turns an open search into two or three cases.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Answering 3 by listing only the triples with a = 1, or answering 5 by counting (2, 5, 10) twice under different orderings.",
+    "reflection": "The same question with a product of 60 instead of 100 gives a larger count. What changes about the bound on the smallest number?",
+    "alternative": "Start from the largest number instead. Since c is the biggest of three distinct factors and the product is 100, c is at least 5, and each divisor c of 100 leaves a pair a < b with ab = 100/c. Checking c = 50, 25, 20 and 10 gives the same four triples.",
+    "reviewedAt": "2026-12-09"
+  },
+  "2022-4": {
+    "id": "2022-4",
+    "year": 2022,
+    "number": 4,
+    "suggestedPace": "2 min",
+    "title": "Two reflections of M",
+    "topic": "Geometry · composition of reflections",
+    "prompt": "The letter M in the figure is reflected first over the line q, then over the line p. Which of the five figures is the resulting image?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-4.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": "A",
+        "label": "Figure A"
+      },
+      {
+        "letter": "B",
+        "value": "B",
+        "label": "Figure B"
+      },
+      {
+        "letter": "C",
+        "value": "C",
+        "label": "Figure C"
+      },
+      {
+        "letter": "D",
+        "value": "D",
+        "label": "Figure D"
+      },
+      {
+        "letter": "E",
+        "value": "E",
+        "label": "Figure E"
+      }
+    ],
+    "answer": "E",
+    "answerLabel": "(E) Figure E",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_4",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/4",
+    "hints": [
+      "Two mirror lines are involved, and one of them is slanted. The order of the two mirrors matters, but not in the way most people expect.",
+      "Reflecting in q and then in p is the same as a single rotation about the point where q and p cross, through twice the angle between them.",
+      "The lines cross at 45°, so the pair of reflections acts as a quarter-turn about that crossing point: 0 1 over −1 0, which turns the upright M onto its side with the legs pointing left."
+    ],
+    "method": "Compose the two reflections: perpendicular-ish mirror lines give a rotation through twice their angle.",
+    "score": 6,
+    "ratingReason": "A composition of a slanted reflection with a horizontal one; it rewards recognising the pair as a single rotation instead of tracking the letter through two separate flips.",
+    "solution": [
+      "A reflection in q followed by a reflection in p fixes the crossing point of the two lines, so the result is a rotation about that point.",
+      "The rotation angle is twice the angle between the lines. Here q makes 45° with p, so the pair turns the figure through 90°.",
+      "Fixing the crossing point as the origin, the reflection in q is (x, y) → (−y, −x) up to a shift, and the reflection in p is (x, y) → (x, −y); the composition is (x, y) → (−y, x).",
+      "That quarter-turn takes the upright M to an M lying on its side with the two legs pointing to the left and the middle V opening to the right.",
+      "Among the five figures, only one matches that orientation: Figure E.",
+      "Answer: E."
+    ],
+    "credit": "AI-authored explanation; the orientation was checked by composing the reflection matrices of the two drawn lines, and the result agrees with the 2022 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Two mirrors at an angle act as one rotation.",
+    "tip": "Tracking a shape through two flips is slow and easy to muddle. If the mirror lines cross, the two reflections together are a single rotation about the crossing point, and the angle is twice the angle between the lines.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Picking Figure B, the other sideways M — that is the single reflection in one of the lines, not the composition of both.",
+    "reflection": "What single reflection would produce the same final image as the two reflections in this problem?",
+    "alternative": "Fold the paper. Copy the M onto tracing paper, flip it over q, then flip the result over p, and slide the tracing paper onto each option in turn. Only Figure E lines up without any further turning.",
+    "reviewedAt": "2026-12-09"
+  },
+  "2022-5": {
+    "id": "2022-5",
+    "year": 2022,
+    "number": 5,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Two sisters and a kitten",
+    "topic": "Algebra · ages",
+    "prompt": "Anna and Bella are celebrating their birthdays together. Five years ago, when Bella turned 6, she received a newborn kitten as a present. Today the ages of the two children and the kitten add to 30 years. How many years older than Bella is Anna?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "B",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "C",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "D",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "E",
+        "value": 5,
+        "label": "5"
+      }
+    ],
+    "answer": 3,
+    "answerLabel": "(C) 3",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_5",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/5",
+    "hints": [
+      "Three ages are added together, but the question asks for a gap between two of them, not for any single age.",
+      "The kitten and Bella can both be pinned down from the birthday five years ago; once their ages are fixed, the total hands you the third age.",
+      "Bella is 6 + 5 = 11 and the kitten is 5, so Anna is 30 − 11 − 5 = 14, which makes her 14 − 11 = 3 years older."
+    ],
+    "method": "Recover the two known ages from the past event, then use the total for the third.",
+    "score": 3,
+    "ratingReason": "A short multi-step age problem: every age needs one shift in time, and the final subtraction answers a comparison rather than a value.",
+    "solution": [
+      "Five years ago Bella was 6, so she is 6 + 5 = 11 today.",
+      "The kitten was newborn five years ago, so it is 5 today.",
+      "The three ages total 30, so Anna is 30 − 11 − 5 = 14.",
+      "Anna is 14 − 11 = 3 years older than Bella.",
+      "Answer: C (3)."
+    ],
+    "credit": "AI-authored explanation; both ages were recomputed from the events and the result matches the 2022 AMC 8 key.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Answer the question that was asked.",
+    "tip": "The working produces Anna's age, and the choices do not contain it. Read the last line of the question again before choosing: a difference of two ages is a different number from either age.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Choosing 5 because the kitten is 5, or stopping at Anna's age of 14 and hunting for it among the choices.",
+    "reflection": "If the total had been 33 instead of 30, how would the answer change, and which age would absorb the difference?",
+    "alternative": "Let the gap be g and note Bella is 11, so Anna is 11 + g and the total is (11 + g) + 11 + 5 = 27 + g = 30, giving g = 3 without ever naming Anna's age.",
+    "reviewedAt": "2026-12-09"
+  }
+}
