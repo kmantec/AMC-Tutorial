@@ -2576,6 +2576,86 @@ export const recommendedVideos = {
         "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_5"
       }
     ],
+  "2022-6": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=677s",
+        "startSeconds": 677,
+        "endSeconds": 823,
+        "segmentLabel": "Problem 6 · 11:17–13:43",
+        "reason": "Names the smallest number x, writes the largest as 4x, and uses the middle as the average.",
+        "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-09",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_6"
+      }
+    ],
+  "2022-7": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=823s",
+        "startSeconds": 823,
+        "endSeconds": 1003,
+        "segmentLabel": "Problem 7 · 13:43–16:43",
+        "reason": "Converts megabytes to kilobits, divides by 56, then turns 600 seconds into minutes.",
+        "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-09",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_7"
+      }
+    ],
+  "2022-8": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=1003s",
+        "startSeconds": 1003,
+        "endSeconds": 1181,
+        "segmentLabel": "Problem 8 · 16:43–19:41",
+        "reason": "Stacks the twenty fractions into one and cancels the block 3 through 20.",
+        "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-09",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_8"
+      }
+    ],
+  "2022-9": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=1181s",
+        "startSeconds": 1181,
+        "endSeconds": 1312,
+        "segmentLabel": "Problem 9 · 19:41–21:52",
+        "reason": "Tracks the gap above room temperature, halves it three times, then adds the room back.",
+        "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-09",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_9"
+      }
+    ],
+  "2022-10": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=1312s",
+        "startSeconds": 1312,
+        "endSeconds": 1517,
+        "segmentLabel": "Problem 10 · 21:52–25:17",
+        "reason": "Reads all five graphs against three facts: plateau height, plateau length, and descent width.",
+        "reviewNote": "Hermes Agent recommendation: the start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-09",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_10"
+      }
+    ],
 };
 
 // Supplied by the parent on 2026-09-27, separately from reviewed recommendations.

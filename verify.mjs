@@ -1310,6 +1310,81 @@ const p2022_5 = problems['2022-5'];
   assert.equal(34 - 11 - 5 - 11, 7, 'Adapted total 34 widens the gap by four years');
   assert.equal(coachGuides['2022-5'].similar.answer, 7);
 }
+// --- 2022, batch 6-10 ------------------------------------------------------
+const p2022_6 = problems['2022-6'];
+{
+  let found = null;
+  for (let x = 1; x <= 20; x += 1) {
+    const triple = [x, 15, 4*x];
+    if (triple[1] - triple[0] === triple[2] - triple[1] && triple.every((v) => Number.isInteger(v) && v > 0)) found = x;
+  }
+  assert.equal(found, 6, 'Only 6, 15, 24 is equally spaced with the largest four times the smallest');
+  assert.equal(p2022_6.answer, found);
+  assert.equal(coachGuides['2022-6'].similar.answer, 10);
+  assert.equal((10 + 30) / 2, 20, 'Adapted middle 20 checks out');
+}
+const p2022_7 = problems['2022-7'];
+{
+  const kilobits = 4.2 * 8000;
+  assert.equal(kilobits, 33600);
+  const seconds = kilobits / 56;
+  assert.equal(seconds, 600);
+  assert.equal(seconds / 60, 10);
+  assert.equal(p2022_7.answer, seconds / 60);
+  const small = 2.1 * 8000 / 56 / 60;
+  assert.equal(small, 5);
+  assert.equal(coachGuides['2022-7'].similar.answer, small);
+}
+const p2022_8 = problems['2022-8'];
+{
+  let num = 1n, den = 1n;
+  for (let k = 1; k <= 20; k += 1) { num *= BigInt(k); den *= BigInt(k + 2); }
+  const reduce = (a, b) => { const g = (x, y) => y ? g(y, x % y) : x; const d = g(a, b); return `${a/d}/${b/d}`; };
+  assert.equal(reduce(num, den), '1/231', 'Exact product of all twenty fractions');
+  assert.equal(p2022_8.answer, reduce(num, den));
+  let n2 = 1n, d2 = 1n;
+  for (let k = 1; k <= 18; k += 1) { n2 *= BigInt(k); d2 *= BigInt(k + 3); }
+  assert.equal(reduce(n2, d2), coachGuides['2022-8'].similar.answer, 'Adapted product is exact');
+}
+const p2022_9 = problems['2022-9'];
+{
+  let gap = 212 - 68;
+  for (let step = 0; step < 3; step += 1) gap /= 2;
+  assert.equal(gap, 18);
+  assert.equal(68 + gap, 86);
+  assert.equal(p2022_9.answer, 68 + gap);
+  const adaptedGap = (200 - 70) / 8;
+  assert.ok(Math.abs((70 + adaptedGap) - 86) < 0.5, 'Adapted value rounds to 86');
+  assert.equal(coachGuides['2022-9'].similar.answer, 86);
+}
+const p2022_10 = problems['2022-10'];
+{
+  // The five options, read from the plotting instructions in the original figure:
+  // A: (1,0)-(3,3)-(6,3)-(8,0)   B: (1,0)-(3,1.5)-(6,1.5)-(8,0)
+  // C: (1,0)-(3,1.5)-(6,1.5)-(7.5,0)   D: (1,0)-(3,4)-(6,4)-(9.3,0)
+  // E: (1,0)-(3,3)-(6,3)-(7.5,0)
+  const opts = {
+    A: [[1,0],[3,3],[6,3],[8,0]],
+    B: [[1,0],[3,1.5],[6,1.5],[8,0]],
+    C: [[1,0],[3,1.5],[6,1.5],[7.5,0]],
+    D: [[1,0],[3,4],[6,4],[9.3,0]],
+    E: [[1,0],[3,3],[6,3],[7.5,0]],
+  };
+  const peak = 90;          // 45 mph for 2 hours
+  const plateauEnd = 6;     // hours on the axis: 8am + 2 drive + 3 hike = 1pm, which is x = 6
+  const homeAt = plateauEnd + 90 / 60; // 1.5 hours back
+  const fits = Object.entries(opts).filter(([, pts]) => pts[1][1] === 3 && pts[2][1] === 3 && pts[2][0] === plateauEnd && Math.abs(pts[3][0] - homeAt) < 1e-9);
+  assert.deepEqual(fits.map(([letter]) => letter), ['E'], 'Only E has the right height, plateau and return');
+  assert.equal(peak / 30, 3, 'The plateau must sit at 90 miles, three gridlines up');
+  assert.equal(p2022_10.answer, 'E');
+  assert.equal(p2022_10.diagram, './assets/diagram-2022-10.png');
+}
+for (const id of ['2022-6','2022-7','2022-8','2022-9','2022-10']) {
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);
+  assert.equal(walkthroughVideos[id][0].id, 'oUEa7AjMF2A');
+}
+
 for (const id of ['2022-1','2022-2','2022-3','2022-4','2022-5']) {
   assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
   assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);

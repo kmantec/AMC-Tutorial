@@ -8544,4 +8544,334 @@ export const problems = {
       "alternative": "Let the gap be g and note Bella is 11, so Anna is 11 + g and the total is (11 + g) + 11 + 5 = 27 + g = 30, giving g = 3 without ever naming Anna's age.",
       "reviewedAt": "2026-12-09"
     },
+  "2022-6": {
+      "id": "2022-6",
+      "year": 2022,
+      "number": 6,
+      "suggestedPace": "1 min 30 sec",
+      "title": "Equally spaced, four times as far",
+      "topic": "Algebra · arithmetic sequences",
+      "prompt": "Three positive integers are equally spaced on a number line. The middle number is 15, and the largest number is 4 times the smallest. What is the smallest of the three numbers?",
+      "wording": "restated",
+      "options": [
+        {
+          "letter": "A",
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "letter": "B",
+          "value": 5,
+          "label": "5"
+        },
+        {
+          "letter": "C",
+          "value": 6,
+          "label": "6"
+        },
+        {
+          "letter": "D",
+          "value": 7,
+          "label": "7"
+        },
+        {
+          "letter": "E",
+          "value": 8,
+          "label": "8"
+        }
+      ],
+      "answer": 6,
+      "answerLabel": "(C) 6",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_6",
+      "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/6",
+      "hints": [
+        "Three numbers are equally spaced, so the middle one is not free — it is tied to the other two.",
+        "Equally spaced means the middle number sits exactly halfway between the smallest and the largest, so it is their average.",
+        "Call the smallest x, so the largest is 4x, and (x + 4x) ÷ 2 = 15 gives 5x = 30 and x = 6."
+      ],
+      "method": "Use the fact that the middle of three equally spaced numbers is the average of the other two.",
+      "score": 4,
+      "ratingReason": "Turns a vague phrase (\"equally spaced\") into one equation and one unknown; the work is choosing what to call the unknown.",
+      "solution": [
+        "Let the smallest number be x. Then the largest is 4x.",
+        "Three equally spaced numbers have their middle value exactly halfway between the other two, so 15 is the average of x and 4x.",
+        "Set up the average: (x + 4x) ÷ 2 = 15.",
+        "That gives 5x = 30, so x = 6.",
+        "Check: 6, 15, 24 — the gaps are 9 and 9, and 24 = 4 × 6. Both conditions hold.",
+        "Answer: C (6)."
+      ],
+      "credit": "AI-authored explanation; the value was solved from the two conditions and re-checked by testing all five choices against both of them, and it matches the 2022 AMC 8 key.",
+      "creditCoach": "Hermes Agent",
+      "tipTitle": "Equally spaced means average.",
+      "tip": "Three numbers equally spaced on a number line are an arithmetic sequence, and the middle term of any three-term arithmetic sequence is the average of the two ends. That single fact converts \"equally spaced\" from a picture into an equation.",
+      "tipCredit": "Additional coaching by Hermes Agent.",
+      "commonError": "Setting x + 4x = 15 and getting x = 3, which forgets that 15 is the middle number and not the sum.",
+      "reflection": "If the largest were 7 times the smallest instead of 4 times, would the smallest still be a whole number?",
+      "alternative": "Test the choices instead of solving. If the smallest were 4, the numbers would be 4, 15, 26 — the gaps are 11 and 11, but 26 is not 4 × 4. Trying 5 gives 5, 15, 25 with equal gaps of 10, but 25 ≠ 4 × 5. Only 6 gives equal gaps and the factor of 4 at the same time.",
+      "reviewedAt": "2026-12-09"
+    },
+  "2022-7": {
+      "id": "2022-7",
+      "year": 2022,
+      "number": 7,
+      "suggestedPace": "2 min",
+      "title": "A song on a 1990s modem",
+      "topic": "Rates · unit conversion",
+      "prompt": "When the World Wide Web first became popular in the 1990s, download speeds reached a maximum of about 56 kilobits per second. Approximately how many minutes would the download of a 4.2-megabyte song have taken at that speed? (There are 8000 kilobits in a megabyte.)",
+      "wording": "restated",
+      "options": [
+        {
+          "letter": "A",
+          "value": 0.6,
+          "label": "0.6"
+        },
+        {
+          "letter": "B",
+          "value": 10,
+          "label": "10"
+        },
+        {
+          "letter": "C",
+          "value": 1800,
+          "label": "1800"
+        },
+        {
+          "letter": "D",
+          "value": 7200,
+          "label": "7200"
+        },
+        {
+          "letter": "E",
+          "value": 36000,
+          "label": "36000"
+        }
+      ],
+      "answer": 10,
+      "answerLabel": "(B) 10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_7",
+      "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/7",
+      "hints": [
+        "The song is measured in megabytes and the speed in kilobits per second, so the two numbers are not yet in the same language.",
+        "Convert the size into kilobits first, using the rate the problem gives you, and only then divide by the speed — the division will hand you seconds, not minutes.",
+        "4.2 × 8000 = 33,600 kilobits; dividing by 56 gives 600 seconds, and 600 ÷ 60 = 10 minutes."
+      ],
+      "method": "Convert the file size to kilobits, divide by the speed for seconds, then convert to minutes.",
+      "score": 5,
+      "ratingReason": "Two conversions stacked on one division, with a units trap at the end: the raw quotient is in seconds while the question asks for minutes.",
+      "solution": [
+        "Convert the size to the speed's units: 4.2 megabytes × 8000 kilobits per megabyte = 33,600 kilobits.",
+        "Divide by the speed to get time: 33,600 ÷ 56 = 600 seconds.",
+        "Convert to minutes: 600 ÷ 60 = 10 minutes.",
+        "The estimate 33,600 ÷ 56 is close to 33,600 ÷ 60 = 560 seconds, which is still about 9 or 10 minutes, so the answer is robust.",
+        "Answer: B (10)."
+      ],
+      "credit": "AI-authored explanation; the conversion and division were recomputed independently and agree with the 2022 AMC 8 key.",
+      "creditCoach": "Hermes Agent",
+      "tipTitle": "Answer in the units the question asks for.",
+      "tip": "A rate problem usually ends one unit conversion away from the answer. Here the division produces seconds, and the question asks for minutes — the extra division by 60 is where many answers go wrong by a factor of 60.",
+      "tipCredit": "Additional coaching by Hermes Agent.",
+      "commonError": "Stopping at 600 and picking a choice near it, or dividing 4.2 by 56 and answering 0.075 minutes.",
+      "reflection": "At the same 56 kilobits per second, roughly how long would a 1-megabyte file take, and does that fit the answer you found for 4.2 megabytes?",
+      "alternative": "Work in megabytes per minute. 56 kilobits per second is 56 × 60 = 3360 kilobits per minute, which is 3360 ÷ 8000 = 0.42 megabytes per minute. Then 4.2 ÷ 0.42 = 10 minutes, with no seconds step at all.",
+      "reviewedAt": "2026-12-09"
+    },
+  "2022-8": {
+      "id": "2022-8",
+      "year": 2022,
+      "number": 8,
+      "suggestedPace": "2 min",
+      "title": "A long product that collapses",
+      "topic": "Number theory · telescoping products",
+      "prompt": "What is the value of 1/3 · 2/4 · 3/5 ··· 18/20 · 19/21 · 20/22?",
+      "wording": "restated",
+      "expression": "(1/3)(2/4)(3/5)⋯(19/21)(20/22)",
+      "options": [
+        {
+          "letter": "A",
+          "value": "1/462",
+          "label": "1/462"
+        },
+        {
+          "letter": "B",
+          "value": "1/231",
+          "label": "1/231"
+        },
+        {
+          "letter": "C",
+          "value": "1/132",
+          "label": "1/132"
+        },
+        {
+          "letter": "D",
+          "value": "2/213",
+          "label": "2/213"
+        },
+        {
+          "letter": "E",
+          "value": "1/22",
+          "label": "1/22"
+        }
+      ],
+      "answer": "1/231",
+      "answerLabel": "(B) 1/231",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_8",
+      "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/8",
+      "hints": [
+        "Write the whole product as one fraction before touching any numbers, and look at what appears on top and underneath.",
+        "Every whole number from 3 to 20 shows up once above the line and once below it, so those pairs cancel; only the numbers at the two ends cannot find a partner.",
+        "What survives is (1 · 2) over (21 · 22) = 2/462 = 1/231."
+      ],
+      "method": "Write the product as a single fraction and cancel the matching factors in the numerator and denominator.",
+      "score": 6,
+      "ratingReason": "Requires seeing the whole product at once rather than multiplying step by step; the cancellation is invisible if the fractions are handled one at a time.",
+      "solution": [
+        "Write the product as one fraction: the numerator is 1 · 2 · 3 ⋯ 20 and the denominator is 3 · 4 · 5 ⋯ 22.",
+        "Each number from 3 to 20 appears exactly once on top and once on the bottom, so all of them cancel.",
+        "The numerator keeps 1 and 2; the denominator keeps 21 and 22.",
+        "So the value is (1 · 2)/(21 · 22) = 2/462.",
+        "Divide top and bottom by 2: 1/231.",
+        "Answer: B (1/231)."
+      ],
+      "credit": "AI-authored explanation; the product was recomputed exactly as a rational number by multiplying all twenty fractions, and it matches the 2022 AMC 8 key.",
+      "creditCoach": "Hermes Agent",
+      "tipTitle": "Line the factors up before multiplying.",
+      "tip": "A product of many fractions is almost never meant to be multiplied blindly. Stack the numerators over the denominators and look for the same number on both levels — in a telescoping product nearly everything cancels, and the answer is decided by the two ends.",
+      "tipCredit": "Additional coaching by Hermes Agent.",
+      "commonError": "Cancelling only the numbers that look alike in position, such as pairing 3 with 3 but missing that 20 sits under 20 two places later.",
+      "reflection": "The same product stopped at 19/21 instead of 20/22 would give a different value. Which factors would survive then?",
+      "alternative": "Rewrite each fraction as k/(k+2). The product is then (1·2⋯20)/(3·4⋯22), and dividing the two factorials gives 2/(21·22) immediately, because 20! ÷ 22! = 1/(21·22).",
+      "reviewedAt": "2026-12-09"
+    },
+  "2022-9": {
+      "id": "2022-9",
+      "year": 2022,
+      "number": 9,
+      "suggestedPace": "1 min 30 sec",
+      "title": "Boiling water cooling down",
+      "topic": "Patterns · geometric sequences",
+      "prompt": "A cup of boiling water at 212 °F is placed to cool in a room held constant at 68 °F. The difference between the water temperature and the room temperature is halved every 5 minutes. What is the water temperature, in degrees Fahrenheit, after 15 minutes?",
+      "wording": "restated",
+      "options": [
+        {
+          "letter": "A",
+          "value": 77,
+          "label": "77"
+        },
+        {
+          "letter": "B",
+          "value": 86,
+          "label": "86"
+        },
+        {
+          "letter": "C",
+          "value": 92,
+          "label": "92"
+        },
+        {
+          "letter": "D",
+          "value": 98,
+          "label": "98"
+        },
+        {
+          "letter": "E",
+          "value": 104,
+          "label": "104"
+        }
+      ],
+      "answer": 86,
+      "answerLabel": "(B) 86",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_9",
+      "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/9",
+      "hints": [
+        "The water does not cool by a fixed number of degrees. What is being halved is a gap, and the gap is measured from something in the room.",
+        "Track only the difference between the water and the room. Each five-minute step halves that difference, and the room's temperature never changes.",
+        "The starting gap is 212 − 68 = 144, halved three times gives 18, and adding the room back gives 68 + 18 = 86."
+      ],
+      "method": "Track the gap from room temperature, halve it once per time step, then add the room back.",
+      "score": 5,
+      "ratingReason": "Newton-style cooling where the quantity that halves is a difference, not the temperature itself; the trap is halving 212 or subtracting a constant each step.",
+      "solution": [
+        "The quantity that halves is the water's excess over room temperature: 212 − 68 = 144 °F.",
+        "Fifteen minutes at one halving every five minutes is three halvings.",
+        "Halve three times: 144 → 72 → 36 → 18 °F above the room.",
+        "Add the room temperature back: 68 + 18 = 86 °F.",
+        "Answer: B (86)."
+      ],
+      "credit": "AI-authored explanation; the halving chain was recomputed step by step and matches the 2022 AMC 8 key.",
+      "creditCoach": "Hermes Agent",
+      "tipTitle": "Halve the gap, not the temperature.",
+      "tip": "In cooling problems the room is a floor the water can never drop below, so the amount that shrinks by a fixed ratio is the distance from that floor. Halving 212 directly would eventually take the water below room temperature, which is physically impossible — a good check on your own work.",
+      "tipCredit": "Additional coaching by Hermes Agent.",
+      "commonError": "Halving 212 three times to get 26.5 and then hunting for a choice, or subtracting 48 degrees per step because 144 ÷ 3 = 48.",
+      "reflection": "After how many minutes would the water be within 2 degrees of room temperature?",
+      "alternative": "Use one formula: the gap after t minutes is 144 × (1/2)^(t/5). At t = 15 the exponent is 3, so the gap is 144/8 = 18 and the temperature is 86, without tracking the chain by hand.",
+      "reviewedAt": "2026-12-09"
+    },
+  "2022-10": {
+      "id": "2022-10",
+      "year": 2022,
+      "number": 10,
+      "suggestedPace": "2 min 30 sec",
+      "title": "Ling's hike, drawn as a graph",
+      "topic": "Rates · graph interpretation",
+      "prompt": "One sunny day, Ling left her house at 8 a.m., drove at a constant 45 miles per hour, and arrived at the hiking trail at 10 a.m. After hiking for 3 hours, she drove home at a constant 60 miles per hour. Which graph best shows the distance between Ling's car and her house over the course of the trip?",
+      "wording": "restated",
+      "diagram": "./assets/diagram-2022-10.png",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "Graph A"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "Graph B"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "Graph C"
+        },
+        {
+          "letter": "D",
+          "value": "D",
+          "label": "Graph D"
+        },
+        {
+          "letter": "E",
+          "value": "E",
+          "label": "Graph E"
+        }
+      ],
+      "answer": "E",
+      "answerLabel": "(E) Graph E",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_10",
+      "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/10",
+      "hints": [
+        "The trip has three parts, and each one has its own shape on a distance graph: moving away, staying put, coming back.",
+        "Two numbers decide between the five pictures: how high the flat part sits, and how wide the last descending part is compared with the first climbing part.",
+        "The trail is 45 × 2 = 90 miles away, so the flat part sits at 90; the hike is flat for 3 hours, from 10 a.m. to 1 p.m.; the 90 miles home at 60 mph take 1.5 hours, ending at 2:30 p.m., which is half as wide as the 2-hour drive out."
+      ],
+      "method": "Fix the plateau height from the outward drive, then compare the widths of the climb and the descent.",
+      "score": 7,
+      "ratingReason": "A graph-reading problem where the answer needs three separate facts — plateau height, plateau length, and a descent that is shorter than the climb — and every wrong choice breaks exactly one of them.",
+      "solution": [
+        "Distance out: 45 miles per hour for the 2 hours from 8 to 10 a.m. gives 90 miles, so the graph must climb to 90 and not to 45 or 120.",
+        "The hike keeps the car at the trail, so the graph is flat at 90 miles for 3 hours, from 10 a.m. to 1 p.m.",
+        "The drive home covers the same 90 miles at 60 miles per hour: 90 ÷ 60 = 1.5 hours, from 1 p.m. to 2:30 p.m.",
+        "So the last part of the graph is steeper and narrower than the first: 1.5 hours against 2 hours.",
+        "Only one graph has a plateau at 90 miles that lasts until 1 p.m. and then drops back to zero by 2:30 p.m.: Graph E.",
+        "Answer: E."
+      ],
+      "credit": "AI-authored explanation; each of the five graphs was read from the original figure's own plotting instructions on AoPS, and only E has both the right plateau height and the right descent width.",
+      "creditCoach": "Hermes Agent",
+      "tipTitle": "Read a distance graph with three questions.",
+      "tip": "For any trip graph ask: how high does the flat part sit (that is the distance reached), how long does it stay flat (that is the time spent there), and how does the width of the return compare with the width of the outward trip (that is the speed). A wrong choice usually fails exactly one of those three.",
+      "tipCredit": "Additional coaching by Hermes Agent.",
+      "commonError": "Picking Graph A, which has the right height of 90 and the right plateau but spends 2 hours coming home, as if the return were also at 45 miles per hour.",
+      "reflection": "If Ling had driven home at 30 miles per hour instead of 60, how would Graph E have to change, and would any of the other printed graphs have matched?",
+      "alternative": "Eliminate by shape. Graphs B and C never reach 90, so they fail the outward drive at once. Graph D reaches 120, which would need 60 miles per hour for the whole outward trip. Between A and E, the return leg at 60 miles per hour must be shorter than the outward leg, and only E draws it that way.",
+      "reviewedAt": "2026-12-09"
+    },
 };

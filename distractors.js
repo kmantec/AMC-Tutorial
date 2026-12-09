@@ -150,6 +150,36 @@ export const distractorsByProblem = {
     "4": "You counted the kitten as newborn today, adding a spare year to the total.",
     "5": "You answered with the kitten's age, which is not what the question asks for."
   },
+  "2022-6": {
+    "5": "You solved 5x = 15 and took x = 3, then treated 3 as the smallest and added one gap instead of four.",
+    "4": "You kept the smallest at 4 and let the largest be 15, which makes 15 the biggest of the three.",
+    "7": "You forced the gaps to be 8 by assuming the largest is 15 + 8 twice, ignoring the factor of 4.",
+    "8": "You halved 15 and then split it unevenly, so the top number stopped being four times the smallest."
+  },
+  "2022-7": {
+    "0.6": "You divided 4.2 by 7 or by 56 and kept the answer in megabytes per second, never converting the units.",
+    "1800": "You multiplied the size by the speed instead of dividing, then divided by 60 to get minutes.",
+    "7200": "You treated 4.2 megabytes as 4200 kilobits rather than 4.2 × 8000, so the whole answer shrank by a factor.",
+    "36000": "You divided 4.2 by 56 seconds and then multiplied by 60 twice, adding a stray factor of 60."
+  },
+  "2022-8": {
+    "1/462": "You cancelled the middle block correctly but forgot to reduce 2/462 by the common factor of 2.",
+    "1/132": "You cancelled 21 as well and were left with 2/264, which drops a factor the product still has.",
+    "2/213": "You paired the wrong ends, keeping 2 and 21 on top instead of 1 and 2.",
+    "1/22": "You kept only the single largest denominator and dropped the other three surviving factors."
+  },
+  "2022-9": {
+    "77": "You halved the gap three times but subtracted the result from the room instead of adding it.",
+    "92": "You halved the gap only twice, so the water had one more five-minute step to cool.",
+    "98": "You subtracted a constant 38 degrees per step rather than halving the gap each time.",
+    "104": "You halved 212 itself once and subtracted that from the boiling point, cooling far too little."
+  },
+  "2022-10": {
+    "A": "The plateau is right at 90 miles but the descent takes two hours, as if she drove home at 45 miles per hour.",
+    "B": "You read the 45 as the distance rather than the speed, so the plateau sits at half its true height.",
+    "C": "You used 45 as the distance and also shortened the return, so both the height and the slope are wrong.",
+    "D": "You used 60 as the outward speed instead of the return speed, putting the plateau at 120 miles."
+  },
 };
 
 // Per-problem guard for the problems above: the answer is never a distractor.

@@ -12,6 +12,11 @@ export const homeTopics = {
   '2022-3': ['Number theory · factors and ordering', 'Count ordered triples with a fixed product.'],
   '2022-4': ['Geometry · composition of reflections', 'Turn two mirrors into one rotation.'],
   '2022-5': ['Algebra · ages', 'Move three ages to the present before adding.'],
+  '2022-6': ['Algebra · arithmetic sequences', 'Use the middle of three equally spaced numbers as their average.'],
+  '2022-7': ['Rates · unit conversion', 'Match the units before dividing.'],
+  '2022-8': ['Number theory · telescoping products', 'Stack the fractions and cancel the middle block.'],
+  '2022-9': ['Patterns · geometric sequences', 'Halve the gap above room temperature.'],
+  '2022-10': ['Rates · graph interpretation', 'Read a trip graph: height, plateau, and descent width.'],
 };
 
 // Map every topic string to a parent category for the breakdown chart.

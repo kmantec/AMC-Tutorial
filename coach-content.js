@@ -11543,4 +11543,465 @@ export const coachGuides = {
         "credit": "Changed-total practice and coaching authored by Hermes Agent, applying the same age bookkeeping."
       }
     },
+  "2022-6": {
+      "intro": "Three numbers, one gap repeated, and a middle value you already know. Pick a name for the piece you do not know.",
+      "checks": [
+        {
+          "id": "middle-meaning",
+          "prompt": "Three numbers are equally spaced. Where does the middle one sit?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Exactly halfway between the smallest and the largest",
+              "correct": true,
+              "feedback": "Yes, and being halfway means it equals their average — that is the whole problem in one sentence."
+            },
+            {
+              "id": "b",
+              "label": "Anywhere between them, as long as the gaps look similar",
+              "correct": false,
+              "feedback": "Equally spaced is exact: the step from the first to the second must equal the step from the second to the third."
+            }
+          ]
+        },
+        {
+          "id": "unknown-choice",
+          "prompt": "The largest is 4 times the smallest. If the smallest is x, what is the largest?",
+          "options": [
+            {
+              "id": "a",
+              "label": "4x",
+              "correct": true,
+              "feedback": "Right, and now both ends are written in one letter, so the average condition has only one unknown left."
+            },
+            {
+              "id": "b",
+              "label": "x + 4",
+              "correct": false,
+              "feedback": "That would be four more than the smallest, not four times it."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-6-a",
+        "sourceProblem": "2022-6",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Three positive integers are equally spaced. The middle number is 20, and the largest is 3 times the smallest. What is the smallest?",
+        "options": [
+          {
+            "letter": "A",
+            "value": 10,
+            "label": "10"
+          },
+          {
+            "letter": "B",
+            "value": 12,
+            "label": "12"
+          },
+          {
+            "letter": "C",
+            "value": 15,
+            "label": "15"
+          }
+        ],
+        "answer": 10,
+        "answerLabel": "(A) 10",
+        "solution": [
+          "Let the smallest be x, so the largest is 3x.",
+          "The middle is the average: (x + 3x) ÷ 2 = 20.",
+          "That gives 2x = 20, so x = 10.",
+          "Check: 10, 20, 30 — equal gaps of 10, and 30 = 3 × 10."
+        ],
+        "reflection": {
+          "id": "adapted-middle-gap",
+          "prompt": "With smallest 10 and largest 30, what is the common gap?",
+          "options": [
+            {
+              "id": "a",
+              "label": "10",
+              "correct": true,
+              "feedback": "Correct — the three numbers are 10, 20, 30, so each step is 10."
+            },
+            {
+              "id": "b",
+              "label": "20",
+              "correct": false,
+              "feedback": "That is the middle number, not the step between neighbours."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_6",
+        "credit": "Changed numbers and coaching authored by Hermes Agent, using the same average condition."
+      }
+    },
+  "2022-7": {
+      "intro": "Two different units are in play. Put the file size and the speed into the same one before dividing.",
+      "checks": [
+        {
+          "id": "convert-first",
+          "prompt": "The song is in megabytes and the speed is in kilobits per second. What has to happen before dividing?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Turn the megabytes into kilobits",
+              "correct": true,
+              "feedback": "Exactly — and the problem hands you the conversion, so 4.2 megabytes is 4.2 × 8000 kilobits."
+            },
+            {
+              "id": "b",
+              "label": "Turn the kilobits per second into megabytes",
+              "correct": false,
+              "feedback": "Either conversion works in principle, but the problem only gives you the kilobits in a megabyte, so the size is the easy one to change."
+            }
+          ]
+        },
+        {
+          "id": "which-unit",
+          "prompt": "After dividing kilobits by kilobits per second, what unit is the result in?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Seconds",
+              "correct": true,
+              "feedback": "Right. Bits cancel and per-second on the bottom flips it, leaving seconds — which the question does not ask for."
+            },
+            {
+              "id": "b",
+              "label": "Minutes",
+              "correct": false,
+              "feedback": "The division gives seconds. Minutes need one more step at the end."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-7-a",
+        "sourceProblem": "2022-7",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "At the same 56 kilobits per second, how many minutes would a 2.1-megabyte file take? (There are 8000 kilobits in a megabyte.)",
+        "expression": "(2.1 × 8000) ÷ 56 ÷ 60",
+        "options": [
+          {
+            "letter": "A",
+            "value": 5,
+            "label": "5"
+          },
+          {
+            "letter": "B",
+            "value": 50,
+            "label": "50"
+          },
+          {
+            "letter": "C",
+            "value": 300,
+            "label": "300"
+          }
+        ],
+        "answer": 5,
+        "answerLabel": "(A) 5",
+        "solution": [
+          "2.1 megabytes is 2.1 × 8000 = 16,800 kilobits.",
+          "Divide by 56: 16,800 ÷ 56 = 300 seconds.",
+          "Convert to minutes: 300 ÷ 60 = 5."
+        ],
+        "reflection": {
+          "id": "adapted-half-size",
+          "prompt": "A file half the size of the 4.2-megabyte song takes half the time. What is that time?",
+          "options": [
+            {
+              "id": "a",
+              "label": "5 minutes",
+              "correct": true,
+              "feedback": "Correct — halving 10 minutes gives 5, and the arithmetic above gets there independently."
+            },
+            {
+              "id": "b",
+              "label": "2.5 minutes",
+              "correct": false,
+              "feedback": "Half of 10 is 5, not 2.5 — a quarter of the time would need a quarter of the size."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_7",
+        "credit": "Changed-size practice authored by Hermes Agent, with the arithmetic checked independently."
+      }
+    },
+  "2022-8": {
+      "intro": "Twenty fractions multiplied together. Before you touch a single number, look at what the whole product would look like written as one fraction.",
+      "checks": [
+        {
+          "id": "one-fraction",
+          "prompt": "What do the numerators of this product look like when written as a single fraction?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Every whole number from 1 to 20",
+              "correct": true,
+              "feedback": "Yes — the numerators run 1, 2, 3, all the way to 20, one factor each."
+            },
+            {
+              "id": "b",
+              "label": "Only the numbers that appear twice",
+              "correct": false,
+              "feedback": "Each numerator is a distinct number here; nothing repeats on top."
+            }
+          ]
+        },
+        {
+          "id": "cancelling",
+          "prompt": "Which numbers cannot cancel?",
+          "options": [
+            {
+              "id": "a",
+              "label": "1, 2, 21 and 22",
+              "correct": true,
+              "feedback": "Right. The denominators run 3 to 22 and the numerators 1 to 20, so only the two smallest numerators and the two largest denominators are unpaired."
+            },
+            {
+              "id": "b",
+              "label": "Only 1 and 22",
+              "correct": false,
+              "feedback": "The 2 on top has no matching 2 below, because the denominators start at 3; likewise 21 below has no 21 above."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-8-a",
+        "sourceProblem": "2022-8",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Compute 1/4 · 2/5 · 3/6 ⋯ 17/20 · 18/21.",
+        "expression": "(1·2·3⋯18)/(4·5·6⋯21)",
+        "options": [
+          {
+            "letter": "A",
+            "value": "1/1330",
+            "label": "1/1330"
+          },
+          {
+            "letter": "B",
+            "value": "1/210",
+            "label": "1/210"
+          },
+          {
+            "letter": "C",
+            "value": "1/2660",
+            "label": "1/2660"
+          }
+        ],
+        "answer": "1/1330",
+        "answerLabel": "(A) 1/1330",
+        "solution": [
+          "Write it as one fraction: numerator 1·2·3⋯18, denominator 4·5⋯21.",
+          "Every number from 4 to 18 cancels.",
+          "What remains is (1·2·3)/(19·20·21) = 6/7980.",
+          "Divide top and bottom by 6: 1/1330."
+        ],
+        "reflection": {
+          "id": "adapted-three-left",
+          "prompt": "Here three numerators and three denominators survive rather than two. Why?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Because the denominators start at 4, leaving 1, 2 and 3 unpaired",
+              "correct": true,
+              "feedback": "Correct — the shift between the two lists decides how many factors are stranded at each end."
+            },
+            {
+              "id": "b",
+              "label": "Because 21 is prime",
+              "correct": false,
+              "feedback": "Primality has nothing to do with it; cancellation only needs the same number on both levels."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_8",
+        "credit": "Changed range practice authored by Hermes Agent, with the fraction reduced and checked exactly."
+      }
+    },
+  "2022-9": {
+      "intro": "The water cools toward the room, not toward zero. Decide what quantity is actually being halved.",
+      "checks": [
+        {
+          "id": "what-halves",
+          "prompt": "The problem says the difference is halved every 5 minutes. Difference between what?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The water temperature and the room temperature",
+              "correct": true,
+              "feedback": "Exactly. The room is the fixed reference, so the gap above it is the thing that shrinks by half."
+            },
+            {
+              "id": "b",
+              "label": "The water temperature and zero",
+              "correct": false,
+              "feedback": "Cooling toward zero would eventually go below room temperature, which cannot happen in a 68-degree room."
+            }
+          ]
+        },
+        {
+          "id": "how-many-halvings",
+          "prompt": "Fifteen minutes pass, with a halving every 5 minutes. How many halvings is that?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Three",
+              "correct": true,
+              "feedback": "Right — 5, 10 and 15 minutes are three halving steps, not fifteen."
+            },
+            {
+              "id": "b",
+              "label": "Fifteen",
+              "correct": false,
+              "feedback": "A halving happens every 5 minutes, so the count is the number of five-minute blocks."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-9-a",
+        "sourceProblem": "2022-9",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A cup of water at 200 °F cools in a room held at 70 °F, with the difference halved every 4 minutes. What is the water temperature after 12 minutes?",
+        "options": [
+          {
+            "letter": "A",
+            "value": 86,
+            "label": "86"
+          },
+          {
+            "letter": "B",
+            "value": 65,
+            "label": "65"
+          },
+          {
+            "letter": "C",
+            "value": 92,
+            "label": "92"
+          }
+        ],
+        "answer": 86,
+        "answerLabel": "(A) 86",
+        "solution": [
+          "The starting gap is 200 − 70 = 130 °F.",
+          "Twelve minutes at one halving every 4 minutes is three halvings.",
+          "130 → 65 → 32.5 → 16.25 above the room.",
+          "Add the room back: 70 + 16.25 = 86.25, closest to 86."
+        ],
+        "reflection": {
+          "id": "adapted-floor",
+          "prompt": "Can this water ever reach 70 °F by this rule?",
+          "options": [
+            {
+              "id": "a",
+              "label": "No — the gap keeps halving but never reaches zero",
+              "correct": true,
+              "feedback": "Correct, so the temperature approaches the room from above without passing it."
+            },
+            {
+              "id": "b",
+              "label": "Yes, after enough halvings the gap becomes zero",
+              "correct": false,
+              "feedback": "Halving a positive gap gives smaller positive gaps forever; it approaches zero without arriving."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_9",
+        "credit": "Changed temperatures and interval authored by Hermes Agent, applying the same halving rule."
+      }
+    },
+  "2022-10": {
+      "intro": "One picture has to carry three separate facts. Read the graph in order: climb, plateau, descent.",
+      "checks": [
+        {
+          "id": "plateau-height",
+          "prompt": "The drive out is 45 miles per hour for 2 hours. How high must the flat part of the graph sit?",
+          "options": [
+            {
+              "id": "a",
+              "label": "90 miles",
+              "correct": true,
+              "feedback": "Correct — distance is speed times time, and the flat part records the distance she stays at while hiking."
+            },
+            {
+              "id": "b",
+              "label": "45 miles",
+              "correct": false,
+              "feedback": "45 is the speed in miles per hour, not the distance. The height of the graph is always a distance."
+            }
+          ]
+        },
+        {
+          "id": "descent-width",
+          "prompt": "She drives home 90 miles at 60 miles per hour. How long does that leg take?",
+          "options": [
+            {
+              "id": "a",
+              "label": "1.5 hours, so the descent is narrower than the 2-hour climb",
+              "correct": true,
+              "feedback": "Yes — a faster return means a steeper, shorter line, which is the detail that separates the last two choices."
+            },
+            {
+              "id": "b",
+              "label": "The same 2 hours, because the distance is the same",
+              "correct": false,
+              "feedback": "Same distance but a higher speed means less time; the graph must show a steeper line."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-10-a",
+        "sourceProblem": "2022-10",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Ling drives 40 miles per hour for 1.5 hours, hikes for 2 hours, then returns at 60 miles per hour. Which description matches her distance graph?",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "Rises to 60 for 1.5 hours, flat for 2 hours, then falls to zero in 1 hour"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "Rises to 60 for 1.5 hours, flat for 2 hours, then falls to zero in 1.5 hours"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "Rises to 40 for 2 hours, flat for 1.5 hours, then falls to zero in 1 hour"
+          }
+        ],
+        "answer": "A",
+        "answerLabel": "(A) Rises to 60, flat 2 hours, falls in 1 hour",
+        "solution": [
+          "Distance out: 40 × 1.5 = 60 miles, so the plateau sits at 60.",
+          "The hike is flat for 2 hours.",
+          "The return covers 60 miles at 60 miles per hour, which takes 1 hour.",
+          "So the descent is shorter than the climb: 1 hour against 1.5."
+        ],
+        "reflection": {
+          "id": "adapted-same-speed",
+          "prompt": "What would the graph look like if she returned at the same 40 miles per hour?",
+          "options": [
+            {
+              "id": "a",
+              "label": "The descent would take the same 1.5 hours as the climb",
+              "correct": true,
+              "feedback": "Correct — equal speeds over equal distances give a symmetric picture."
+            },
+            {
+              "id": "b",
+              "label": "The descent would still be shorter",
+              "correct": false,
+              "feedback": "That would need a higher speed on the way home, which this version does not have."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_10",
+        "credit": "Changed speeds and timings authored by Hermes Agent, applying the same three-part reading."
+      }
+    },
 };
