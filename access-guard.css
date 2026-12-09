@@ -1,0 +1,127 @@
+/* Access gate painted over the AMC app until a family session is confirmed.
+   Kept in its own file so the app's own stylesheet stays untouched. */
+
+.access-gate-open {
+  overflow: hidden;
+}
+
+.access-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(10, 22, 45, .55);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: access-fade .18s ease;
+}
+
+.access-gate-panel {
+  width: min(460px, 100%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 34px 32px 28px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(7, 22, 50, .35);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  color: #1d2f4e;
+}
+
+.access-gate-mark {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  background: #edf2ff;
+  color: #3157bf;
+}
+.access-gate-mark svg { width: 28px; height: 28px; }
+
+.access-gate-eyebrow {
+  margin: 0 0 8px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: #7c8ba3;
+}
+
+.access-gate h1 {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: -.02em;
+  color: #14295c;
+}
+
+.access-gate-copy {
+  margin: 12px 0 24px;
+  font-size: .92rem;
+  line-height: 1.7;
+  color: #64758f;
+}
+
+.access-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.access-gate-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: #315eda;
+  color: #fff;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.access-gate-button:hover { background: #254dcc; }
+.access-gate-button:focus-visible { outline: 3px solid #14295c; outline-offset: 3px; }
+
+.access-gate-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #52657f;
+  text-decoration: none;
+  border-bottom: 1px solid #d3dbe8;
+  padding-bottom: 1px;
+}
+.access-gate-link:hover { color: #3157bf; border-color: #3157bf; }
+
+.access-gate-note {
+  margin: 22px 0 0;
+  font-size: .72rem;
+  color: #93a0b3;
+}
+
+@keyframes access-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .access-gate-panel { padding: 28px 22px 24px; }
+  .access-gate h1 { font-size: 1.35rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-gate { animation: none; }
+}

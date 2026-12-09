@@ -126,10 +126,32 @@ This exercises actual app markup and handlers, including choices, feedback, mode
 - Original records: `pingping-amc8-practice-v1`; up to 200 compatible learning records.
 - Separate coaching/adapted records: `pingping-amc8-coaching-v1`; up to 200 events. Saved-learning opt-in: `pingping-amc8-mode-v1`.
 - Parent preview performs no storage writes; explicit Start fresh clears only the two record lists in this browser.
-- No Firebase configuration, server credentials, API keys, or live AI calls are bundled.
+- No server credentials or API keys are bundled. The optional access gate beside the
+  app loads the hub's public Firebase config from `/pingping/data/auth.js`; see below.
 - Existing metadata does not imply offline caching: no service worker is implemented.
 
 Only source code and public documentation belong in Git. Keep private learner records and credentials out of the repository. Actual deployment history is available in [GitHub Actions](https://github.com/kmantec/AMC-Tutorial/actions) and the commit history.
+
+## Access gate
+
+The app is a static site, so knowing the URL is enough to open it. `access-guard.js`
+covers it with a sign-in panel unless a valid family session is already present.
+
+- It never touches `app.js`: the app loads underneath and the panel stands in front,
+  so existing behaviour and tests are unchanged.
+- The session is the hub's — same Firebase project, same UID allowlist, loaded from
+  `/pingping/data/auth.js` and `/pingping/js/auth-shared.js`. One sign-in covers the
+  hub, the studio, the gate page and the app itself.
+- It **fails open**: if the hub or Firebase cannot be reached, the panel offers
+  "Continue to the problems" rather than locking Pingping out of her own work.
+- `?preview=1` (and `?nogate`) still bypasses it, for parent preview and local tests.
+- Opening the app from a copy without `/pingping/` beside it leaves it ungated — the
+  guard is a family convenience, not a security boundary against someone who hosts
+  their own copy.
+
+Verified in Chrome: with no session the panel appears over the loaded app with a
+working `/pingping/login.html?next=%2FAMC-Tutorial%2F` link; with `?preview=1` it does
+not appear; no console errors either way.
 
 ## Sources
 
