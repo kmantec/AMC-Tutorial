@@ -8874,4 +8874,336 @@ export const problems = {
       "alternative": "Eliminate by shape. Graphs B and C never reach 90, so they fail the outward drive at once. Graph D reaches 120, which would need 60 miles per hour for the whole outward trip. Between A and E, the return leg at 60 miles per hour must be shorter than the outward leg, and only E draws it that way.",
       "reviewedAt": "2026-12-09"
     },
+  "2022-11":   {
+    "id": "2022-11",
+    "year": 2022,
+    "number": 11,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Henry the donkey and the pasta bites",
+    "topic": "Invariant · fencepost counting",
+    "prompt": "Henry the donkey has a very long piece of pasta. He takes a number of bites of pasta, each time eating 3 inches of pasta from the middle of one piece. In the end, he has 10 pieces of pasta whose total length is 17 inches. How long, in inches, was the piece of pasta he started with?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 34,
+        "label": "34"
+      },
+      {
+        "letter": "B",
+        "value": 38,
+        "label": "38"
+      },
+      {
+        "letter": "C",
+        "value": 41,
+        "label": "41"
+      },
+      {
+        "letter": "D",
+        "value": 44,
+        "label": "44"
+      },
+      {
+        "letter": "E",
+        "value": 47,
+        "label": "47"
+      }
+    ],
+    "answer": 44,
+    "answerLabel": "(D) 44",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_11",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/11",
+    "hints": [
+      "One long piece goes in; ten separate pieces come out. Something about that count is decided before any length is measured.",
+      "Each bite removes pasta from the middle of a piece, so it turns one piece into two. Follow how the number of pieces changes per bite, then compare the pieces you end with to the bites you must have taken.",
+      "Ten pieces means 9 bites, since each bite adds exactly one piece. Nine bites at 3 inches each remove 9 × 3 = 27 inches. With 17 inches left over, the original piece was 27 + 17 = 44 inches."
+    ],
+    "method": "Count pieces to get bites, then total the removed length.",
+    "score": 8,
+    "ratingReason": "A fencepost trap: the obvious move is to subtract the ten pieces' lengths from something, but the number of bites is one less than the number of pieces.",
+    "solution": [
+      "A bite from the middle of one piece splits it into two pieces, so every bite increases the piece count by exactly 1.",
+      "Henry starts with 1 piece and ends with 10, so he must have taken 10 − 1 = 9 bites.",
+      "Each bite removes 3 inches, so 9 × 3 = 27 inches left the pasta.",
+      "The ten leftover pieces total 17 inches, and nothing else was lost, so the original length was 27 + 17 = 44 inches.",
+      "Answer: D."
+    ],
+    "credit": "AI-authored explanation; the problem statement was checked line by line against LIVE by Po-Shen Loh, which publishes the 2022 AMC 8 with MAA permission.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Count the cuts, not the pieces.",
+    "tip": "Whenever a cut, bite, or break splits something in two, the number of new pieces is one more than the number of cuts. Find the cuts first — they carry the arithmetic — and only then use the leftover lengths.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Assuming 10 pieces means 10 bites, which gives 30 + 17 = 47 inches and lands on choice E.",
+    "reflection": "If Henry had ended with 10 pieces and bitten off 3 inches each time but the total leftover was 20 inches, what would the original length have been?",
+    "alternative": "Work backwards from the answer choices. Only 44 makes 44 − 17 = 27 divisible by 3, and 27 ÷ 3 = 9 bites, one fewer than 10 pieces. Choice A gives 34 − 17 = 17, not a multiple of 3; C gives 24, which is 8 bites for 10 pieces; E gives 30, which is 10 bites for 10 pieces.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-12":   {
+    "id": "2022-12",
+    "year": 2022,
+    "number": 12,
+    "suggestedPace": "2 min",
+    "title": "Two spinners and a perfect square",
+    "topic": "Probability · perfect squares",
+    "prompt": "The two spinners shown below are spun independently, and each of the four sectors on each spinner is equally likely. The number N equals 10 times the number on Spinner A plus the number on Spinner B. What is the probability that N is a perfect square? Express your answer as a common fraction.",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-12.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": "1/16",
+        "label": "1/16"
+      },
+      {
+        "letter": "B",
+        "value": "1/8",
+        "label": "1/8"
+      },
+      {
+        "letter": "C",
+        "value": "1/4",
+        "label": "1/4"
+      },
+      {
+        "letter": "D",
+        "value": "3/8",
+        "label": "3/8"
+      },
+      {
+        "letter": "E",
+        "value": "1/2",
+        "label": "1/2"
+      }
+    ],
+    "answer": "1/8",
+    "answerLabel": "(B) 1/8",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_12",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/12",
+    "hints": [
+      "Spinner A's number lands in the tens place and Spinner B's in the ones place, so together they build a two-digit number.",
+      "Write down the ten possible two-digit numbers the pair can build, then ask which of them are familiar squares rather than computing anything.",
+      "There are 4 × 4 = 16 equally likely outcomes, building 51–58, 61–68, 71–78, and 81–88. The only perfect squares in those ranges are 64 and 81, so 2 of 16 outcomes work: 2/16 = 1/8."
+    ],
+    "method": "Read the spinners as digits, then match the 16 outcomes to the two-digit squares.",
+    "score": 7,
+    "ratingReason": "Tests whether a student converts a physical spinner into a place-value model; the common failure is scrambling the outcomes or missing that a square between 50 and 88 must be 64 or 81.",
+    "solution": [
+      "Spinner A shows 5, 6, 7, 8 and Spinner B shows 1, 2, 3, 4, each sector equally likely.",
+      "N = 10 × (Spinner A) + (Spinner B), so A supplies the tens digit and B the ones digit, and N runs from 51 to 88.",
+      "The two spins are independent, giving 4 × 4 = 16 equally likely outcomes.",
+      "The perfect squares between 51 and 88 are 64 (8²) and 81 (9²). Both are reachable: 6 then 4, and 8 then 1.",
+      "So 2 of the 16 outcomes work, and 2/16 = 1/8.",
+      "Answer: B."
+    ],
+    "credit": "AI-authored explanation; the spinners figure is the original SVG published with the problem on LIVE by Po-Shen Loh, rendered to PNG rather than redrawn.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Turn a spinner into a place-value machine.",
+    "tip": "When two spinners are combined with weights like 10 and 1, you are really building a two-digit number: first spinner = tens, second = ones. Then the whole sample space is a 4 × 4 table you can write out in ten seconds, and squares are easy to spot in a small range.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Counting only 64 and forgetting 81, which gives 1/16 and lands on choice A.",
+    "reflection": "What would the probability be if the value were 10 times Spinner B plus Spinner A instead?",
+    "alternative": "Bound the squares instead of listing outcomes. N lies between 51 and 88, so N can only be 64 or 81 among the squares 49, 64, 81, 100. Each needs one specific pair of sectors, and each pair has probability 1/4 × 1/4 = 1/16, so the total is 1/8.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-13":   {
+    "id": "2022-13",
+    "year": 2022,
+    "number": 13,
+    "suggestedPace": "2 min",
+    "title": "Filling the blank: one more than twice another",
+    "topic": "Linear equations · counting a range",
+    "prompt": "How many positive integers can fill the blank in the sentence below? “One positive integer is ____ more than twice another, and the sum of the two numbers is 28.”",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "letter": "B",
+        "value": 7,
+        "label": "7"
+      },
+      {
+        "letter": "C",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "D",
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "letter": "E",
+        "value": 10,
+        "label": "10"
+      }
+    ],
+    "answer": 9,
+    "answerLabel": "(D) 9",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_13",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/13",
+    "hints": [
+      "The sentence hides two numbers and a blank. Give the smaller number a name and write the other one using that name.",
+      "Substituting into the sum of 28 leaves an expression like 28 − 3x for the blank, and the blank still has to be a positive integer — that is the only restriction left.",
+      "With the smaller number x, the larger is 2x + c and c = 28 − 3x. For c > 0 we need x ≤ 9, and x can be any of 1 through 9, giving 9 possible values of c (namely 25, 22, 19, 16, 13, 10, 7, 4, 1)."
+    ],
+    "method": "Name the smaller number, substitute, then count the positive values of the blank.",
+    "score": 7,
+    "ratingReason": "Requires building a variable model from a sentence and then converting an inequality into a count of integers — two steps that many students skip straight past.",
+    "solution": [
+      "Let the smaller number be x and the blank be c. The larger number is then 2x + c.",
+      "The sum is 28: x + (2x + c) = 28, so 3x + c = 28, which gives c = 28 − 3x.",
+      "The blank c must be a positive integer, so 28 − 3x > 0, meaning 3x < 28 and x ≤ 9.",
+      "The smaller number x is also a positive integer, so x = 1, 2, …, 9 — nine choices.",
+      "Each x gives exactly one valid c, so there are 9 possible values of the blank.",
+      "Answer: D."
+    ],
+    "credit": "AI-authored explanation; problem statement checked against LIVE by Po-Shen Loh and cross-checked against AoPS.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Count the smaller number, not the blank.",
+    "tip": "When a sentence says “one number is ____ more than twice another,” the blank is a dependent quantity. Let the small number be x, and the number of allowed x values becomes the answer. Two conditions usually bite: the blank positive, and x positive.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Allowing x = 10, which gives c = 28 − 30 = −2; a negative blank is not a positive integer, and this error produces choice E.",
+    "reflection": "If the sum were 30 instead of 28, how many blanks would be possible?",
+    "alternative": "Test the choices in reverse: for the blank to work, 28 minus the blank must be a multiple of 3. Checking the options, 28 − 25 = 3, 28 − 22 = 6, and so on down to 28 − 1 = 27 all divide by 3, which is 9 values spaced 3 apart from 1 to 25.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-14":   {
+    "id": "2022-14",
+    "year": 2022,
+    "number": 14,
+    "suggestedPace": "2 min",
+    "title": "BEEKEEPER with no two E's together",
+    "topic": "Permutations · restricted arrangements",
+    "prompt": "In how many ways can the letters in BEEKEEPER be rearranged so that two or more E's do not appear together?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "B",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "C",
+        "value": 12,
+        "label": "12"
+      },
+      {
+        "letter": "D",
+        "value": 24,
+        "label": "24"
+      },
+      {
+        "letter": "E",
+        "value": 120,
+        "label": "120"
+      }
+    ],
+    "answer": 24,
+    "answerLabel": "(D) 24",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_14",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/14",
+    "hints": [
+      "Count the E's and count everything else. There are far more E's than the other letters, and that ratio decides the shape of every valid word.",
+      "The four non-E letters cannot separate five E's from each other unless every gap between E's is filled — so the word must alternate, starting and ending with E.",
+      "With the pattern E _ E _ E _ E _ E forced, the four gaps hold B, K, P, R in any order: 4! = 24 arrangements."
+    ],
+    "method": "Fix the alternating E pattern first, then permute the four other letters into the gaps.",
+    "score": 6,
+    "ratingReason": "A clean restricted-permutation problem whose answer appears only after the structural insight that the E's must alternate, not after any counting formula.",
+    "solution": [
+      "BEEKEEPER has 9 letters: E appears 5 times, and B, K, P, R appear once each.",
+      "No two E's may be adjacent. With 5 E's and only 4 non-E letters, every gap between consecutive E's must contain a non-E letter, and no gap can be left empty.",
+      "That forces the pattern E _ E _ E _ E _ E, starting and ending with E, with the four other letters in the four gaps.",
+      "The four letters B, K, P, R can be arranged in those gaps in 4! = 4 × 3 × 2 × 1 = 24 ways.",
+      "Since the E's are identical, nothing else varies, so the total is 24.",
+      "Answer: D."
+    ],
+    "credit": "AI-authored explanation; problem statement checked against LIVE by Po-Shen Loh and cross-checked against AoPS.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Put the hardest letter down first.",
+    "tip": "With repeated letters, place the most frequent one first. If a letter must not repeat adjacently, its count compared with the others decides whether gaps are optional or forced. When the repeated letter outnumbers the rest by one, the pattern is completely determined and only the distinct letters get arranged.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Computing 9!/(5!) = 3024 by treating the E's as indistinguishable but ignoring the adjacency rule entirely — no choice matches it, but students often then guess 120 by arranging only the distinct letters with repetition allowed.",
+    "reflection": "What if the word were BEEKEEPER but the rule were “no three E's in a row”? Would the answer be larger or smaller, and why?",
+    "alternative": "Think of it as slots. Write five E's in a row: E E E E E. Four gaps exist between them plus two ends. To break up the E's, all four interior gaps must be filled and the ends must stay empty, so 4 non-E letters fill 4 gaps in 4! ways.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-15":   {
+    "id": "2022-15",
+    "year": 2022,
+    "number": 15,
+    "suggestedPace": "2 min 30 sec",
+    "title": "Black pepper: the best price per ounce",
+    "topic": "Data · slope as a rate",
+    "prompt": "Laszlo went online to shop for black pepper and found thirty different black pepper options varying in weight and price, shown in the scatter plot below. In ounces, what is the weight of the pepper that offers the lowest price per ounce?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-15.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": 1,
+        "label": "1"
+      },
+      {
+        "letter": "B",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "C",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "D",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "E",
+        "value": 5,
+        "label": "5"
+      }
+    ],
+    "answer": 3,
+    "answerLabel": "(C) 3",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_15",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/15",
+    "hints": [
+      "The plot shows price against weight, but the contest is about price for each ounce. That is a different quantity from either axis.",
+      "Price per ounce is the slope of the line from the origin to a point. The winner is the point that makes the shallowest such line, not the lowest or the closest point.",
+      "Read the lowest price at each whole weight: (1, 1.2), (2, 2.0), (3, 2.5), (4, 3.9), (5, 4.5). Their ratios are 1.2, 1.0, 0.83, 0.98, 0.90, so 3 ounces is cheapest per ounce."
+    ],
+    "method": "Compare price ÷ weight — the slope from the origin — among the low points.",
+    "score": 8,
+    "ratingReason": "The whole problem is a re-framing: neither axis is the answer, and the visual instinct (lowest point, or leftmost point) points at the wrong choice.",
+    "solution": [
+      "Price per ounce is price divided by weight. On the scatter plot that is the steepness of the line joining the origin to each point, so the cheapest option per ounce is the shallowest such line.",
+      "Only the lowest-priced option at each weight can win, so check those five points against the grid.",
+      "At 1 ounce the lowest price is about 1.20, giving 1.20 per ounce.",
+      "At 2 ounces the lowest price is 2.00, giving 1.00 per ounce.",
+      "At 3 ounces the lowest price is about 2.50, giving about 0.83 per ounce — lower than both smaller and larger weights.",
+      "At 4 ounces the lowest price is about 3.90 (0.98 per ounce), and at 5 ounces about 4.50 (0.90 per ounce), both worse than 3 ounces.",
+      "Answer: C."
+    ],
+    "credit": "AI-authored explanation; the scatter plot is the original SVG published with the problem on LIVE by Po-Shen Loh, rendered to PNG, and every point's coordinates were read from that file rather than estimated by eye.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "A rate is a slope from the origin.",
+    "tip": "Whenever a graph asks for “per something,” you are comparing slopes from the origin, not heights. Draw the ray from the origin through the candidate points; the flattest ray wins. The lowest point on the graph and the leftmost point are both traps.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Choosing 1 ounce because that option has the lowest total price — but the smallest package is the most expensive per ounce.",
+    "reflection": "If a 6-ounce bag were added at 5.40 dollars, would it beat the 3-ounce option?",
+    "alternative": "Without reading every point, sketch the line y = x. Every point below that line costs less than 1 dollar per ounce. The 3-ounce point at 2.50 is the furthest below the line for its weight, which singles it out as the best value.",
+    "reviewedAt": "2026-12-10"
+  },
 };

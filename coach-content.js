@@ -12004,4 +12004,471 @@ export const coachGuides = {
         "credit": "Changed speeds and timings authored by Hermes Agent, applying the same three-part reading."
       }
     },
+  "2022-11":   {
+    "intro": "Ten pieces, one bite at a time. The count of pieces is the real information here — not the lengths.",
+    "checks": [
+      {
+        "id": "bites-vs-pieces",
+        "prompt": "Henry ends with 10 pieces. How many bites did that take?",
+        "options": [
+          {
+            "id": "a",
+            "label": "9 bites",
+            "correct": true,
+            "feedback": "Correct — the first piece is already there, and each bite splits one piece into two, so bites are always one fewer than pieces."
+          },
+          {
+            "id": "b",
+            "label": "10 bites",
+            "correct": false,
+            "feedback": "That is the fencepost trap. The very first piece did not require a bite to exist, so 10 pieces come from 9 bites."
+          }
+        ]
+      },
+      {
+        "id": "removed-length",
+        "prompt": "What total length did the bites remove?",
+        "options": [
+          {
+            "id": "a",
+            "label": "27 inches",
+            "correct": true,
+            "feedback": "Yes — 9 bites × 3 inches each."
+          },
+          {
+            "id": "b",
+            "label": "30 inches",
+            "correct": false,
+            "feedback": "30 would need 10 bites. Count the bites again: pieces minus one."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-11-a",
+      "sourceProblem": "2022-11",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A long ribbon is cut several times, each cut removing 2 inches from the middle of one piece. At the end there are 8 pieces with total length 15 inches. How long was the ribbon to start with?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "29 inches"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "31 inches"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "16 inches"
+        }
+      ],
+      "answer": "A",
+      "answerLabel": "(A) 29 inches",
+      "solution": [
+        "Eight pieces means 7 cuts, since the first piece needs no cut.",
+        "Seven cuts at 2 inches each remove 14 inches.",
+        "The leftover pieces total 15 inches, so the ribbon was 14 + 15 = 29 inches.",
+        "The trap choice is 31, which comes from 8 cuts instead of 7."
+      ],
+      "reflection": {
+        "id": "adapted-cut-count",
+        "prompt": "If the ribbon ended as 8 pieces and 6 inches were removed in total, how many inches came off per cut?",
+        "options": [
+          {
+            "id": "a",
+            "label": "About 0.86 inches per cut, since 6 ÷ 7",
+            "correct": true,
+            "feedback": "Correct — 7 cuts share the 6 inches."
+          },
+          {
+            "id": "b",
+            "label": "0.75 inches per cut, since 6 ÷ 8",
+            "correct": false,
+            "feedback": "That divides by pieces rather than cuts; there are 7 cuts for 8 pieces."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_11",
+      "credit": "Changed lengths authored by Hermes Agent, using the same pieces-versus-cuts count."
+    }
+  },
+  "2022-12":   {
+    "intro": "Two spinners, sixteen outcomes. Before any fraction, decide what number each pair of sectors builds.",
+    "checks": [
+      {
+        "id": "place-value",
+        "prompt": "Spinner A is multiplied by 10. What does that make Spinner A's number?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The tens digit",
+            "correct": true,
+            "feedback": "Yes — multiplying by 10 shifts it one place left, so A builds the tens digit and B the ones digit."
+          },
+          {
+            "id": "b",
+            "label": "Just another number to add",
+            "correct": false,
+            "feedback": "Multiplying by 10 is exactly what a tens place does; that is the key to writing out the sixteen numbers quickly."
+          }
+        ]
+      },
+      {
+        "id": "squares-in-range",
+        "prompt": "N runs from 51 to 88. Which perfect squares fall in that range?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only 64 and 81",
+            "correct": true,
+            "feedback": "Correct — 7² = 49 is too small and 10² = 100 is too big."
+          },
+          {
+            "id": "b",
+            "label": "64, 81 and 100",
+            "correct": false,
+            "feedback": "100 needs a tens digit of 10, which no sector of Spinner A shows."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-12-a",
+      "sourceProblem": "2022-12",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Spinner A shows 1, 2, 3, 4 and Spinner B shows 1, 2, 5, 6, each sector equally likely. Let N = 10 × (Spinner A) + (Spinner B). What is the probability that N is a perfect square?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "1/16"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "3/16"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "1/4"
+        }
+      ],
+      "answer": "B",
+      "answerLabel": "(B) 3/16",
+      "solution": [
+        "The sixteen numbers are 11, 12, 15, 16, 21, 22, 25, 26, 31, 32, 35, 36, 41, 42, 45, 46.",
+        "Scan that list for squares: 16 = 4², 25 = 5², 36 = 6². Nothing else in the list is a square, since 11, 12, 15, 21, 22, 26, 31, 32, 35, 41, 42, 45, 46 all sit strictly between consecutive squares.",
+        "That is 3 successful outcomes out of 16 equally likely ones.",
+        "So the probability is 3/16."
+      ],
+      "reflection": {
+        "id": "adapted-digit-rule",
+        "prompt": "In this list every square ends in 5 or 6. Why is that not a coincidence?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because 16, 25 and 36 are the only squares between 11 and 46, and Spinner B happens to offer their ones digits",
+            "correct": true,
+            "feedback": "Right — between 11 and 46 the squares are 16, 25 and 36, and B's sectors 1, 2, 5, 6 supply exactly the ones digits those need. Other squares like 49 are out of range."
+          },
+          {
+            "id": "b",
+            "label": "All perfect squares end in 5 or 6",
+            "correct": false,
+            "feedback": "Plenty of squares end in 1, 4 or 9, such as 49 and 81. The 5-or-6 pattern here comes from which digits Spinner B offers."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_12",
+      "credit": "Changed spinner values authored by Hermes Agent, and the sixteen numbers were listed out and checked one by one."
+    }
+  },
+  "2022-13":   {
+    "intro": "The blank is not the unknown to solve for — the smaller number is. Count how many smaller numbers survive the rules.",
+    "checks": [
+      {
+        "id": "model",
+        "prompt": "If the smaller number is x, how do you write the larger number with the blank c?",
+        "options": [
+          {
+            "id": "a",
+            "label": "2x + c",
+            "correct": true,
+            "feedback": "Correct — “c more than twice x” is 2x + c."
+          },
+          {
+            "id": "b",
+            "label": "2(x + c)",
+            "correct": false,
+            "feedback": "That would be twice the sum, which is a different sentence. “c more than twice x” keeps the c outside the doubling."
+          }
+        ]
+      },
+      {
+        "id": "upper-bound",
+        "prompt": "With c = 28 − 3x, what stops x from growing?",
+        "options": [
+          {
+            "id": "a",
+            "label": "c must stay positive, so x ≤ 9",
+            "correct": true,
+            "feedback": "Yes — at x = 10 the blank would be 28 − 30 = −2, which is not a positive integer."
+          },
+          {
+            "id": "b",
+            "label": "Nothing; x can go to 28",
+            "correct": false,
+            "feedback": "The blank has to be positive as well, and that condition caps x at 9."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-13-a",
+      "sourceProblem": "2022-13",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "How many positive integers can fill the blank? “One positive integer is ____ more than three times another, and the sum of the two numbers is 30.”",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "6"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "7"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "8"
+        }
+      ],
+      "answer": "B",
+      "answerLabel": "(B) 7",
+      "solution": [
+        "Let the smaller number be x and the blank be c. The larger number is 3x + c, and x + 3x + c = 30 gives c = 30 − 4x.",
+        "For c to be a positive integer, 30 − 4x > 0, so x < 7.5, meaning x can be 1 through 7.",
+        "That is 7 values, giving c = 26, 22, 18, 14, 10, 6, 2.",
+        "So the blank has 7 possible values."
+      ],
+      "reflection": {
+        "id": "adapted-parity",
+        "prompt": "All seven blanks here are even. Where does that come from?",
+        "options": [
+          {
+            "id": "a",
+            "label": "c = 30 − 4x, and both terms are even",
+            "correct": true,
+            "feedback": "Correct — subtracting a multiple of 4 from 30 always leaves an even number."
+          },
+          {
+            "id": "b",
+            "label": "Because x is even",
+            "correct": false,
+            "feedback": "x runs through both odd and even values; the parity comes from 30 and 4x."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_13",
+      "credit": "Changed coefficients authored by Hermes Agent; the seven blanks were listed out to confirm the count."
+    }
+  },
+  "2022-14":   {
+    "intro": "Five E's and four other letters. With that ratio, where the E's go is not a choice — it is forced.",
+    "checks": [
+      {
+        "id": "pattern",
+        "prompt": "Can any two E's sit side by side in a valid word?",
+        "options": [
+          {
+            "id": "a",
+            "label": "No — every gap between E's must hold a non-E letter",
+            "correct": true,
+            "feedback": "Correct — with 5 E's and only 4 other letters, leaving a gap empty would put two E's together."
+          },
+          {
+            "id": "b",
+            "label": "Yes, as long as they are not all together",
+            "correct": false,
+            "feedback": "The rule bans any two adjacent E's, so not even a pair is allowed."
+          }
+        ]
+      },
+      {
+        "id": "what-varies",
+        "prompt": "Once the E pattern is fixed, what is left to arrange?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only B, K, P, R in the four gaps: 4! ways",
+            "correct": true,
+            "feedback": "Yes — the E's are identical, so they contribute no extra arrangements."
+          },
+          {
+            "id": "b",
+            "label": "All nine letters: 9! ways divided by 5!",
+            "correct": false,
+            "feedback": "That counts arrangements with E's adjacent too, which the rule forbids."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-14-a",
+      "sourceProblem": "2022-14",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "In how many ways can the letters in BANANA be rearranged so that no two A's are adjacent?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "12"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "40"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "60"
+        }
+      ],
+      "answer": "A",
+      "answerLabel": "(A) 12",
+      "solution": [
+        "BANANA has three A's and three other letters: B and two N's.",
+        "Write the three A's with the four gaps around them: _ A _ A _ A _.",
+        "No two A's may be adjacent, so the two inner gaps must both be used. That leaves three non-A letters to place into gaps, and a gap may hold more than one of them.",
+        "The possible gap patterns are: gaps 1 and 2 with one of them doubled, gaps 0, 1, 2, or gaps 1, 2, 3 — four patterns in all.",
+        "For each pattern, B and the two N's fill the three slots in 3!/2! = 3 ways, since the N's are identical.",
+        "So the total is 4 × 3 = 12, which matches listing all 60 distinct arrangements and keeping the 12 with no adjacent A's."
+      ],
+      "reflection": {
+        "id": "adapted-gap-choice",
+        "prompt": "With three A's and three other letters, which gaps are optional?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only the two end gaps",
+            "correct": true,
+            "feedback": "Correct — the two inner gaps must be filled to separate the three A's, while the ends may stay empty."
+          },
+          {
+            "id": "b",
+            "label": "All four gaps are optional",
+            "correct": false,
+            "feedback": "If an inner gap is empty, two A's become adjacent, which is exactly what the rule forbids."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_14",
+      "credit": "Adapted word authored by Hermes Agent; the count of 12 was confirmed by enumerating all 60 distinct arrangements."
+    }
+  },
+  "2022-15":   {
+    "intro": "The graph shows price against weight. The question asks about a third thing: price per ounce. That is a slope.",
+    "checks": [
+      {
+        "id": "what-to-compare",
+        "prompt": "Which points could possibly be the best value?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The lowest-priced option at each whole weight",
+            "correct": true,
+            "feedback": "Correct — a higher price at the same weight can never be cheaper per ounce."
+          },
+          {
+            "id": "b",
+            "label": "The point closest to the origin",
+            "correct": false,
+            "feedback": "Closeness to the origin mixes two different quantities. Only the ratio matters."
+          }
+        ]
+      },
+      {
+        "id": "slope-meaning",
+        "prompt": "On this graph, what does price ÷ weight look like?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The steepness of the line from the origin to the point",
+            "correct": true,
+            "feedback": "Yes — rise over run from the origin is exactly price divided by weight, so the flattest line wins."
+          },
+          {
+            "id": "b",
+            "label": "The height of the point above the axis",
+            "correct": false,
+            "feedback": "Height alone is price, not price per ounce."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-15-a",
+      "sourceProblem": "2022-15",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A shop sells four kinds of rice. The cheapest option at each weight costs: 1 kg for 2.50, 2 kg for 4.20, 3 kg for 6.00, and 4 kg for 8.40. Which weight is the best value per kilogram?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "1 kg"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "2 kg"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "3 kg"
+        },
+        {
+          "letter": "D",
+          "value": "D",
+          "label": "4 kg"
+        }
+      ],
+      "answer": "C",
+      "answerLabel": "(C) 3 kg",
+      "solution": [
+        "Divide each price by its weight: 2.50 ÷ 1 = 2.50, 4.20 ÷ 2 = 2.10, 6.00 ÷ 3 = 2.00, 8.40 ÷ 4 = 2.10.",
+        "The smallest price per kilogram is 2.00, at 3 kg.",
+        "The 4 kg bag costs the most in total but is no better per kilogram than the 2 kg bag, which is the trap.",
+        "So 3 kg is the best value."
+      ],
+      "reflection": {
+        "id": "adapted-tie",
+        "prompt": "The 2 kg and 4 kg bags tie at 2.10 per kilogram. What does that say about their points on a price-versus-weight graph?",
+        "options": [
+          {
+            "id": "a",
+            "label": "They lie on the same ray from the origin",
+            "correct": true,
+            "feedback": "Correct — equal ratios mean equal slopes, so one line through the origin passes through both."
+          },
+          {
+            "id": "b",
+            "label": "They lie at the same height",
+            "correct": false,
+            "feedback": "Their prices differ; it is the ratio that matches, not the price."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_15",
+      "credit": "Changed data authored by Hermes Agent; every ratio was computed and the tie was checked."
+    }
+  }
 };

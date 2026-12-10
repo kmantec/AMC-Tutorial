@@ -2656,6 +2656,86 @@ export const recommendedVideos = {
         "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_10"
       }
     ],
+  "2022-11":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2168s",
+      "startSeconds": 2168,
+      "endSeconds": 2375,
+      "segmentLabel": "Problem 11 · 36:08–39:35",
+      "reason": "Opens with the piece count rather than the lengths, which is exactly the invariant this problem turns on.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_11"
+    }
+  ],
+  "2022-12":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=1614s",
+      "startSeconds": 1614,
+      "endSeconds": 1882,
+      "segmentLabel": "Problem 12 · 26:54–31:22",
+      "reason": "Writes out the sixteen outcomes as a place-value table before counting squares, the same order this page teaches.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_12"
+    }
+  ],
+  "2022-13":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=1882s",
+      "startSeconds": 1882,
+      "endSeconds": 2168,
+      "segmentLabel": "Problem 13 · 31:22–36:08",
+      "reason": "Builds the same substitution and then counts the surviving values of x instead of testing every blank.",
+      "reviewNote": "Hermes Agent recommendation: times from the video's chapter list, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_13"
+    }
+  ],
+  "2022-14":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2375s",
+      "startSeconds": 2375,
+      "endSeconds": 2801,
+      "segmentLabel": "Problem 14 · 39:35–46:41",
+      "reason": "Lays the five E's down first and shows why the alternating pattern is forced before doing 4!.",
+      "reviewNote": "Hermes Agent recommendation: times from the video's chapter list, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_14"
+    }
+  ],
+  "2022-15":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2801s",
+      "startSeconds": 2801,
+      "endSeconds": 2925,
+      "segmentLabel": "Problem 15 · 46:41–48:45",
+      "reason": "Treats price per ounce as a slope from the origin, which is the reframing the problem is testing.",
+      "reviewNote": "Hermes Agent recommendation: times from the video's chapter list, checked against YouTube's public metadata.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_15"
+    }
+  ]
 };
 
 // Supplied by the parent on 2026-09-27, separately from reviewed recommendations.

@@ -17,6 +17,11 @@ export const homeTopics = {
   '2022-8': ['Number theory · telescoping products', 'Stack the fractions and cancel the middle block.'],
   '2022-9': ['Patterns · geometric sequences', 'Halve the gap above room temperature.'],
   '2022-10': ['Rates · graph interpretation', 'Read a trip graph: height, plateau, and descent width.'],
+  '2022-11': ['Counting · invariants', 'Turn a count of pieces into a count of cuts.'],
+  '2022-12': ['Probability · squares', 'Read two spinners as a two-digit number.'],
+  '2022-13': ['Algebra · counting a range', 'Let the small number be the variable.'],
+  '2022-14': ['Combinatorics · restricted arrangements', 'Place the E’s before anything else.'],
+  '2022-15': ['Data · rate and slope', 'Compare price per ounce, not price.'],
 };
 
 // Map every topic string to a parent category for the breakdown chart.
@@ -112,7 +117,12 @@ const parentCategory = {
   'Arithmetic · fractions and decimals': 'Arithmetic',
   'Geometry · nested squares · area': 'Geometry',
   'Number theory · perfect squares · working backwards': 'Number Theory',
-  'Probability · dice · checking cases': 'Probability'
+  'Probability · dice · checking cases': 'Probability',
+  'Counting · invariants': 'Counting',
+  'Probability · squares': 'Probability',
+  'Algebra · counting a range': 'Algebra',
+  'Combinatorics · restricted arrangements': 'Counting',
+  'Data · rate and slope': 'Statistics'
 };
 
 const categoryColors = {

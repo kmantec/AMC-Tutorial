@@ -180,6 +180,26 @@ export const distractorsByProblem = {
     "C": "You used 45 as the distance and also shortened the return, so both the height and the slope are wrong.",
     "D": "You used 60 as the outward speed instead of the return speed, putting the plateau at 120 miles."
   },
+  "2022-11": {
+    "47": "Counts ten bites instead of nine, so 10 × 3 + 17 = 47. The first piece needed no bite to exist.",
+    "41": "Would need 24 inches removed — eight bites for ten pieces, one bite short."
+  },
+  "2022-12": {
+    "1/16": "Sees only 64 as a square in range and forgets 81, so counts 1 of 16.",
+    "1/4": "Treats the two squares as half the outcomes, as if each square had two ways to occur."
+  },
+  "2022-13": {
+    "10": "Allows x = 10, where the blank becomes 28 − 30 = −2 — negative, so not a valid positive integer.",
+    "6": "Stops at x = 6 by assuming the blank must be at least 10, which the problem never says."
+  },
+  "2022-14": {
+    "120": "Reads the five E's as one fixed block and arranges only the four other letters with repetition allowed.",
+    "12": "Forgets that the four distinct letters can be permuted in the gaps, keeping only the pattern count."
+  },
+  "2022-15": {
+    "1": "Reads the lowest total price as the best value, but a 1-ounce pack at 1.20 is 1.20 per ounce.",
+    "5": "Assumes bulk is always cheaper, but 4.50 ÷ 5 = 0.90 is above the 3-ounce rate of 0.83."
+  },
 };
 
 // Per-problem guard for the problems above: the answer is never a distractor.

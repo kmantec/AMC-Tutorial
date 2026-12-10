@@ -1385,6 +1385,88 @@ for (const id of ['2022-6','2022-7','2022-8','2022-9','2022-10']) {
   assert.equal(walkthroughVideos[id][0].id, 'oUEa7AjMF2A');
 }
 
+// --- 2022, batch 11-15 -----------------------------------------------------
+const p2022_11 = problems['2022-11'];
+{
+  // Pieces vs bites: every bite turns one piece into two, so bites = pieces - 1.
+  let pieces = 1, removed = 0;
+  while (pieces < 10) { pieces += 1; removed += 3; }
+  assert.equal(pieces, 10);
+  assert.equal(removed, 27, 'Nine bites of three inches');
+  assert.equal(removed + 17, 44, 'Original length');
+  assert.equal(p2022_11.answer, 44);
+  assert.ok(p2022_11.options.some((o) => o.label === '44'));
+  // The trap choice must still be present, and must be the "ten bites" value.
+  assert.ok(p2022_11.options.some((o) => o.label === String(10 * 3 + 17)));
+}
+const p2022_12 = problems['2022-12'];
+{
+  // Every pair of sectors, as a two-digit number, checked for being a square.
+  const A = [5, 6, 7, 8], B = [1, 2, 3, 4];
+  const vals = [];
+  for (const a of A) for (const b of B) vals.push(10 * a + b);
+  const squares = vals.filter((n) => { const r = Math.round(Math.sqrt(n)); return r * r === n; });
+  assert.deepEqual(squares, [64, 81]);
+  assert.equal(vals.length, 16);
+  assert.equal(`1/${vals.length / squares.length}`, '1/8');
+  assert.equal(p2022_12.answer, '1/8');
+  assert.equal(p2022_12.diagram, './assets/diagram-2022-12.png');
+}
+const p2022_13 = problems['2022-13'];
+{
+  // x + (2x + c) = 28 with both x and c positive integers.
+  const solutions = [];
+  for (let x = 1; x < 28; x += 1) {
+    const c = 28 - 3 * x;
+    if (c > 0 && Number.isInteger(c)) solutions.push(c);
+  }
+  assert.equal(solutions.length, 9);
+  assert.equal(p2022_13.answer, 9);
+  assert.deepEqual(solutions, [25, 22, 19, 16, 13, 10, 7, 4, 1]);
+  // Sanity: x = 10 must fail, which is what choice E assumes works.
+  assert.ok(28 - 3 * 10 < 0);
+}
+const p2022_14 = problems['2022-14'];
+{
+  // Brute force the distinct arrangements of BEEKEEPER with no adjacent E's.
+  const letters = 'BEEKEEPER'.split('');
+  const seen = new Set();
+  const permute = (arr, prefix) => {
+    if (!arr.length) { seen.add(prefix); return; }
+    const used = new Set();
+    for (let i = 0; i < arr.length; i += 1) {
+      if (used.has(arr[i])) continue;
+      used.add(arr[i]);
+      const rest = arr.slice(0, i).concat(arr.slice(i + 1));
+      permute(rest, prefix + arr[i]);
+    }
+  };
+  permute(letters, '');
+  const valid = [...seen].filter((w) => !w.includes('EE'));
+  assert.equal(valid.length, 24);
+  // The forcing argument: 5 E's and 4 others means the pattern must alternate,
+  // so the count equals the permutations of the four distinct letters.
+  assert.equal([...'BKPR'].length === 4 ? 4 * 3 * 2 * 1 : 0, 24);
+  assert.equal(p2022_14.answer, 24);
+}
+const p2022_15 = problems['2022-15'];
+{
+  // Lowest price at each whole weight, read from the figure's own coordinates.
+  const points = { 1: 1.20, 2: 2.00, 3: 2.50, 4: 3.90, 5: 4.50 };
+  const ratios = Object.entries(points).map(([w, p]) => [Number(w), p / Number(w)]);
+  const best = ratios.reduce((a, b) => (b[1] < a[1] ? b : a));
+  assert.equal(best[0], 3, 'Three ounces has the lowest price per ounce');
+  assert.ok(Math.abs(best[1] - 2.5 / 3) < 1e-9);
+  assert.equal(p2022_15.answer, 3);
+  assert.equal(p2022_15.diagram, './assets/diagram-2022-15.png');
+}
+for (const id of ['2022-11','2022-12','2022-13','2022-14','2022-15']) {
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);
+  assert.equal(walkthroughVideos[id][0].id, 'oUEa7AjMF2A');
+  assert.ok(walkthroughVideos[id][0].endSeconds > walkthroughVideos[id][0].startSeconds);
+}
+
 for (const id of ['2022-1','2022-2','2022-3','2022-4','2022-5']) {
   assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
   assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);
