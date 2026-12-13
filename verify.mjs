@@ -1467,6 +1467,105 @@ for (const id of ['2022-11','2022-12','2022-13','2022-14','2022-15']) {
   assert.ok(walkthroughVideos[id][0].endSeconds > walkthroughVideos[id][0].startSeconds);
 }
 
+// --- 2022, batch 16-20 -----------------------------------------------------
+const p2022_16 = problems['2022-16'];
+{
+  // Three pair sums, then a + d = (a+b) + (c+d) - (b+c).
+  const ab = 2 * 21, bc = 2 * 26, cd = 2 * 30;
+  assert.equal(ab, 42); assert.equal(bc, 52); assert.equal(cd, 60);
+  const ad = ab + cd - bc;
+  assert.equal(ad, 50);
+  assert.equal(ad / 2, 25);
+  assert.equal(p2022_16.answer, 25);
+}
+const p2022_17 = problems['2022-17'];
+{
+  // Sum every double factorial actually listed, exactly, with BigInt.
+  let total = 0n;
+  for (let n = 2n; n <= 2022n; n += 2n) {
+    let term = 1n;
+    for (let k = 2n; k <= n; k += 2n) term *= k;
+    total += term;
+  }
+  assert.equal(Number(total % 10n), 2, 'Units digit of the full sum');
+  // Only four terms should matter, since 10!! is the first multiple of 10.
+  const small = [2n, 8n, 48n, 384n].reduce((a, b) => a + b, 0n);
+  assert.equal(Number(small % 10n), 2);
+  assert.equal(p2022_17.answer, 2);
+}
+const p2022_18 = problems['2022-18'];
+{
+  // The four midpoints are 5 apart pairwise, so the midpoint shape is a rhombus.
+  const P = [[-3, 0], [2, 0], [5, 4], [0, 4]];
+  const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const sides = [0, 1, 2, 3].map((i) => dist(P[i], P[(i + 1) % 4]));
+  sides.forEach((d) => assert.ok(Math.abs(d - 5) < 1e-9));
+  const d1 = dist(P[0], P[2]);   // 4√5
+  const d2 = dist(P[1], P[3]);   // 2√5
+  const rhombus = (d1 * d2) / 2;
+  assert.ok(Math.abs(rhombus - 20) < 1e-9);
+  assert.ok(Math.abs(2 * rhombus - 40) < 1e-9);
+  assert.equal(p2022_18.answer, 40);
+}
+const p2022_19 = problems['2022-19'];
+{
+  // Dot plot, read from the figure's own coordinates: 2,2,4,5,2,3,1,1.
+  const scores = [];
+  const freq = { 65: 2, 70: 2, 75: 4, 80: 5, 85: 2, 90: 3, 95: 1, 100: 1 };
+  for (const [k, v] of Object.entries(freq)) for (let i = 0; i < v; i += 1) scores.push(Number(k));
+  assert.equal(scores.length, 20);
+  const median = (arr) => {
+    const a = [...arr].sort((x, y) => x - y);
+    return (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
+  };
+  assert.equal(median(scores), 80);
+  // Brute force the smallest corrected subset that lifts the median to 85.
+  let minK = null;
+  const idx = scores.map((_, i) => i);
+  for (let k = 1; k <= 6 && minK === null; k += 1) {
+    const choose = (start, picked) => {
+      if (picked.length === k) {
+        const a = scores.slice();
+        for (const i of picked) a[i] += 5;
+        if (median(a) === 85) minK = k;
+        return;
+      }
+      for (let i = start; i < idx.length; i += 1) {
+        picked.push(i);
+        choose(i + 1, picked);
+        picked.pop();
+        if (minK !== null) return;
+      }
+    };
+    choose(0, []);
+  }
+  assert.equal(minK, 4);
+  assert.equal(p2022_19.answer, 4);
+  assert.equal(p2022_19.diagram, './assets/diagram-2022-19.png');
+}
+const p2022_20 = problems['2022-20'];
+{
+  // Grid: [-2,9,5; a,b,-1; x,c,8]. Common sum 12 forces a = 14-x, b = x-1, c = 4-x.
+  const S = 12;
+  let smallest = null;
+  for (let x = -50; x <= 50; x += 1) {
+    const a = 14 - x, b = x - 1, c = 4 - x;
+    const rows = [-2 + 9 + 5, a + b - 1, x + c + 8];
+    const cols = [-2 + a + x, 9 + b + c, 5 - 1 + 8];
+    const ok = rows.every((v) => v === S) && cols.every((v) => v === S);
+    if (ok && x > a && x > b && x > c) { smallest = x; break; }
+  }
+  assert.equal(smallest, 8);
+  assert.equal(p2022_20.answer, 8);
+  assert.equal(p2022_20.diagram, './assets/diagram-2022-20.png');
+}
+for (const id of ['2022-16','2022-17','2022-18','2022-19','2022-20']) {
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);
+  assert.equal(walkthroughVideos[id][0].id, 'oUEa7AjMF2A');
+  assert.ok(walkthroughVideos[id][0].endSeconds > walkthroughVideos[id][0].startSeconds);
+}
+
 for (const id of ['2022-1','2022-2','2022-3','2022-4','2022-5']) {
   assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
   assert.equal(problems[id].hints.length, 3, 'Three-rung ladder required: ' + id);

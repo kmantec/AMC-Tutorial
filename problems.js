@@ -9206,4 +9206,341 @@ export const problems = {
     "alternative": "Without reading every point, sketch the line y = x. Every point below that line costs less than 1 dollar per ounce. The 3-ounce point at 2.50 is the furthest below the line for its weight, which singles it out as the best value.",
     "reviewedAt": "2026-12-10"
   },
+  "2022-16":   {
+    "id": "2022-16",
+    "year": 2022,
+    "number": 16,
+    "suggestedPace": "1 min 30 sec",
+    "title": "Four numbers and three averages",
+    "topic": "Averages · systems of equations",
+    "prompt": "Four numbers are written in a row. The average of the first two is 21, the average of the middle two is 26, and the average of the last two is 30. What is the average of the first and last of the numbers?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 24,
+        "label": "24"
+      },
+      {
+        "letter": "B",
+        "value": 25,
+        "label": "25"
+      },
+      {
+        "letter": "C",
+        "value": 26,
+        "label": "26"
+      },
+      {
+        "letter": "D",
+        "value": 27,
+        "label": "27"
+      },
+      {
+        "letter": "E",
+        "value": 28,
+        "label": "28"
+      }
+    ],
+    "answer": 25,
+    "answerLabel": "(B) 25",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_16",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/16",
+    "hints": [
+      "Three averages are given, so there are three sums hiding behind them, and the four numbers are shared between neighbouring pairs.",
+      "Write the four numbers as a, b, c, d and turn each average into a sum. Then ask which combination of the three sums leaves exactly a + d.",
+      "The sums are a + b = 42, b + c = 52, c + d = 60. Adding the first and third gives a + b + c + d = 102, and subtracting the middle sum leaves a + d = 50, so the average of the first and last is 25."
+    ],
+    "method": "Convert averages into sums, then combine them so the middle terms cancel.",
+    "score": 7,
+    "ratingReason": "Rewards seeing structure: the middle pair must be subtracted, not solved for, and students who try to find all four numbers work much harder than the problem needs.",
+    "solution": [
+      "Let the numbers be a, b, c, d in order. Each average becomes a sum: a + b = 42, b + c = 52, c + d = 60.",
+      "Adding the first and third sums gives a + b + c + d = 42 + 60 = 102.",
+      "The middle sum is b + c = 52, and the middle terms appear in both quantities, so subtracting leaves a + d = 102 − 52 = 50.",
+      "The average of the first and last is therefore 50 ÷ 2 = 25.",
+      "Answer: B."
+    ],
+    "credit": "AI-authored explanation; the problem text was checked line by line against LIVE by Po-Shen Loh, which publishes the 2022 AMC 8 with MAA permission.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Turn averages into sums, then cancel.",
+    "tip": "An average is a disguised sum. When several overlapping pairs are given, add the sums that reach the ends and subtract the one covering the middle. The terms you do not want cancel, and you never need the individual numbers.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Averaging the three given averages, (21 + 26 + 30) ÷ 3 = 25.67, which is not even an option but pushes students toward 26 or 27.",
+    "reflection": "If the averages were 21, 26 and 40 instead, what would the average of the first and last be?",
+    "alternative": "Pick convenient numbers. Let b be anything, say b = 20. Then a = 22, c = 32, d = 28. The first and last are 22 and 28, averaging 25. The freedom to choose b shows the answer cannot depend on it.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-17":   {
+    "id": "2022-17",
+    "year": 2022,
+    "number": 17,
+    "suggestedPace": "2 min",
+    "title": "Units digit of a double-factorial sum",
+    "topic": "Units digits · factorials",
+    "prompt": "If n is an even positive integer, the double factorial notation n!! represents the product of all the even integers from 2 to n. For example, 8!! = 2 × 4 × 6 × 8. What is the units digit of 2!! + 4!! + 6!! + ⋯ + 2018!! + 2020!! + 2022!! ?",
+    "wording": "restated",
+    "expression": "2!! + 4!! + 6!! + ⋯ + 2018!! + 2020!! + 2022!!",
+    "options": [
+      {
+        "letter": "A",
+        "value": 0,
+        "label": "0"
+      },
+      {
+        "letter": "B",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "C",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "D",
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "letter": "E",
+        "value": 8,
+        "label": "8"
+      }
+    ],
+    "answer": 2,
+    "answerLabel": "(B) 2",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_17",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/17",
+    "hints": [
+      "The sum has a thousand terms, but the question only asks about the last digit of each one.",
+      "A product keeps its units digit only until an even factor of 10 shows up. From that term on, every double factorial ends in zero and cannot change the last digit of the sum.",
+      "2!! = 2, 4!! = 8, 6!! = 48, 8!! = 384, and 10!! = 3840. From 10!! on every term ends in 0, so only those four count: 2 + 8 + 48 + 384 = 442, and the units digit is 2."
+    ],
+    "method": "Find where the terms stop contributing, then add the few that matter.",
+    "score": 8,
+    "ratingReason": "A large-looking sum that collapses once you notice a factor of 10. The trap is adding many terms until an arithmetic slip, or stopping the list at 10!! when 8!! also matters.",
+    "solution": [
+      "Write the first few terms: 2!! = 2, 4!! = 2 × 4 = 8, 6!! = 2 × 4 × 6 = 48, 8!! = 2 × 4 × 6 × 8 = 384, 10!! = 3840.",
+      "Every term from 10!! onward is a product containing both 2 and a multiple of 5 that is even — that is, 10 — so it is a multiple of 10 and ends in 0.",
+      "So only 2!!, 4!!, 6!! and 8!! can affect the units digit: 2 + 8 + 48 + 384 = 442.",
+      "The units digit of 442 is 2, and adding any number of trailing zeros cannot change it.",
+      "Answer: B."
+    ],
+    "credit": "AI-authored explanation; the problem text was checked against LIVE by Po-Shen Loh and cross-checked against AoPS.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Hunt for a factor of ten.",
+    "tip": "In any units-digit question about products, look for a factor of 10 first. A single 2-and-5 pair kills every later term, which usually turns an enormous sum into three or four small ones.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Stopping at 6!! and adding 2 + 8 + 48 = 58, which gives 8 (choice E). 8!! = 384 still ends in 4 and must be included.",
+    "reflection": "What would the units digit be if the sum started at 4!! instead of 2!!?",
+    "alternative": "Track only last digits: 2, then ×4 gives 8, then ×6 gives 8, then ×8 gives 4, then ×10 gives 0, and everything after that stays 0. Adding 2 + 8 + 8 + 4 = 22 ends in 2.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-18":   {
+    "id": "2022-18",
+    "year": 2022,
+    "number": 18,
+    "suggestedPace": "2 min",
+    "title": "A rectangle from its four side midpoints",
+    "topic": "Coordinate geometry · midpoints · rhombus",
+    "prompt": "The midpoints of the four sides of a rectangle are (−3, 0), (2, 0), (5, 4), and (0, 4). What is the area of the rectangle?",
+    "wording": "restated",
+    "options": [
+      {
+        "letter": "A",
+        "value": 20,
+        "label": "20"
+      },
+      {
+        "letter": "B",
+        "value": 25,
+        "label": "25"
+      },
+      {
+        "letter": "C",
+        "value": 40,
+        "label": "40"
+      },
+      {
+        "letter": "D",
+        "value": 50,
+        "label": "50"
+      },
+      {
+        "letter": "E",
+        "value": 80,
+        "label": "80"
+      }
+    ],
+    "answer": 40,
+    "answerLabel": "(C) 40",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_18",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/18",
+    "hints": [
+      "The four points are midpoints, not corners. Joining them draws a shape whose diagonals are the sides of the rectangle you want.",
+      "Check the distances between neighbouring points: every one is 5, so the midpoint shape is a rhombus. Its two diagonals run between midpoints of opposite sides, which makes each diagonal as long as a side of the rectangle.",
+      "The diagonals are (−3, 0) to (5, 4), which is √80 = 4√5, and (2, 0) to (0, 4), which is √20 = 2√5. A rhombus has area half the product of its diagonals: (4√5 × 2√5) ÷ 2 = 20. The rectangle is twice that, so it is 40."
+    ],
+    "method": "Read the midpoint rhombus, then double its area.",
+    "score": 8,
+    "ratingReason": "The points are given as midpoints, so the rectangle is not drawn; students must know that the midpoint quadrilateral of a rectangle is a rhombus with half the area, and the tempting 5 × 5 or 8 × 5 answers are both offered.",
+    "solution": [
+      "Label the points P(−3, 0), Q(2, 0), R(5, 4), S(0, 4) in the order given.",
+      "Neighbouring distances: PQ = 5, QR = √(3² + 4²) = 5, RS = 5, SP = √(3² + 4²) = 5. So PQRS is a rhombus with side 5, and it is the quadrilateral formed by joining the midpoints of the rectangle's sides in order.",
+      "Its diagonals are PR = √(8² + 4²) = √80 = 4√5 and QS = √(2² + 4²) = √20 = 2√5.",
+      "A rhombus has area half the product of its diagonals: (4√5 × 2√5) ÷ 2 = (8 × 5) ÷ 2 = 20.",
+      "Joining midpoints of a rectangle's sides leaves exactly half the area, so the rectangle is 2 × 20 = 40.",
+      "As a check, the rectangle's sides equal the rhombus's diagonals, 4√5 and 2√5, and their product is 8 × 5 = 40.",
+      "Answer: C."
+    ],
+    "credit": "AI-authored explanation; the problem text was checked against LIVE by Po-Shen Loh and cross-checked against AoPS, and every distance was computed from the coordinates rather than estimated.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Midpoints of a rectangle make a rhombus with half the area.",
+    "tip": "Whenever a problem hands you the midpoints of a rectangle's sides, draw the rhombus. Its diagonals are the rectangle's side lengths, and its area is exactly half. That single fact replaces most of the coordinate work.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Treating the rhombus's side 5 as a side of the rectangle and squaring it to get 25, or multiplying 5 by 8 for 40 by luck without the reasoning.",
+    "reflection": "If the rectangle were 6 by 8, what would the four midpoints be, and how long would each side of the midpoint rhombus be?",
+    "alternative": "Skip the rhombus formula. The rectangle's sides are the diagonals of the rhombus: 4√5 and 2√5. Multiply them: 4√5 × 2√5 = 8 × 5 = 40. Same answer with one line of work.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-19":   {
+    "id": "2022-19",
+    "year": 2022,
+    "number": 19,
+    "suggestedPace": "2 min 30 sec",
+    "title": "Raising the median with five-point corrections",
+    "topic": "Median · dot plots · worst case",
+    "prompt": "Mr. Ramos gave a test to his class of 20 students. The dot plot below shows the distribution of test scores. Later he discovered a scoring error and regraded, awarding some of the students 5 extra points each, which increased the median score to 85. What is the minimum number of students who received extra points? (The median of 20 scores is the average of the 10th and 11th scores in increasing order.)",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-19.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": 2,
+        "label": "2"
+      },
+      {
+        "letter": "B",
+        "value": 3,
+        "label": "3"
+      },
+      {
+        "letter": "C",
+        "value": 4,
+        "label": "4"
+      },
+      {
+        "letter": "D",
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "letter": "E",
+        "value": 6,
+        "label": "6"
+      }
+    ],
+    "answer": 4,
+    "answerLabel": "(C) 4",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_19",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/19",
+    "hints": [
+      "The median depends on only two of the twenty scores, but which two changes once a score moves up past its neighbours.",
+      "The original scores are 65, 65, 70, 70, 75, 75, 75, 75, 80, 80, 80, 80, 80, 85, 85, 90, 90, 90, 95, 100, so the median is the average of the 10th and 11th, both 80. To reach 85 you must remove the two 80s sitting in those positions.",
+      "The ordered list starts 65, 65, 70, 70, 75, 75, 75, 75, 80, 80, 80, 80, 80, 85, 85, 90, 90, 90, 95, 100, so the 10th and 11th are both 80. Correcting the four 80s turns them into four 85s: the 10th and 11th become 85 and 85, and the median is 85. Three corrections leave the 10th at 80 and the 11th at 85, which averages only 82.5."
+    ],
+    "method": "Track only the 10th and 11th scores, and count what it takes to lift them to 85.",
+    "score": 9,
+    "ratingReason": "The hardest idea in the paper for many students: you cannot just add 5 to the median, and the positions shift as scores overtake each other, so the count needs a genuine worst-case argument.",
+    "solution": [
+      "Order the 20 scores: 65, 65, 70, 70, 75, 75, 75, 75, 80, 80, 80, 80, 80, 85, 85, 90, 90, 90, 95, 100.",
+      "The median is the average of the 10th and 11th scores, both 80, so it starts at 80.",
+      "A corrected student gains exactly 5 points. A score of 80 becomes 85, a 75 becomes 80, and so on — no score can jump past 85 unless it was already 80 or above.",
+      "For the median to be 85, the 10th and 11th scores must both be at least 85. Before correction there are only six scores of 85 or more, so at least four of the scores below 85 must move into that group.",
+      "The only scores that can reach 85 in one correction are the 80s, and there are five of them. Correcting four of the 80s gives the ordered list 65, 65, 70, 70, 75, 75, 75, 75, 80, 85, 85, 85, 85, 85, 85, 90, 90, 90, 95, 100, whose 10th and 11th scores are 85 and 85, so the median is 85.",
+      "Three corrections cannot work: at best the list then has 9 scores below 85 remaining, so the 10th and 11th scores are 80 and 85, giving 82.5.",
+      "Answer: C."
+    ],
+    "credit": "AI-authored explanation; the dot plot figure is the original SVG published with the problem on LIVE by Po-Shen Loh, and every dot's column was read from that file and re-verified by enumerating all corrected sets of sizes 1 to 7.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "The median is two positions, not a value.",
+    "tip": "For an even number of scores the median is the average of the two middle positions. When scores change, ask which scores occupy those two positions now, not what the old median was. Anything that lifts a score has to lift those two.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Adding 5 to the median to get 85 and answering that one student suffices — raising one 80 makes the median 80 and 85, averaging 82.5.",
+    "reflection": "What is the largest possible median after correcting exactly one student?",
+    "alternative": "Count downward from the top. To have the 11th score at least 85 you need at least ten scores of 85 or more. There are six, so four more must be pushed up, and the five 80s are the only candidates. Hence four is both necessary and sufficient.",
+    "reviewedAt": "2026-12-10"
+  },
+  "2022-20":   {
+    "id": "2022-20",
+    "year": 2022,
+    "number": 20,
+    "suggestedPace": "3 min",
+    "title": "A grid with equal row and column sums",
+    "topic": "Magic-type grids · inequalities",
+    "prompt": "The grid below is to be filled with integers so that the sum of the numbers in each row and the sum of the numbers in each column are the same. Four numbers are missing. The number x in the lower-left corner is larger than the other three missing numbers. What is the smallest possible value of x?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-20.png",
+    "options": [
+      {
+        "letter": "A",
+        "value": -1,
+        "label": "−1"
+      },
+      {
+        "letter": "B",
+        "value": 5,
+        "label": "5"
+      },
+      {
+        "letter": "C",
+        "value": 6,
+        "label": "6"
+      },
+      {
+        "letter": "D",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "E",
+        "value": 9,
+        "label": "9"
+      }
+    ],
+    "answer": 8,
+    "answerLabel": "(D) 8",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_20",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/20",
+    "hints": [
+      "The top row is complete, so the common sum is already decided. Every other row and column has to match that number.",
+      "Name the three other missing entries and express each one using x. Two of them shrink as x grows, and one grows with x — so the condition that x is the largest is a pair of inequalities, not an equation.",
+      "The top row sums to 12, so every row and column must sum to 12. Writing a, b, c for the missing entries in the middle-left, middle, and bottom-middle cells gives a = 14 − x, b = x − 1, c = 4 − x. Requiring x to exceed all three: x > 14 − x gives x > 7, and x > x − 1 is automatic. So the smallest integer is 8."
+    ],
+    "method": "Fix the common sum from the complete row, then use the inequality x is largest.",
+    "score": 9,
+    "ratingReason": "A two-layer problem: first the algebra that ties all four blanks to x, then the realisation that only one inequality actually binds. Students often stop after finding a = 14 − x.",
+    "solution": [
+      "The top row reads −2, 9, 5, so the common row and column sum is −2 + 9 + 5 = 12.",
+      "Let the missing entries be a (middle-left), b (middle-middle) and c (bottom-middle). The right column is already 5 + (−1) + 8 = 12, consistent with the top row.",
+      "Bottom row: x + c + 8 = 12, so c = 4 − x.",
+      "Left column: −2 + a + x = 12, so a = 14 − x.",
+      "Middle column: 9 + b + c = 12, so b = 3 − c = x − 1.",
+      "Middle row confirms it: a + b + (−1) = (14 − x) + (x − 1) − 1 = 12 for every x, so the whole family of grids works.",
+      "Now impose the extra condition: x must exceed a, b and c.",
+      "x > b means x > x − 1, always true. x > c means x > 4 − x, so x > 2. x > a means x > 14 − x, so 2x > 14 and x > 7.",
+      "Since x is an integer, the smallest possible value is 8.",
+      "Answer: D."
+    ],
+    "credit": "AI-authored explanation; the grid figure is the original SVG published with the problem on LIVE by Po-Shen Loh, and the three expressions were re-derived from the row and column sums and checked for every integer x from −20 to 20.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Complete row first, then translate 'largest' into inequalities.",
+    "tip": "When a grid must have equal row and column sums, a complete row hands you the target sum. After that, every missing cell is a linear expression in one variable. The word 'largest' is not decoration — it is the inequality that picks one member out of a whole family of solutions.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Choosing 6 by requiring only x > c, or 5 by testing the choices against a single cell. The binding condition is x > 14 − x.",
+    "reflection": "What is the largest possible value of x if all entries must stay between −10 and 10?",
+    "alternative": "Test the choices. For x = 6: a = 8, which is bigger than x, so the condition fails. For x = 8: a = 6, b = 7, c = −4, all less than 8, so it works. On a multiple-choice paper this check is faster than the inequality.",
+    "reviewedAt": "2026-12-10"
+  },
 };

@@ -22,6 +22,11 @@ export const homeTopics = {
   '2022-13': ['Algebra · counting a range', 'Let the small number be the variable.'],
   '2022-14': ['Combinatorics · restricted arrangements', 'Place the E’s before anything else.'],
   '2022-15': ['Data · rate and slope', 'Compare price per ounce, not price.'],
+  '2022-16': ['Algebra · averages as sums', 'Turn three averages into three sums.'],
+  '2022-17': ['Number theory · units digits', 'Find where the terms stop mattering.'],
+  '2022-18': ['Geometry · midpoints and area', 'Join the midpoints and see a rhombus.'],
+  '2022-19': ['Statistics · median positions', 'Watch the 10th and 11th scores.'],
+  '2022-20': ['Algebra · equal sums in a grid', 'Use the complete row and one inequality.'],
 };
 
 // Map every topic string to a parent category for the breakdown chart.
@@ -122,7 +127,12 @@ const parentCategory = {
   'Probability · squares': 'Probability',
   'Algebra · counting a range': 'Algebra',
   'Combinatorics · restricted arrangements': 'Counting',
-  'Data · rate and slope': 'Statistics'
+  'Data · rate and slope': 'Statistics',
+  'Algebra · averages as sums': 'Algebra',
+  'Number theory · units digits': 'Number Theory',
+  'Geometry · midpoints and area': 'Geometry',
+  'Statistics · median positions': 'Statistics',
+  'Algebra · equal sums in a grid': 'Algebra'
 };
 
 const categoryColors = {

@@ -2661,10 +2661,10 @@ export const recommendedVideos = {
       "id": "oUEa7AjMF2A",
       "title": "AMC 8 2022 Full Solutions",
       "channel": "MATH-X",
-      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2168s",
-      "startSeconds": 2168,
-      "endSeconds": 2375,
-      "segmentLabel": "Problem 11 · 36:08–39:35",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=1517s",
+      "startSeconds": 1517,
+      "endSeconds": 1614,
+      "segmentLabel": "Problem 11 · 25:17–26:54",
       "reason": "Opens with the piece count rather than the lengths, which is exactly the invariant this problem turns on.",
       "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, one chapter per problem, checked against YouTube's public metadata.",
       "reviewBasis": "Video chapter list published on YouTube",
@@ -2709,10 +2709,10 @@ export const recommendedVideos = {
       "id": "oUEa7AjMF2A",
       "title": "AMC 8 2022 Full Solutions",
       "channel": "MATH-X",
-      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2375s",
-      "startSeconds": 2375,
-      "endSeconds": 2801,
-      "segmentLabel": "Problem 14 · 39:35–46:41",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2168s",
+      "startSeconds": 2168,
+      "endSeconds": 2375,
+      "segmentLabel": "Problem 14 · 36:08–39:35",
       "reason": "Lays the five E's down first and shows why the alternating pattern is forced before doing 4!.",
       "reviewNote": "Hermes Agent recommendation: times from the video's chapter list, checked against YouTube's public metadata.",
       "reviewBasis": "Video chapter list published on YouTube",
@@ -2725,15 +2725,95 @@ export const recommendedVideos = {
       "id": "oUEa7AjMF2A",
       "title": "AMC 8 2022 Full Solutions",
       "channel": "MATH-X",
-      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2801s",
-      "startSeconds": 2801,
-      "endSeconds": 2925,
-      "segmentLabel": "Problem 15 · 46:41–48:45",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2375s",
+      "startSeconds": 2375,
+      "endSeconds": 2801,
+      "segmentLabel": "Problem 15 · 39:35–46:41",
       "reason": "Treats price per ounce as a slope from the origin, which is the reframing the problem is testing.",
       "reviewNote": "Hermes Agent recommendation: times from the video's chapter list, checked against YouTube's public metadata.",
       "reviewBasis": "Video chapter list published on YouTube",
       "reviewedAt": "2026-12-10",
       "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_15"
+    }
+  ],
+  "2022-16":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2801s",
+      "startSeconds": 2801,
+      "endSeconds": 2925,
+      "segmentLabel": "Problem 16 · 46:41–48:45",
+      "reason": "Turns each average into a sum and then cancels the middle pair, the same move this page teaches.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-10.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_16"
+    }
+  ],
+  "2022-17":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=2925s",
+      "startSeconds": 2925,
+      "endSeconds": 3181,
+      "segmentLabel": "Problem 17 · 48:45–53:01",
+      "reason": "Shows why every term from 10!! onward ends in zero before adding the four that matter.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-10.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_17"
+    }
+  ],
+  "2022-18":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=3181s",
+      "startSeconds": 3181,
+      "endSeconds": 3389,
+      "segmentLabel": "Problem 18 · 53:01–56:29",
+      "reason": "Uses the midpoint rhombus and its diagonals instead of hunting for the rectangle's corners.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-10.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_18"
+    }
+  ],
+  "2022-19":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=3389s",
+      "startSeconds": 3389,
+      "endSeconds": 3643,
+      "segmentLabel": "Problem 19 · 56:29–1:00:43",
+      "reason": "Works with the 10th and 11th positions and argues why three corrections cannot be enough.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-10.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_19"
+    }
+  ],
+  "2022-20":   [
+    {
+      "id": "oUEa7AjMF2A",
+      "title": "AMC 8 2022 Full Solutions",
+      "channel": "MATH-X",
+      "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=3643s",
+      "startSeconds": 3643,
+      "endSeconds": 3793,
+      "segmentLabel": "Problem 20 · 1:00:43–1:03:13",
+      "reason": "Fixes the common sum from the top row, then uses the 'largest' condition as an inequality.",
+      "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-10.",
+      "reviewBasis": "Video chapter list published on YouTube",
+      "reviewedAt": "2026-12-10",
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_20"
     }
   ]
 };

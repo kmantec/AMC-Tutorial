@@ -12470,5 +12470,469 @@ export const coachGuides = {
       "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_15",
       "credit": "Changed data authored by Hermes Agent; every ratio was computed and the tie was checked."
     }
+  },
+  "2022-16":   {
+    "intro": "Three averages, four numbers. The sums are the real objects — the numbers themselves never need to be found.",
+    "checks": [
+      {
+        "id": "sums",
+        "prompt": "If the average of the first two numbers is 21, what is their sum?",
+        "options": [
+          {
+            "id": "a",
+            "label": "42",
+            "correct": true,
+            "feedback": "Correct — an average of 21 over two numbers means the pair adds to 42."
+          },
+          {
+            "id": "b",
+            "label": "21",
+            "correct": false,
+            "feedback": "21 is the average, not the sum. Two numbers averaging 21 must add to 42."
+          }
+        ]
+      },
+      {
+        "id": "which-to-drop",
+        "prompt": "The first and third pairs add to 102 together. Which sum do you subtract to leave only the first and last numbers?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The middle pair, b + c = 52",
+            "correct": true,
+            "feedback": "Yes — b and c appear in the 102 as well, so removing them leaves a + d."
+          },
+          {
+            "id": "b",
+            "label": "Either of the end pairs",
+            "correct": false,
+            "feedback": "Removing an end pair would leave the two middle numbers, which is not what the question asks for."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-16-a",
+      "sourceProblem": "2022-16",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Four numbers are written in a row. The average of the first two is 15, the average of the middle two is 22, and the average of the last two is 31. What is the average of the first and last numbers?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "21"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "22"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "24"
+        }
+      ],
+      "answer": "C",
+      "answerLabel": "(C) 24",
+      "solution": [
+        "The sums are a + b = 30, b + c = 44, c + d = 62.",
+        "Adding the end pairs: a + b + c + d = 30 + 62 = 92.",
+        "Subtracting the middle pair: a + d = 92 − 44 = 48.",
+        "The average of the first and last is 48 ÷ 2 = 24."
+      ],
+      "reflection": {
+        "id": "adapted-choose-b",
+        "prompt": "Here is one such set of numbers: 10, 20, 24, 38. What does that show about the four numbers?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Many sets work — only the ends are determined",
+            "correct": true,
+            "feedback": "Correct — 10 + 20 = 30, 20 + 24 = 44, 24 + 38 = 62, and the ends still average 24."
+          },
+          {
+            "id": "b",
+            "label": "There is exactly one set of numbers",
+            "correct": false,
+            "feedback": "The three sums constrain the ends but leave the middle free, so many sets fit."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_16",
+      "credit": "Changed averages authored by Hermes Agent; the sums were checked term by term."
+    }
+  },
+  "2022-17":   {
+    "intro": "A thousand terms, one digit. The moment a term can be multiplied by 10, it stops mattering.",
+    "checks": [
+      {
+        "id": "where-zero",
+        "prompt": "Which is the first double factorial in the list that ends in 0?",
+        "options": [
+          {
+            "id": "a",
+            "label": "10!! = 3840",
+            "correct": true,
+            "feedback": "Correct — it is the first one containing both a 2 and a 5, giving a factor of 10."
+          },
+          {
+            "id": "b",
+            "label": "8!! = 384",
+            "correct": false,
+            "feedback": "8!! ends in 4. It has factors of 2 but no factor of 5, so no 10 yet."
+          }
+        ]
+      },
+      {
+        "id": "which-count",
+        "prompt": "Which terms can still change the final units digit?",
+        "options": [
+          {
+            "id": "a",
+            "label": "2!!, 4!!, 6!! and 8!!",
+            "correct": true,
+            "feedback": "Yes — the four before the first multiple of 10."
+          },
+          {
+            "id": "b",
+            "label": "Only 2!! and 4!!",
+            "correct": false,
+            "feedback": "6!! and 8!! are still not multiples of 10, so they count too."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-17-a",
+      "sourceProblem": "2022-17",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "Using the same double factorial notation, what is the units digit of 2!! + 4!! + 6!! ?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "8"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "2"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "6"
+        }
+      ],
+      "answer": "A",
+      "answerLabel": "(A) 8",
+      "solution": [
+        "2!! = 2 and 4!! = 2 × 4 = 8.",
+        "6!! = 2 × 4 × 6 = 48, which ends in 8.",
+        "So the sum is 2 + 8 + 48 = 58, and the units digit is 8."
+      ],
+      "reflection": {
+        "id": "adapted-last-digit",
+        "prompt": "If the sum also included 8!! = 384, would the units digit stay the same?",
+        "options": [
+          {
+            "id": "a",
+            "label": "No — 58 + 384 = 442, so it becomes 2",
+            "correct": true,
+            "feedback": "Correct — adding a term ending in 4 always changes the last digit."
+          },
+          {
+            "id": "b",
+            "label": "Yes — 384 ends in 0",
+            "correct": false,
+            "feedback": "384 ends in 4, not 0. Only 10!! and beyond end in 0."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_17",
+      "credit": "Shortened sum authored by Hermes Agent; the five double factorials were computed exactly."
+    }
+  },
+  "2022-18":   {
+    "intro": "Four midpoints, no corners. The shape you get by joining them carries everything you need.",
+    "checks": [
+      {
+        "id": "what-shape",
+        "prompt": "Every gap between neighbouring midpoints is 5. What does that make the midpoint quadrilateral?",
+        "options": [
+          {
+            "id": "a",
+            "label": "A rhombus",
+            "correct": true,
+            "feedback": "Correct — four equal sides. And its diagonals are the rectangle's side lengths."
+          },
+          {
+            "id": "b",
+            "label": "The rectangle itself",
+            "correct": false,
+            "feedback": "It sits inside the rectangle, rotated; joining midpoints never reproduces the outline."
+          }
+        ]
+      },
+      {
+        "id": "half-area",
+        "prompt": "If the midpoint rhombus has area 20, what is the rectangle's area?",
+        "options": [
+          {
+            "id": "a",
+            "label": "40",
+            "correct": true,
+            "feedback": "Yes — joining the four midpoints leaves exactly half the area."
+          },
+          {
+            "id": "b",
+            "label": "20",
+            "correct": false,
+            "feedback": "That would mean the midpoint shape equals the rectangle, but it covers only half."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-18-a",
+      "sourceProblem": "2022-18",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "The midpoints of the four sides of a rectangle are (0, 0), (6, 0), (6, 8), and (0, 8). What is the area of the rectangle?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "48"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "96"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "192"
+        }
+      ],
+      "answer": "B",
+      "answerLabel": "(B) 96",
+      "solution": [
+        "The four given points form a rectangle with sides 6 and 8, so its area is 48.",
+        "That shape is the quadrilateral of midpoints of the original rectangle, so the original rectangle has twice the area.",
+        "Twice 48 is 96."
+      ],
+      "reflection": {
+        "id": "adapted-diag",
+        "prompt": "Here the midpoint shape is itself a rectangle. How does that differ from the contest problem?",
+        "options": [
+          {
+            "id": "a",
+            "label": "It happens only when the original rectangle is a square",
+            "correct": true,
+            "feedback": "Correct — a non-square rectangle gives a rhombus, not a rectangle."
+          },
+          {
+            "id": "b",
+            "label": "It always happens",
+            "correct": false,
+            "feedback": "In the contest problem the midpoint shape was a rhombus with sides 5 and unequal diagonals."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_18",
+      "credit": "Changed coordinates authored by Hermes Agent; the midpoint shape and the doubling were checked from the coordinates."
+    }
+  },
+  "2022-19":   {
+    "intro": "Only two positions decide the median. Everything else is noise until a score crosses them.",
+    "checks": [
+      {
+        "id": "starting-median",
+        "prompt": "With 20 scores, which two positions give the median, and what is it before regrading?",
+        "options": [
+          {
+            "id": "a",
+            "label": "The 10th and 11th, both 80, so 80",
+            "correct": true,
+            "feedback": "Correct — and any correction has to move those positions."
+          },
+          {
+            "id": "b",
+            "label": "The 10th and 11th, 75 and 80, so 77.5",
+            "correct": false,
+            "feedback": "Count the dots again: there are nine scores at 75 or below, so the 10th is 80."
+          }
+        ]
+      },
+      {
+        "id": "what-can-reach",
+        "prompt": "Which students can reach 85 in a single 5-point correction?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Only those who scored 80",
+            "correct": true,
+            "feedback": "Yes — 80 + 5 = 85, and nothing lower gets there."
+          },
+          {
+            "id": "b",
+            "label": "Anyone who scored 75 or more",
+            "correct": false,
+            "feedback": "75 becomes 80, still below 85. Only the 80s reach 85."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-19-a",
+      "sourceProblem": "2022-19",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A class of 10 students scored 55, 55, 65, 65, 65, 75, 75, 85, 85, 95. Each corrected student gains 10 points. What is the minimum number of students who must be corrected to raise the median to 80?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "2"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "3"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "5"
+        }
+      ],
+      "answer": "B",
+      "answerLabel": "(B) 3",
+      "solution": [
+        "With 10 scores the median is the average of the 5th and 6th scores: 65 and 75, giving 70.",
+        "Each correction adds exactly 10, so a 65 becomes 75, a 75 becomes 85, and so on.",
+        "To get a median of 80, both middle positions must average 80 — for example 75 and 85.",
+        "One correction cannot do it: correcting either middle score leaves the other too low. Two cannot either — enumerating all pairs shows no pair reaches a median of 80.",
+        "Correcting the third 65 (to 75) together with the two 75s (to 85 each) gives 55, 55, 65, 65, 75, 85, 85, 85, 85, 95, whose 5th and 6th scores are 75 and 85, averaging 80.",
+        "So the minimum is 3, and an exhaustive check of every subset of size 1 through 4 confirms no smaller number works."
+      ],
+      "reflection": {
+        "id": "adapted-why-three",
+        "prompt": "Why do the two middle scores alone not settle how many corrections are needed?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Because moving low scores upward changes which scores occupy the middle",
+            "correct": true,
+            "feedback": "Correct — the positions shift, so a corrected low score can push past the middle."
+          },
+          {
+            "id": "b",
+            "label": "Because the median ignores the middle scores",
+            "correct": false,
+            "feedback": "The median is defined by the two middle scores; the difficulty is that their identities change."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_19",
+      "credit": "Changed class data authored by Hermes Agent; the minimum was confirmed by enumerating every corrected subset of sizes 1 to 4."
+    }
+  },
+  "2022-20":   {
+    "intro": "One complete row decides the target sum. After that the grid is a family, and one inequality picks the member.",
+    "checks": [
+      {
+        "id": "target-sum",
+        "prompt": "What must every row and every column add up to?",
+        "options": [
+          {
+            "id": "a",
+            "label": "12, because the top row is −2 + 9 + 5",
+            "correct": true,
+            "feedback": "Correct — the complete row fixes the sum for everything else."
+          },
+          {
+            "id": "b",
+            "label": "It cannot be known until x is chosen",
+            "correct": false,
+            "feedback": "The top row is complete and contains no x, so the sum is already fixed."
+          }
+        ]
+      },
+      {
+        "id": "binding",
+        "prompt": "Which condition on x actually decides the answer?",
+        "options": [
+          {
+            "id": "a",
+            "label": "x must be greater than 14 − x",
+            "correct": true,
+            "feedback": "Yes — that gives x > 7, the tightest of the three requirements."
+          },
+          {
+            "id": "b",
+            "label": "x must be greater than x − 1",
+            "correct": false,
+            "feedback": "That is true for every x, so it rules nothing out."
+          }
+        ]
+      }
+    ],
+    "similar": {
+      "id": "adapted-2022-20-a",
+      "sourceProblem": "2022-20",
+      "label": "Adapted practice — not an official AMC question",
+      "prompt": "A 3 by 3 grid has top row 1, 8, 6; middle-right entry 2; bottom-right entry 7. The bottom-left entry is y, and y is larger than each of the other three missing entries. Every row and every column has the same sum. What is the smallest possible value of y?",
+      "options": [
+        {
+          "letter": "A",
+          "value": "A",
+          "label": "6"
+        },
+        {
+          "letter": "B",
+          "value": "B",
+          "label": "7"
+        },
+        {
+          "letter": "C",
+          "value": "C",
+          "label": "8"
+        }
+      ],
+      "answer": "C",
+      "answerLabel": "(C) 8",
+      "solution": [
+        "The top row gives the common sum: 1 + 8 + 6 = 15, and the right column checks: 6 + 2 + 7 = 15.",
+        "Let the missing entries be a (middle-left), b (middle) and c (bottom-middle).",
+        "Left column: 1 + a + y = 15, so a = 14 − y.",
+        "Middle row: a + b + 2 = 15, so b = 13 − a = y − 1.",
+        "Middle column: 8 + b + c = 15, so c = 7 − b = 8 − y. The bottom row confirms this: y + c + 7 = 15 gives the same c.",
+        "Now require y to exceed a, b and c. y > b is automatic; y > c gives y > 4; the binding one is y > a, that is y > 14 − y, so y > 7.",
+        "The smallest integer is therefore y = 8, giving the grid 1, 8, 6 / 6, 7, 2 / 8, 0, 7.",
+        "The choices 6 and 7 fail because a = 8 or 7 is then at least y."
+      ],
+      "reflection": {
+        "id": "adapted-binding",
+        "prompt": "Which requirement on y is tightest here?",
+        "options": [
+          {
+            "id": "a",
+            "label": "y > 14 − y, because the middle-left entry falls as y rises",
+            "correct": true,
+            "feedback": "Correct — that is the only requirement that fails first as y shrinks."
+          },
+          {
+            "id": "b",
+            "label": "y > y − 1, because the middle entry is just below y",
+            "correct": false,
+            "feedback": "That inequality holds for every integer, so it never restricts y."
+          }
+        ]
+      },
+      "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_20",
+      "credit": "Changed grid authored by Hermes Agent; the fixed entries were chosen so the known row and column both sum to 15, and the answer was found by testing every integer y."
+    }
   }
 };

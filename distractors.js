@@ -200,6 +200,31 @@ export const distractorsByProblem = {
     "1": "Reads the lowest total price as the best value, but a 1-ounce pack at 1.20 is 1.20 per ounce.",
     "5": "Assumes bulk is always cheaper, but 4.50 ÷ 5 = 0.90 is above the 3-ounce rate of 0.83."
   },
+  "2022-16": {
+    "24": "Averages the three given numbers unevenly — for instance trusting the 21 and the 30 but discounting the middle pair, which is the one that must be removed.",
+    "26": "Takes the middle average 26 as the answer, since the middle pair sits between the ends. The ends average 25, not 26.",
+    "27": "Adds the three averages and divides badly, or assumes the ends must be one step beyond 26."
+  },
+  "2022-17": {
+    "0": "Assumes every term from 6!! on ends in 0 because the numbers get large. Only 10!! and later carry a factor of 10.",
+    "6": "Makes a slip in 6!! = 48, treating it as ending in 6, which shifts the running total.",
+    "8": "Stops after 6!!, adding 2 + 8 + 48 = 58 and ignoring 8!! = 384, which ends in 4."
+  },
+  "2022-18": {
+    "25": "Squares the rhombus's side 5, treating the midpoint shape as if it were the rectangle.",
+    "50": "Uses the product of the rhombus's diagonals without halving, as if a rhombus's area were d1 × d2.",
+    "80": "Doubles the rectangle instead of halving — applying the half-area fact in the wrong direction."
+  },
+  "2022-19": {
+    "2": "Hopes the two 80s at positions 10 and 11 can both be pushed to 85 with two corrections, forgetting that each correction moves a score by only 5 and the positions shift.",
+    "3": "Counts three of the five 80s, leaving the 10th score at 80, so the median becomes only 82.5.",
+    "5": "Corrects all five 80s — more than needed, since four already lift both middle positions to 85."
+  },
+  "2022-20": {
+    "-1": "Reads the grid as already complete and takes the smallest printed number, ignoring the equal-sum condition.",
+    "5": "Uses only the bottom row, forgetting that a is 14 − x and grows as x shrinks.",
+    "6": "Checks x > c and stops, missing that x must also exceed a = 14 − x."
+  },
 };
 
 // Per-problem guard for the problems above: the answer is never a distractor.
