@@ -1549,6 +1549,47 @@ const p2022_25 = problems['2022-25'];
   assert.ok(Math.abs(pr - 21 / 81) < 1e-12);
   assert.equal(p2022_25.answer, '7/27');
 }
+// 2024-25: the four free seats are what the couple cares about.
+{
+  const p = problems['2024-25'];
+  // Count every 4-subset of the 12 seats and test for an adjacent pair.
+  const seats = [];
+  for (let r = 0; r < 4; r += 1) for (let c = 0; c < 3; c += 1) seats.push([r, c]);
+  const adjacent = (a, b) => a[0] === b[0] && Math.abs(a[1] - b[1]) === 1;
+  let total = 0, blocked = 0;
+  const patterns = {};
+  const choose = (start, picked) => {
+    if (picked.length === 4) {
+      total += 1;
+      const hasPair = picked.some((a, i) => picked.some((b, j) => i < j && adjacent(a, b)));
+      if (!hasPair) {
+        blocked += 1;
+        const shape = [0, 0, 0, 0];
+        for (const [r] of picked) shape[r] += 1;
+        shape.sort((x, y) => y - x);
+        const key = shape.join('-');
+        patterns[key] = (patterns[key] || 0) + 1;
+      }
+      return;
+    }
+    for (let i = start; i < seats.length; i += 1) {
+      picked.push(seats[i]);
+      choose(i + 1, picked);
+      picked.pop();
+    }
+  };
+  choose(0, []);
+  assert.equal(total, 495);
+  assert.equal(blocked, 195);
+  assert.deepEqual(patterns, { '2-2-0-0': 6, '2-1-1-0': 108, '1-1-1-1': 81 });
+  const good = total - blocked;
+  assert.equal(good, 300);
+  assert.ok(Math.abs(good / total - 20 / 33) < 1e-12);
+  assert.equal(p.answer, '20/33');
+  assert.ok(Array.isArray(p.easyRead) && p.easyRead.length >= 8, 'Easy-read steps required: 2024-25');
+  assert.ok(p.teachDiagram && p.teachDiagram.endsWith('.png'));
+}
+
 for (const id of ['2022-21','2022-22','2022-23','2022-24','2022-25']) {
   const p = problems[id];
   assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
