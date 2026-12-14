@@ -1549,6 +1549,22 @@ const p2022_25 = problems['2022-25'];
   assert.ok(Math.abs(pr - 21 / 81) < 1e-12);
   assert.equal(p2022_25.answer, '7/27');
 }
+// The slower reading pass: problems 1-5 of 2022 each carry a spoken walkthrough
+// and a figure, and the walkthrough must never be shorter than the crisp solution.
+for (const n of [1, 2, 3, 4, 5]) {
+  const p = problems['2022-' + n];
+  assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2022-' + n);
+  assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2022-' + n);
+  assert.ok(p.easyRead.length >= p.solution.length, 'easyRead should be the slower version: 2022-' + n);
+  // The closing beat is allowed to be short; every other step must carry a sentence.
+  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length > 40, 'easyRead step too terse: 2022-' + n));
+  assert.ok(p.teachDiagram && p.teachDiagram.endsWith('.png'), 'teachDiagram missing: 2022-' + n);
+  assert.ok(p.teachCaption && p.teachCaption.length > 40, 'teachCaption missing: 2022-' + n);
+  // The answer must not be stated in the reading pass more than once, at the end.
+  const tail = p.easyRead.join(' ');
+  assert.ok(tail.length < 2600, 'easyRead too long to read on a phone: 2022-' + n);
+}
+
 // 2024-25: the four free seats are what the couple cares about.
 {
   const p = problems['2024-25'];

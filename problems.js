@@ -8245,6 +8245,18 @@ export const problems = {
       "topic": "Geometry · area on a grid",
       "prompt": "The Math Team designed a logo in the shape of a multiplication symbol, drawn on a grid of 1-inch squares as shown. What is the area of the logo, in square inches?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-1.png",
+      "teachCaption": "The logo is five tilted squares sharing only their corners. One arm is highlighted with its two diagonals, each 2 inches, so its area is 2.",
+      "easyRead": [
+        "The picture is a multiplication sign made of five equal pieces. It looks like one strange shape, but it is really five squares that have been turned on their corners.",
+        "Look at just one arm, say the top-left one. It is a square tilted 45 degrees, so it stands on a corner instead of a side.",
+        "Because it is tilted, the grid lines do not run along its sides. They run along its diagonals, which is a gift: the diagonals are easy to measure.",
+        "On this grid the diagonals of one arm are 2 inches and 2 inches. A square that is measured by its diagonals has area 2 times 2, then divide by 2.",
+        "So one arm is 2 square inches. There are five arms: left, right, top, bottom, and the middle one they all touch.",
+        "Five times 2 is 10 square inches, so the logo covers 10 square inches.",
+        "A tempting mistake is to count grid squares the shape touches. It touches 16 cells, but it does not fill them, so 16 is far too big.",
+        "Another tempting mistake is to treat an arm as a square with side 2. Its side is not 2; only its diagonal is 2, so the area is half of that, not 4."
+      ],
       "diagram": "./assets/diagram-2022-1.png",
       "options": [
         {
@@ -8311,6 +8323,17 @@ export const problems = {
       "topic": "Algebra · custom operations",
       "prompt": "Two operations are defined as follows: a ⧫ b = a² − b², and a ⋆ b = (a − b)². Compute the value of (5 ⧫ 3) ⋆ 6.",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-2.png",
+      "teachCaption": "Two rule boxes in a row. The brackets put the diamond first, and its 16 becomes the left input of the star.",
+      "easyRead": [
+        "The problem invents two new symbols, so nothing about them can be guessed from what the symbols usually mean. Each one comes with its own recipe.",
+        "The diamond recipe says: take the first number squared, minus the second number squared. The star recipe says: subtract the two numbers, then square the answer.",
+        "When two operations are written with brackets, the one inside the brackets goes first, just like with ordinary arithmetic.",
+        "So first the diamond, using 5 and 3. Five squared is 25, three squared is 9, and 25 minus 9 is 16.",
+        "Now the star takes that 16 on the left and the 6 on the right. Subtract first, because the bracket says so: 16 minus 6 is 10.",
+        "Then square the 10, which is 100. That is the whole calculation: 25 minus 9, then 10 squared.",
+        "Watch out for the usual slip: doing the star as 16 squared minus 6, which is 250. The bracket surrounds the subtraction, so the subtraction comes first."
+      ],
       "options": [
         {
           "letter": "A",
@@ -8376,6 +8399,18 @@ export const problems = {
       "topic": "Number theory · factors and ordering",
       "prompt": "Three positive integers a, b and c multiply to 100, with a < b < c. In how many ways can the three numbers be chosen?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-3.png",
+      "teachCaption": "The smallest factor is squeezed to 1, 2 or 4, and each row lists what is left to multiply.",
+      "easyRead": [
+        "The three numbers multiply to 100, and they are all different, with a smaller than b and b smaller than c.",
+        "The smallest number cannot be big. If a were 5, then a times itself times itself would already be 125, more than 100.",
+        "So a is at most 4. It also has to divide 100 evenly, otherwise there is no way to get 100 by multiplying.",
+        "That leaves only a equal to 1, 2 or 4. Take them one at a time and list what is left.",
+        "If a is 1, the other two multiply to 100: 2 and 50, 4 and 25, 5 and 20. That is three sets.",
+        "If a is 2, the other two multiply to 50: only 5 and 10 works, because both must be bigger than 2. One more.",
+        "If a is 4, the other two multiply to 25, but nothing bigger than 4 multiplies with something bigger still to give 25. Zero.",
+        "So 3 plus 1 plus 0 is 4 ways. The trap is to forget the ordering rule and count 1, 2, 50 and 1, 50, 2 as different, which would inflate the count."
+      ],
       "options": [
         {
           "letter": "A",
@@ -8442,6 +8477,18 @@ export const problems = {
       "topic": "Geometry · composition of reflections",
       "prompt": "The letter M in the figure is reflected first over the line q, then over the line p. Which of the five figures is the resulting image?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-4.png",
+      "teachCaption": "The same letter before and after the two mirrors. Reflecting over q and then over p turns it a quarter turn about the crossing point.",
+      "easyRead": [
+        "Two reflections, one after the other. The natural plan is to flip the M over the slanted line, then flip the result over the flat line.",
+        "That plan works, but it is easy to lose track of the letter in the middle. There is a shortcut that needs no middle picture at all.",
+        "Two reflections across lines that cross act like a single rotation about the crossing point. The size of the rotation is twice the angle between the lines.",
+        "The slanted line q makes 45 degrees with the flat line p, so the two reflections act like a 90 degree turn, a quarter turn.",
+        "A quarter turn takes an upright M and lays it on its side. An M on its side with the legs pointing left is what we are looking for.",
+        "Look at the five choices and ask only one question: which one is the same M turned a quarter turn, not mirrored?",
+        "Only one picture shows the M on its side with the legs to the left and the little V opening to the right, and that is the answer.",
+        "A warning: a single reflection gives a mirrored letter, which looks wrong in a different way. Two reflections can never leave a letter mirrored. Even numbers of flips preserve the shape; odd numbers mirror it."
+      ],
       "diagram": "./assets/diagram-2022-4.png",
       "options": [
         {
@@ -8509,6 +8556,18 @@ export const problems = {
       "topic": "Algebra · ages",
       "prompt": "Anna and Bella are celebrating their birthdays together. Five years ago, when Bella turned 6, she received a newborn kitten as a present. Today the ages of the two children and the kitten add to 30 years. How many years older than Bella is Anna?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-5.png",
+      "teachCaption": "One timeline, two moments. Every age moves forward by the same 5 years, so the two sisters' gap does not change with time.",
+      "easyRead": [
+        "Three ages add to 30: Anna, Bella, and a kitten. The question asks for a gap between the two sisters, not for an age.",
+        "Everything the problem tells us is about five years ago, so start there instead of starting today.",
+        "Five years ago Bella turned 6. So today she is 6 plus 5, which is 11.",
+        "Five years ago the kitten was newborn, which means age 0. Today the kitten is 5.",
+        "Now the total. Anna plus 11 plus 5 is 30, so Anna must be 30 minus 11 minus 5, which is 14.",
+        "The question is not Anna's age. It asks how many years older Anna is than Bella, which is 14 minus 11.",
+        "Fourteen minus eleven is 3, so Anna is 3 years older than Bella, and that is the number the choices offer.",
+        "Two traps sit here. One is picking 5 because the kitten is 5. The other is finding 14 and then hunting for 14 among the choices, when 14 is not even offered."
+      ],
       "options": [
         {
           "letter": "A",
