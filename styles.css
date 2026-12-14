@@ -568,3 +568,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .year-card.year-empty strong { color:#9aa7bc; }
 .year-card.year-empty small { color:#a8b3c4; opacity:1; }
 .year-card.year-empty .icon { color:#c3ccda; }
+
+/* Read-it-simply block: a slower second pass over the same solution. */
+.easy-read {
+  margin: 26px 0 6px;
+  padding: 20px 20px 18px;
+  border: 1px solid #dfe7f4;
+  border-left: 4px solid #e0479b;
+  border-radius: 12px;
+  background: #fffafc;
+}
+.easy-read h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 1.06rem;
+  color: #8a2c5c;
+  margin: 4px 0 6px;
+  line-height: 1.45;
+}
+.easy-read-lead {
+  font-size: .84rem;
+  color: #8e7c88;
+  margin: 0 0 14px;
+}
+.easy-read-figure-wrap {
+  margin: 0 0 16px;
+  text-align: center;
+}
+.easy-read-figure {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(46vh, 420px);
+  margin: 0 auto;
+  border-radius: 8px;
+  border: 1px solid #f0e2e9;
+  background: #fff;
+  cursor: zoom-in;
+}
+.easy-read-figure.expanded {
+  max-width: 100%;
+  max-height: none;
+  cursor: zoom-out;
+}
+.easy-read-steps {
+  padding-left: 24px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.95;
+  color: #4d6385;
+}
+.easy-read-steps li {
+  margin: 14px 0;
+  padding-left: 6px;
+}
+.easy-read-steps li::marker {
+  color: #c2568a;
+  font-weight: 700;
+}
+@media (max-width: 650px) {
+  .easy-read {
+    padding: 15px 14px 14px;
+  }
+  .easy-read-steps {
+    font-size: 1rem;
+    line-height: 1.85;
+    padding-left: 20px;
+  }
+  .easy-read-figure {
+    max-height: none;
+  }
+}

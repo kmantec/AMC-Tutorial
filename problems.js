@@ -9543,4 +9543,411 @@ export const problems = {
     "alternative": "Test the choices. For x = 6: a = 8, which is bigger than x, so the condition fails. For x = 8: a = 6, b = 7, c = −4, all less than 8, so it works. On a multiple-choice paper this check is faster than the inequality.",
     "reviewedAt": "2026-12-10"
   },
+  "2022-21": {
+    "id": "2022-21",
+    "year": 2022,
+    "number": 21,
+    "suggestedPace": "3 min",
+    "title": "Two players, two halves, one overall percentage",
+    "topic": "Percentages · weighted averages · inequalities",
+    "prompt": "Steph scored 15 baskets out of 20 attempts in the first half of a game, and 10 baskets out of 10 attempts in the second half. Candace took 12 attempts in the first half and 18 attempts in the second. In each half, Steph scored a higher percentage of baskets than Candace. Surprisingly they ended with the same overall percentage of baskets scored. How many more baskets did Candace score in the second half than in the first?",
+    "wording": "restated",
+    "diagram": "./assets/teach-2022-21.png",
+    "teachDiagram": "./assets/teach-2022-21.png",
+    "teachCaption": "Bars compare the two players half by half. Each half has a different number of attempts, so a half cannot simply be averaged with the other.",
+    "options": [
+      {
+        "letter": "A",
+        "value": 7,
+        "label": "7"
+      },
+      {
+        "letter": "B",
+        "value": 8,
+        "label": "8"
+      },
+      {
+        "letter": "C",
+        "value": 9,
+        "label": "9"
+      },
+      {
+        "letter": "D",
+        "value": 10,
+        "label": "10"
+      },
+      {
+        "letter": "E",
+        "value": 11,
+        "label": "11"
+      }
+    ],
+    "answer": 9,
+    "answerLabel": "(C) 9",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_21",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/21",
+    "hints": [
+      "Steph's two halves are both given completely, so her whole-game numbers are already known. Work those out first.",
+      "Candace took the same total number of attempts as Steph. The overall percentages are equal, so her total baskets must match Steph's total baskets.",
+      "Steph made 25 of 30. Candace also attempted 30, so she also made 25. Let f be her first-half baskets and s her second-half baskets: f + s = 25. In the first half her percentage is below 75%, so f < 9. In the second half her percentage is below 100%, so s < 18."
+    ],
+    "method": "Use the totals to fix Candace's baskets, then let the two percentage conditions squeeze the split.",
+    "score": 8,
+    "ratingReason": "The arithmetic is easy; the idea that a total can be shared in a forced way is not. Students who add the two percentages instead of the two fractions land on answers that are not even offered.",
+    "solution": [
+      "Steph: 15 + 10 = 25 baskets out of 20 + 10 = 30 attempts.",
+      "Candace attempted 12 + 18 = 30 shots, the same total as Steph, and the overall percentages were equal, so she also made 25 baskets.",
+      "Let f be Candace's first-half baskets and s her second-half baskets. Then f + s = 25.",
+      "First half: Steph made 15/20 = 75%, and Candace was lower, so f/12 < 0.75, which gives f < 9.",
+      "Second half: Steph made 10/10 = 100%, and Candace was lower, so s/18 < 1, which gives s < 18.",
+      "From s < 18 and f + s = 25 we get f > 7. Together with f < 9 and f a whole number, f = 8.",
+      "Then s = 25 − 8 = 17, and the difference is 17 − 8 = 9.",
+      "Answer: C."
+    ],
+    "easyRead": [
+      "Steph took 20 shots in the first half and 10 in the second half. In total she took 30 shots.",
+      "She made 15 + 10 = 25 of them. So Steph made 25 out of 30 shots.",
+      "Candace took 12 shots and then 18 shots. That is also 30 shots in total.",
+      "The problem says the two girls finished with the same overall percentage. Same shots, same percentage — so the same number of baskets. Candace also made 25.",
+      "Now split Candace's 25 into two parts: first half plus second half.",
+      "In the first half Steph made 15 out of 20, which is 75%. Candace did worse than that, and she only took 12 shots, so she made at most 8.",
+      "In the second half Steph made 10 out of 10, which is 100%. Candace did worse than perfect, so she did not make all 18.",
+      "Try it: if Candace made 8 in the first half, she made 25 − 8 = 17 in the second. That works: 8 is less than 9, and 17 is less than 18.",
+      "So she made 17 in the second half and 8 in the first. The difference is 17 − 8 = 9."
+    ],
+    "credit": "AI-authored explanation; the bar chart is drawn from the four fractions in the problem and every percentage was recomputed.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Equal overall percentage means equal fractions of the total, not equal halves.",
+    "tip": "Adding 75% and 100% and dividing by two is the trap. Percentages do not average unless the groups are the same size. Here Candace's two halves are 12 shots and 18 shots, so the second half carries more weight.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Averaging the two percentages, or assuming Candace's halves are 12.5 baskets each. The first-half condition f < 9 and the total f + s = 25 together force f = 8.",
+    "reflection": "If Candace had taken 10 shots in the first half and 20 in the second, would the same overall tie still be possible?",
+    "alternative": "Test the choices backwards. If the difference were 10, then f + (f + 10) = 25 gives f = 7.5, not a whole number. If it were 8, f = 8.5. Only an odd difference works, and 9 gives f = 8, which also satisfies f < 9.",
+    "reviewedAt": "2026-12-13"
+  },
+  "2022-22": {
+    "id": "2022-22",
+    "year": 2022,
+    "number": 22,
+    "suggestedPace": "3 min",
+    "title": "When does Zia stop walking and wait for the bus?",
+    "topic": "Rate and time · process simulation",
+    "prompt": "A bus takes 2 minutes to drive from one stop to the next, and waits 1 minute at each stop to let passengers board. Zia takes 5 minutes to walk from one bus stop to the next. As Zia reaches a bus stop, if the bus is at the previous stop or has already left the previous stop, then she will wait for the bus. Otherwise she will start walking toward the next stop. Suppose the bus and Zia leave their respective stops at the same time toward the library, with the bus 3 stops behind Zia. After how many minutes will Zia board the bus?",
+    "wording": "restated",
+    "diagram": "./assets/teach-2022-22.png",
+    "teachDiagram": "./assets/teach-2022-22.png",
+    "teachCaption": "The bus loses time at every stop because it waits one minute, while Zia walks at a steady pace. The diagram marks the single moment when she decides to stop.",
+    "options": [
+      {
+        "letter": "A",
+        "value": 17,
+        "label": "17"
+      },
+      {
+        "letter": "B",
+        "value": 19,
+        "label": "19"
+      },
+      {
+        "letter": "C",
+        "value": 20,
+        "label": "20"
+      },
+      {
+        "letter": "D",
+        "value": 21,
+        "label": "21"
+      },
+      {
+        "letter": "E",
+        "value": 23,
+        "label": "23"
+      }
+    ],
+    "answer": 17,
+    "answerLabel": "(A) 17",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_22",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/22",
+    "hints": [
+      "You only have to check Zia at the moments she arrives at a stop. Between stops she just walks, and nothing can change her mind.",
+      "Write down both timetables: the minute the bus reaches each stop, and the minute Zia reaches each stop. Compare them only at Zia's arrival minutes.",
+      "The bus reaches stop 0 at 8 minutes, stop 1 at 11, stop 2 at 14, stop 3 at 17. Zia reaches stop 1 at 5, stop 2 at 10, stop 3 at 15. At minute 15 the bus is still at stop 2, so she waits, and the bus arrives at 17."
+    ],
+    "method": "Build two timetables and compare them only at Zia's arrival times.",
+    "score": 8,
+    "ratingReason": "Nothing here is hard arithmetic, but the rule is conditional and easy to misread. Students who compare positions continuously rather than at her arrival moments get lost.",
+    "solution": [
+      "Give the bus stops numbers, with Zia starting at stop 0 and the library further along.",
+      "The bus starts 3 stops behind, so it is at stop −3 at time 0. It drives 2 minutes and waits 1 minute, so it reaches stop −2 at 2 minutes, stop −1 at 5, stop 0 at 8, stop 1 at 11, stop 2 at 14, stop 3 at 17.",
+      "Zia walks 5 minutes between stops, so she reaches stop 1 at 5 minutes, stop 2 at 10, stop 3 at 15, stop 4 at 20.",
+      "Check her decision at each arrival. At minute 0 the bus has not yet reached the stop behind her, so she walks. At 5 minutes the bus is at stop −1, which is not the stop behind her (stop 0), so she walks. At 10 minutes the bus is at stop 0, still not stop 1, so she walks.",
+      "At 15 minutes she is at stop 3 and the bus reached stop 2 at minute 14 and is still waiting there. The bus is at the previous stop, so she waits.",
+      "The bus leaves stop 2 at minute 15, drives 2 minutes, and reaches stop 3 at minute 17. She boards then.",
+      "Answer: A."
+    ],
+    "easyRead": [
+      "Imagine the stops are numbered. Zia starts at stop 0. The bus starts 3 stops behind her, at stop −3.",
+      "The bus needs 2 minutes to drive between stops, and then it waits 1 minute. So it takes 3 minutes to get from one stop to the next.",
+      "Zia needs 5 minutes to walk between stops.",
+      "The bus arrives at stop −3 at 0 minutes, stop −2 at 2 minutes, stop −1 at 5 minutes, stop 0 at 8 minutes, stop 1 at 11 minutes, stop 2 at 14 minutes and stop 3 at 17 minutes.",
+      "Zia arrives at stop 1 at 5 minutes, stop 2 at 10 minutes and stop 3 at 15 minutes.",
+      "The rule says she waits if the bus is already at the stop just behind her. Check that only when she arrives somewhere.",
+      "At 5 minutes the bus is at stop −1, and the stop behind her is stop 0. Not yet.",
+      "At 10 minutes the bus is at stop 0, and the stop behind her is stop 1. Still not yet.",
+      "At 15 minutes the bus is at stop 2, which is exactly the stop behind stop 3. So she waits.",
+      "The bus leaves stop 2 and arrives at stop 3 at 17 minutes. That is when she gets on."
+    ],
+    "credit": "AI-authored explanation; the diagram is drawn from the bus and walking times in the problem, and the timetable was simulated minute by minute.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "Two timetables beat one picture.",
+    "tip": "Whenever two things move at different speeds and one of them stops, write the arrival time at every position for both. Then the question becomes a lookup instead of a race you have to imagine.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Concluding that she walks the whole way, or checking at minutes 5 and 10 only and stopping there. The decision at minute 15 is the one that matters.",
+    "reflection": "What if the bus waited 2 minutes at each stop instead of 1 — would Zia ever catch it?",
+    "alternative": "Without the waiting rule, Zia would walk the whole way and take 45 minutes. Because the bus stops for a minute every time, it gains on her by 2 minutes per stop; after four stops that is 8 minutes, which is why it catches her at all.",
+    "reviewedAt": "2026-12-13"
+  },
+  "2022-23": {
+    "id": "2022-23",
+    "year": 2022,
+    "number": 23,
+    "suggestedPace": "3 min",
+    "title": "Three in a row, in both directions",
+    "topic": "Casework · symmetry · grids",
+    "prompt": "A triangle or a circle is placed in each of the nine squares of a 3 by 3 grid. How many configurations have three triangles in a line and three circles in a line? A line means a full row, a full column, or a full main diagonal.",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-23.png",
+    "teachDiagram": "./assets/teach-2022-23.png",
+    "teachCaption": "The four rows of the table are the four possible numbers of triangles. Each usable grid belongs to exactly one row, so the counts can simply be added.",
+    "options": [
+      {
+        "letter": "A",
+        "value": 39,
+        "label": "39"
+      },
+      {
+        "letter": "B",
+        "value": 42,
+        "label": "42"
+      },
+      {
+        "letter": "C",
+        "value": 78,
+        "label": "78"
+      },
+      {
+        "letter": "D",
+        "value": 84,
+        "label": "84"
+      },
+      {
+        "letter": "E",
+        "value": 96,
+        "label": "96"
+      }
+    ],
+    "answer": 84,
+    "answerLabel": "(D) 84",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_23",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/23",
+    "hints": [
+      "A grid has eight lines: three rows, three columns and two diagonals. Both a triangle line and a circle line have to be full.",
+      "Count by how many triangles the grid contains. With 3 triangles they must fill a line; with 6 the circles must fill a line; 4 and 5 are the in-between cases.",
+      "Rows and columns behave differently from diagonals: a triangle row leaves a full circle row, but a triangle diagonal leaves no full circle line at all. Splitting each case in two gives 6 + 36 + 36 + 6 = 84."
+    ],
+    "method": "Split the grids by the number of triangles, then by whether the line is straight or diagonal.",
+    "score": 9,
+    "ratingReason": "The counting is not hard once the split is chosen, but the diagonal is a real trap: it looks like a line and quietly kills the second condition.",
+    "solution": [
+      "There are 8 lines in a 3 by 3 grid: 3 rows, 3 columns and 2 diagonals.",
+      "If the grid has k triangles, it has 9 − k circles. For both a full triangle line and a full circle line to exist, k must be between 3 and 6.",
+      "k = 3: the three triangles are one line. A row or column works, because the other two rows or columns are then all circles, which contains a circle line. A diagonal does not work — its complement has no full row, column or diagonal of circles. That is 6 lines out of the 8, so 6 grids.",
+      "k = 6: by symmetry, the same as k = 3, giving 6 more.",
+      "k = 4: choose the triangle line, then place the fourth triangle. If the line is a row or column (6 choices), any of the 6 remaining squares works as the fourth triangle, because the parallel row or column is still all circles. That is 6 × 6 = 36. If the line is a diagonal, no fourth square works.",
+      "k = 5: by symmetry with k = 4, that is 36 more.",
+      "Total: 6 + 36 + 36 + 6 = 84.",
+      "Answer: D."
+    ],
+    "easyRead": [
+      "A line here means a whole row, a whole column, or a whole diagonal. There are 8 of them in a 3 by 3 grid.",
+      "We need one line that is all triangles and another line that is all circles.",
+      "The clever way in is to sort the grids by how many triangles they have.",
+      "If there are only 3 triangles, those 3 must sit in one line. If the line is a row or a column, the rest of the grid has a full row or column of circles, and it works. There are 6 such lines, so 6 grids.",
+      "But if the 3 triangles sit on a diagonal, the other 6 squares have no full line of circles at all. Diagonal does not work. That is the trap.",
+      "If there are 6 triangles, then there are only 3 circles, and the same count comes out by swapping the words. Another 6 grids.",
+      "Now 4 triangles. Pick the line of 3, then put the 4th triangle anywhere allowed. If the line is a row or a column, there are 6 choices for that extra triangle, so 6 × 6 = 36.",
+      "If the line is a diagonal, no extra triangle works, because it always breaks the last full circle line.",
+      "5 triangles is the mirror of 4, so another 36.",
+      "Add them: 6 + 36 + 36 + 6 = 84."
+    ],
+    "credit": "AI-authored explanation; the case counts were verified by brute force over all 512 ways to fill the grid, and the grid figure is the original published with the problem.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "A diagonal looks like a line but behaves differently.",
+    "tip": "When a grid question says line, check whether the diagonal is included, then test the diagonal separately. In this problem it never helps: a diagonal of one shape leaves no full line of the other.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Counting the two diagonals like rows and columns. That adds 2 × 6 = 12 too many at k = 3 and pulls the total to 96, which is offered as choice E.",
+    "reflection": "How many grids have three triangles in a row but no requirement about circles?",
+    "alternative": "Total grids are 2 to the 9th, which is 512. Brute force gives 84, and the four cases 6, 36, 36, 6 match exactly. If an answer like 84 feels too neat, the case split is the reason: every valid grid is counted once.",
+    "reviewedAt": "2026-12-13"
+  },
+  "2022-24": {
+    "id": "2022-24",
+    "year": 2022,
+    "number": 24,
+    "suggestedPace": "3 min",
+    "title": "Volume of a prism folded from a net",
+    "topic": "Nets · volume · right triangles",
+    "prompt": "The figure shows a polygon ABCDEFGH made of rectangles and right triangles. When cut out and folded on the dotted lines, it forms a triangular prism. Suppose AH = EF = 8 and GH = 14. What is the volume of the prism?",
+    "wording": "restated",
+    "diagram": "./assets/diagram-2022-24.png",
+    "teachDiagram": "./assets/teach-2022-24.png",
+    "teachCaption": "Folding matches equal edges. The 14 is a flat distance across the net, and 8 of it belongs to the folded edge, leaving 6 as one leg of the triangular base.",
+    "options": [
+      {
+        "letter": "A",
+        "value": 112,
+        "label": "112"
+      },
+      {
+        "letter": "B",
+        "value": 128,
+        "label": "128"
+      },
+      {
+        "letter": "C",
+        "value": 192,
+        "label": "192"
+      },
+      {
+        "letter": "D",
+        "value": 240,
+        "label": "240"
+      },
+      {
+        "letter": "E",
+        "value": 288,
+        "label": "288"
+      }
+    ],
+    "answer": 192,
+    "answerLabel": "(C) 192",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_24",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/24",
+    "hints": [
+      "Volume of a prism is the area of the triangular base times the length. Both numbers have to come out of the net.",
+      "Folding glues equal edges together. AH = EF = 8 tells you the depth of the prism, and GH = 14 is a flat distance that gets used up by two edges.",
+      "One folded edge is 8 long, so the remaining part of GH is 14 − 8 = 6. The other leg of the right triangle is 8, giving a base area of 24, and the prism is 8 deep: 24 × 8 = 192."
+    ],
+    "method": "Read the net as a folded object: match the equal edges, subtract to get the triangle's legs.",
+    "score": 9,
+    "ratingReason": "Students can compute a prism volume, but reading a net backwards is a separate skill. The whole problem is deciding which of the labelled lengths is a leg and which is a total.",
+    "solution": [
+      "When the net is folded, edges that meet must have the same length. The given AH = EF = 8 fixes the depth of the prism.",
+      "Because GFCB is a rectangle, BC = EF = 8. Folding identifies AB with BC, so AB = 8 as well.",
+      "In rectangle HJBA, this gives HJ = 8 and BJ = AH = 8.",
+      "The flat segment GH has length 14, and the part GJ plus the folded part JH must make it. Since JH = 8, GJ = 14 − 8 = 6.",
+      "So the triangular base BJG is right-angled at J with legs JG = 6 and JB = 8, and hypotenuse 10.",
+      "Area of the base: ½ × 6 × 8 = 24.",
+      "The prism extends 8 units (GF = 8), so the volume is 24 × 8 = 192.",
+      "Answer: C."
+    ],
+    "easyRead": [
+      "A prism is like a tent shape: a triangle at one end, the same triangle at the other end, and straight sides joining them.",
+      "Its volume is the area of the triangle times how long the prism is.",
+      "The flat picture is a net. When you fold it, some edges come together, and edges that meet are the same length.",
+      "The problem tells us AH = 8 and EF = 8. Those are the depth, so the prism is 8 long.",
+      "It also tells us GH = 14. That is measured along the flat picture and it is made of two pieces.",
+      "One piece is the folded edge of length 8. So the other piece is 14 − 8 = 6. That 6 is one leg of the triangle.",
+      "The other leg is 8. So the triangle has area ½ × 6 × 8 = 24.",
+      "Volume is 24 × 8 = 192."
+    ],
+    "credit": "AI-authored explanation; the prism figure is the original published with the problem, and the folded base is redrawn from the given edge lengths with the right angle marked.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "On a net, subtraction is a length.",
+    "tip": "Nets hide lengths inside totals. If a segment is labelled 14 and part of it folds onto an edge of 8, the leftover 6 is a real edge of the solid. Look for the fold that eats part of a labelled segment.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Using 14 as an edge of the prism, which produces 112 or 240. The 14 is flat distance across the net, not a side of the folded solid.",
+    "reflection": "If GH were 16 instead of 14, what would the volume be?",
+    "alternative": "Check the shape of the numbers. A right triangle with legs 6 and 8 has area 24, and 24 × 8 = 192. The offered answers 112, 128, 240 and 288 all come from using 14 or 16 as an edge instead of subtracting.",
+    "reviewedAt": "2026-12-13"
+  },
+  "2022-25": {
+    "id": "2022-25",
+    "year": 2022,
+    "number": 25,
+    "suggestedPace": "3 min",
+    "title": "A cricket hopping between four leaves",
+    "topic": "Probability · Markov-style recursion",
+    "prompt": "A cricket randomly hops between 4 leaves, and on each turn it hops to one of the other 3 leaves with equal probability. After 4 hops, what is the probability that the cricket has returned to the leaf where it started? Express your answer as a common fraction.",
+    "wording": "restated",
+    "diagram": "./assets/teach-2022-25.png",
+    "teachDiagram": "./assets/teach-2022-25.png",
+    "teachCaption": "Only the chance of being on the starting leaf has to be tracked. Each arrow replaces that one number with (1 minus it) divided by 3.",
+    "options": [
+      {
+        "letter": "A",
+        "value": "2/9",
+        "label": "2/9"
+      },
+      {
+        "letter": "B",
+        "value": "19/80",
+        "label": "19/80"
+      },
+      {
+        "letter": "C",
+        "value": "20/81",
+        "label": "20/81"
+      },
+      {
+        "letter": "D",
+        "value": "1/4",
+        "label": "1/4"
+      },
+      {
+        "letter": "E",
+        "value": "7/27",
+        "label": "7/27"
+      }
+    ],
+    "answer": "7/27",
+    "answerLabel": "(E) 7/27",
+    "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_25",
+    "checkedSourceUrl": "https://live.poshenloh.com/past-contests/amc8/2022/problem/25",
+    "hints": [
+      "The cricket cannot stay on a leaf, so the chance of being home after one hop is 0. That single fact already rules out the biggest answer.",
+      "Track one number: the chance the cricket is on the starting leaf. Everything else is the opposite, and from any other leaf exactly one of the three hops comes home.",
+      "If the chance of being home is p before a hop, then after the hop it is (1 − p)/3. Starting at 1: 0, then 1/3, then 2/9, then 7/27."
+    ],
+    "method": "Track the single probability of being home and update it hop by hop.",
+    "score": 9,
+    "ratingReason": "A genuine recursion in a contest for 13-year-olds. Most students try to draw all 81 paths; the ones who track a single number finish in a minute.",
+    "solution": [
+      "Let p be the probability that the cricket is on its starting leaf before a hop.",
+      "If it is home (probability p), it must leave, so it is not home after the hop.",
+      "If it is not home (probability 1 − p), it is on one of three other leaves, and exactly one of its three possible hops lands on the starting leaf, so it comes home with probability 1/3.",
+      "Therefore the new probability of being home is (1 − p) ÷ 3.",
+      "Start: p = 1 at hop 0. After 1 hop: (1 − 1)/3 = 0. After 2 hops: (1 − 0)/3 = 1/3. After 3 hops: (1 − 1/3)/3 = 2/9. After 4 hops: (1 − 2/9)/3 = 7/27.",
+      "Answer: E."
+    ],
+    "easyRead": [
+      "There are 4 leaves. The cricket can never stay where it is — every hop goes to one of the other 3 leaves.",
+      "Pick the leaf where it starts and call that home. We want the chance it is home again after 4 hops.",
+      "Here is the trick: we do not need to know which leaf it is on. We only need one number, the chance it is home.",
+      "After 1 hop it must have left home, so the chance is 0.",
+      "Now the rule. If the chance of being home is p, then the chance of being away is 1 − p.",
+      "A cricket that is away has 3 choices, and exactly 1 of them takes it home. So each away cricket comes home with chance 1/3.",
+      "That means the new chance of being home is (1 − p) divided by 3.",
+      "Start: 1. After 1 hop: 0. After 2 hops: 1/3. After 3 hops: 2/9. After 4 hops: 7/27."
+    ],
+    "credit": "AI-authored explanation; the chain was recomputed from the recursion and cross-checked against an independent count of all 81 four-hop paths.",
+    "creditCoach": "Hermes Agent",
+    "tipTitle": "When the question asks about one state, track that state only.",
+    "tip": "A hop that always leaves and can always come back satisfies a simple rule: next chance = (1 − current chance) ÷ 3. Writing that rule once saves you from drawing 81 paths.",
+    "tipCredit": "Additional coaching by Hermes Agent.",
+    "commonError": "Assuming each leaf is equally likely after 4 hops, which gives 1/4 and is offered as choice D. The cricket cannot be home at odd numbers of hops, so the distribution is not uniform.",
+    "reflection": "What happens to the chance of being home after many hops?",
+    "alternative": "Count paths instead of probabilities. There are 3 × 3 × 3 × 3 = 81 four-hop paths. Of the 27 three-hop paths, 6 end on the starting leaf and 21 end elsewhere. A path that is home after three hops cannot be home after four, and each of the 21 others has exactly one fourth hop that returns. So 21 of the 81 paths work, and 21/81 = 7/27.",
+    "reviewedAt": "2026-12-13"
+  }
 };

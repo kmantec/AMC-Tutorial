@@ -215,8 +215,33 @@ function renderProblem() {
   $('#next-problem').textContent = ids.indexOf(activeId) === ids.length - 1 ? 'Last available problem' : 'Next problem';
   renderSolution(); renderAttempt(); renderVideos(); prepareCoachNarration();
 }
+
+// A second, slower version of the solution, written for readers who need the
+// steps spelled out one at a time. Only problems that carry `easyRead` show it.
+function renderEasyRead(p) {
+  const section = $('#easy-read');
+  const steps = p.easyRead || [];
+  // Hidden until the solution is revealed, so it can never give the answer away.
+  section.hidden = steps.length === 0 || !attempt().revealed;
+  if (section.hidden) return;
+  $('#easy-read-lead').textContent = 'No symbols yet — just the story of the problem, told in order.';
+  $('#easy-read-steps').innerHTML = steps.map((step) => '<li>' + escape(step) + '</li>').join('');
+  const figure = $('#easy-read-figure');
+  const wrap = $('#easy-read-figure-wrap');
+  if (p.teachDiagram) {
+    figure.src = p.teachDiagram;
+    figure.alt = 'Teaching figure for problem ' + p.number;
+    figure.classList.remove('expanded');
+    $('#easy-read-caption').textContent = (p.teachCaption ? p.teachCaption + ' ' : '') + 'Tap the figure to switch between half and full width.';
+    wrap.hidden = false;
+  } else {
+    wrap.hidden = true;
+  }
+}
+
 function renderSolution() {
   const p = problem();
+  renderEasyRead(p);
   $('#solution-title').textContent = p.method;
   $('#solution-steps').innerHTML = p.solution.map((step) => '<li>' + escape(step) + '</li>').join('');
   $('#solution-answer').textContent = p.answerLabel;
@@ -248,6 +273,7 @@ function renderAttempt() {
   $('#hint-button').disabled = state.submitted || state.hints === p.hints.length;
   $('#hint-button').innerHTML = icon('spark') + (state.hints === p.hints.length ? 'All hints shown' : state.hints ? 'Another hint' : 'Give me a hint');
   $('#solution-content').hidden = !state.revealed;
+  renderEasyRead(p);
   $('#reveal-button').disabled = state.revealed;
   const feedback = $('#answer-feedback');
   feedback.hidden = !state.feedback && !state.revealed;
@@ -704,15 +730,15 @@ document.addEventListener('click',(event) => {
 // figures whose labels are too fine to read at half size.
 const toggleFigure = (image) => {
   const expanded = image.classList.toggle('expanded');
-  image.setAttribute('aria-label',expanded ? 'Shrink the diagram' : 'Enlarge or shrink the diagram');
+  image.setAttribute('aria-label',expanded ? 'Shrink the figure' : 'Enlarge or shrink the figure');
 };
 document.addEventListener('click',(event) => {
-  const image = event.target.closest('.problem-figure');
+  const image = event.target.closest('.problem-figure, .easy-read-figure');
   if (image) toggleFigure(image);
 });
 document.addEventListener('keydown',(event) => {
   if (event.key !== 'Enter' && event.key !== ' ') return;
-  const image = event.target.closest?.('.problem-figure');
+  const image = event.target.closest?.('.problem-figure, .easy-read-figure');
   if (!image) return;
   event.preventDefault();
   toggleFigure(image);
@@ -832,6 +858,7 @@ $('#coach-mute').addEventListener('click',() => coachSpeech.setMuted(!coachSpeec
 $('#coach-listen').addEventListener('click',() => { requirePractice(); sayCoach(coachNarration.length ? coachNarration : [guide().intro]); });
 $('#coach-stop').addEventListener('click',() => coachSpeech.stop());
 $('#solution-listen').addEventListener('click',() => { requirePractice(); if (attempt().revealed) sayCoach([problem().method,...problem().solution]); });
+$('#easy-read-listen').addEventListener('click',() => { requirePractice(); sayCoach(problem().easyRead || []); });
 $('#start-learning-button').addEventListener('click',showLearningSetup);
 $('#reset-learning-button').addEventListener('click',showLearningSetup);
 $('#enter-preview-button').addEventListener('click',enterPreview);

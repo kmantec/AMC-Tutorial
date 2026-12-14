@@ -27,6 +27,11 @@ export const homeTopics = {
   '2022-18': ['Geometry · midpoints and area', 'Join the midpoints and see a rhombus.'],
   '2022-19': ['Statistics · median positions', 'Watch the 10th and 11th scores.'],
   '2022-20': ['Algebra · equal sums in a grid', 'Use the complete row and one inequality.'],
+  '2022-21': ['Ratios · weighted averages', 'Two halves of different sizes do not average equally.'],
+  '2022-22': ['Rate and time · timetables', 'Write both arrival times before comparing.'],
+  '2022-23': ['Counting · casework', 'A diagonal is a line with different rules.'],
+  '2022-24': ['Geometry · nets and volume', 'A flat total hides a real edge.'],
+  '2022-25': ['Probability · recursion', 'One number, updated hop by hop.'],
 };
 
 // Map every topic string to a parent category for the breakdown chart.
@@ -132,7 +137,12 @@ const parentCategory = {
   'Number theory · units digits': 'Number Theory',
   'Geometry · midpoints and area': 'Geometry',
   'Statistics · median positions': 'Statistics',
-  'Algebra · equal sums in a grid': 'Algebra'
+  'Algebra · equal sums in a grid': 'Algebra',
+  'Ratios · weighted averages': 'Algebra',
+  'Rate and time · timetables': 'Algebra',
+  'Counting · casework': 'Counting',
+  'Geometry · nets and volume': 'Geometry',
+  'Probability · recursion': 'Probability'
 };
 
 const categoryColors = {

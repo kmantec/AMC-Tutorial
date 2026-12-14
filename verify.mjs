@@ -1467,6 +1467,99 @@ for (const id of ['2022-11','2022-12','2022-13','2022-14','2022-15']) {
   assert.ok(walkthroughVideos[id][0].endSeconds > walkthroughVideos[id][0].startSeconds);
 }
 
+// --- 2022, batch 21-25 -----------------------------------------------------
+const p2022_21 = problems['2022-21'];
+{
+  // Steph: 25 of 30. Candace also 30 attempts, so also 25 baskets; each half is
+  // strictly below Steph's, so the split is forced.
+  const steph = [15 + 10, 20 + 10];
+  assert.deepEqual(steph, [25, 30]);
+  const splits = [];
+  for (let f = 0; f <= 12; f += 1) {
+    const s = 25 - f;
+    if (s < 0 || s > 18) continue;
+    if (f / 12 < 15 / 20 && s / 18 < 10 / 10) splits.push([f, s, s - f]);
+  }
+  assert.equal(splits.length, 1);
+  assert.deepEqual(splits[0], [8, 17, 9]);
+  assert.equal(p2022_21.answer, 9);
+}
+const p2022_22 = problems['2022-22'];
+{
+  // Bus timetable: arrives at stop k at 3k + 8 for k >= 0 (2 driving + 1 waiting).
+  const arrive = (k) => (k < 0 ? 3 * (k + 3) - 1 : 3 * (k + 3) - 1);
+  let t = 0, stop = 0, board = null;
+  while (t < 200) {
+    const behind = stop - 1;
+    if (t >= arrive(behind)) { board = arrive(stop); break; }
+    t += 5; stop += 1;
+  }
+  assert.equal(board, 17);
+  assert.equal(p2022_22.answer, 17);
+}
+const p2022_23 = problems['2022-23'];
+{
+  const lines = [];
+  for (let r = 0; r < 3; r += 1) lines.push([0, 1, 2].map((c) => r * 3 + c));
+  for (let c = 0; c < 3; c += 1) lines.push([0, 1, 2].map((r) => r * 3 + c));
+  lines.push([0, 4, 8], [2, 4, 6]);
+  let count = 0;
+  const tally = {};
+  for (let mask = 0; mask < 512; mask += 1) {
+    const tri = (i) => Boolean(mask & (1 << i));
+    const hasTri = lines.some((L) => L.every(tri));
+    const hasCir = lines.some((L) => L.every((i) => !tri(i)));
+    if (hasTri && hasCir) {
+      count += 1;
+      const k = L => 0;
+      const t = [...Array(9).keys()].filter(tri).length;
+      tally[t] = (tally[t] || 0) + 1;
+    }
+  }
+  assert.deepEqual(tally, { 3: 6, 4: 36, 5: 36, 6: 6 });
+  assert.equal(count, 84);
+  assert.equal(p2022_23.answer, 84);
+}
+const p2022_24 = problems['2022-24'];
+{
+  const depth = 8, GH = 14;
+  const leg = GH - depth;                 // 6
+  const otherLeg = 8;                     // BJ = AH
+  assert.equal(leg, 6);
+  assert.equal(Math.hypot(leg, otherLeg), 10);
+  const base = (leg * otherLeg) / 2;      // 24
+  assert.equal(base, 24);
+  assert.equal(base * depth, 192);
+  assert.equal(p2022_24.answer, 192);
+}
+const p2022_25 = problems['2022-25'];
+{
+  // Independent count of every four-hop walk on four leaves.
+  let returning = 0, total = 0, threeHopAtHome = 0;
+  const rec = (pos, hop) => {
+    if (hop === 4) { total += 1; if (pos === 0) returning += 1; return; }
+    for (let nxt = 0; nxt < 4; nxt += 1) if (nxt !== pos) rec(nxt, hop + 1);
+  };
+  rec(0, 0);
+  assert.equal(total, 81);
+  assert.equal(returning, 21);
+  // and the recursion gives the same fraction
+  let pr = 1;
+  for (let hop = 0; hop < 4; hop += 1) pr = (1 - pr) / 3;
+  assert.ok(Math.abs(pr - 21 / 81) < 1e-12);
+  assert.equal(p2022_25.answer, '7/27');
+}
+for (const id of ['2022-21','2022-22','2022-23','2022-24','2022-25']) {
+  const p = problems[id];
+  assert.ok(coachGuides[id], 'Missing coach guide: ' + id);
+  assert.equal(p.hints.length, 3, 'Three-rung ladder required: ' + id);
+  assert.ok(Array.isArray(p.easyRead) && p.easyRead.length >= 6, 'Easy-read steps required: ' + id);
+  assert.ok(p.teachDiagram && p.teachDiagram.endsWith('.png'), 'Teaching figure required: ' + id);
+  const letters = p.options.map((o) => o.letter);
+  assert.deepEqual(letters, ['A','B','C','D','E']);
+  assert.ok(p.options.some((o) => String(o.value) === String(p.answer)));
+}
+
 // --- 2022, batch 16-20 -----------------------------------------------------
 const p2022_16 = problems['2022-16'];
 {

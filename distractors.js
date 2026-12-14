@@ -225,6 +225,36 @@ export const distractorsByProblem = {
     "5": "Uses only the bottom row, forgetting that a is 14 − x and grows as x shrinks.",
     "6": "Checks x > c and stops, missing that x must also exceed a = 14 − x."
   },
+  "2022-21": {
+      "7": "Subtracts the two half-differences, or assumes Candace made 9 in the first half and 16 in the second.",
+      "8": "Takes the first-half total itself as the answer, since 8 is what she made before the break.",
+      "10": "Assumes the split is symmetric, 12.5 and 12.5 baskets, and reports the gap between the halves' sizes.",
+      "11": "Adds five to the correct 9, from treating the first half as 7 baskets and the second as 18."
+    },
+  "2022-22": {
+      "19": "Adds the bus's one-minute wait twice, once at stop 2 and again at stop 3.",
+      "20": "Assumes Zia walks one more stop before deciding, which puts her at stop 4 when the bus arrives.",
+      "21": "Compares positions continuously instead of only at her arrival minutes and concludes she waits one stop later.",
+      "23": "Starts the bus two stops behind rather than three, so every later time shifts by three minutes."
+    },
+  "2022-23": {
+      "39": "Counts only the 3-triangle case and its mirror, then adds a wrong amount for the middle cases.",
+      "42": "Counts only the 4-triangle and 5-triangle cases, forgetting that 3 and 6 triangles also work.",
+      "78": "Uses 6 × 6 = 36 in all four cases and then subtracts the six diagonal arrangements twice.",
+      "96": "Treats the two diagonals like rows and columns, adding 2 × 6 = 12 grids that do not actually qualify."
+    },
+  "2022-24": {
+      "112": "Multiplies 14 by 8, using the flat 14 as the depth of the prism.",
+      "128": "Uses a base area of 16, halving 14 and 8 incorrectly, then multiplies by 8.",
+      "240": "Uses 15 as one leg, from adding 8 and 7 instead of subtracting.",
+      "288": "Uses 18 as one leg — treating GH as 14 + 4 — which gives a base area of 36."
+    },
+  "2022-25": {
+      "2/9": "Stops one hop early: this is the chance of being home after three hops, not four.",
+      "19/80": "Subtracts the return chance from 1 at the wrong step and simplifies a fraction that never appears.",
+      "20/81": "Adds the 1/4 and 2/9 chances instead of combining them step by step.",
+      "1/4": "Assumes all four leaves are equally likely after four hops, ignoring that the cricket cannot be home at odd hops."
+    }
 };
 
 // Per-problem guard for the problems above: the answer is never a distractor.

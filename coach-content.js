@@ -12934,5 +12934,491 @@ export const coachGuides = {
       "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_20",
       "credit": "Changed grid authored by Hermes Agent; the fixed entries were chosen so the known row and column both sum to 15, and the answer was found by testing every integer y."
     }
-  }
+  },
+  "2022-21": {
+      "intro": "Both players' totals are fixed, so the answer comes from splitting 25 baskets so that each half stays strictly below Steph's rate.",
+      "checks": [
+        {
+          "id": "first-totals",
+          "prompt": "How many baskets did Steph make in total, and out of how many attempts?",
+          "options": [
+            {
+              "id": "a",
+              "label": "25 out of 30",
+              "correct": true,
+              "feedback": "Correct — 15 + 10 baskets and 20 + 10 attempts."
+            },
+            {
+              "id": "b",
+              "label": "35 out of 30, because the two percentages add",
+              "correct": false,
+              "feedback": "Percentages do not add. Count the baskets and the attempts separately."
+            }
+          ]
+        },
+        {
+          "id": "second-total",
+          "prompt": "Candace took 12 + 18 = 30 attempts. What does that let you conclude?",
+          "options": [
+            {
+              "id": "a",
+              "label": "She also made 25 baskets, because the overall percentages were equal",
+              "correct": true,
+              "feedback": "Correct — equal attempt totals and equal overall rates force equal basket totals."
+            },
+            {
+              "id": "b",
+              "label": "Nothing yet, since her two halves are unknown",
+              "correct": false,
+              "feedback": "Equal overall rates with equal attempt counts do force equal baskets. That is the key step."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-21-a",
+        "sourceProblem": "2022-21",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "Ana made 18 of 24 shots in the first half and 9 of 9 in the second half. Bea took 16 shots in the first half and 17 in the second. In each half Ana shot a higher percentage than Bea, yet their overall percentages were equal. How many more shots did Bea make in the second half than in the first?",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "5"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "7"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "9"
+          },
+          {
+            "letter": "D",
+            "value": "D",
+            "label": "11"
+          }
+        ],
+        "answer": "A",
+        "answerLabel": "(A) 5",
+        "solution": [
+          "Ana made 18 + 9 = 27 baskets from 24 + 9 = 33 attempts.",
+          "Bea took 16 + 17 = 33 attempts, the same total, so she also made 27 baskets.",
+          "Let f be her first-half baskets and s her second-half baskets, so f + s = 27 with s ≤ 17.",
+          "First half: Ana shot 18/24 = 75%, so Bea was below that, and f/16 < 0.75 gives f < 12.",
+          "Second half: Ana shot 9/9 = 100%, so Bea was below that, and s < 17 gives f > 10.",
+          "The only integer with f > 10 and f < 12 is f = 11, so s = 16 and the difference is 5.",
+          "Check: 11/16 = 68.75% and 16/17 ≈ 94.1%, both below Ana, and 27/33 is the same overall rate."
+        ],
+        "reflection": {
+          "id": "adapted-21-why",
+          "prompt": "Why does the tie fix the split even though Bea's halves are unknown?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Because the equal total gives f + s = 27, and the two rate conditions give strict bounds that leave one integer",
+              "correct": true,
+              "feedback": "Correct — one equation plus two strict inequalities pin down a single integer."
+            },
+            {
+              "id": "b",
+              "label": "Because Bea's two halves must have equal sizes",
+              "correct": false,
+              "feedback": "Nothing forces her halves to be equal; the squeeze from the two rates does the work."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_21"
+      },
+      "credit": "Changed numbers authored by Hermes Agent; the split was found by enumerating every integer pair with total 27 and testing both rate conditions."
+    },
+  "2022-22": {
+      "intro": "Two timetables, compared only at the moments Zia arrives at a stop. That is the whole method.",
+      "checks": [
+        {
+          "id": "bus-table",
+          "prompt": "The bus drives 2 minutes and waits 1 minute. How long from one stop to the next, and when does it reach stop 0?",
+          "options": [
+            {
+              "id": "a",
+              "label": "3 minutes per stop, reaching stop 0 at minute 8",
+              "correct": true,
+              "feedback": "Correct — from stop −3 at minute 0: 2, 5, then 8."
+            },
+            {
+              "id": "b",
+              "label": "2 minutes per stop, reaching stop 0 at minute 6",
+              "correct": false,
+              "feedback": "The wait counts too. Each stop costs a minute, so arrivals are 3 minutes apart after the first."
+            }
+          ]
+        },
+        {
+          "id": "zia-check",
+          "prompt": "At minute 15, where is the bus?",
+          "options": [
+            {
+              "id": "a",
+              "label": "At stop 2, the stop just behind Zia, so she waits",
+              "correct": true,
+              "feedback": "Correct — it reached stop 2 at minute 14 and is waiting there."
+            },
+            {
+              "id": "b",
+              "label": "At stop 3 with Zia, so she boards at once",
+              "correct": false,
+              "feedback": "It reaches stop 2 at minute 14, so at minute 15 it is still there. That is what makes her wait."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-22-a",
+        "sourceProblem": "2022-22",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A bus takes 3 minutes to drive from one stop to the next and waits 2 minutes at each stop. Zia takes 6 minutes to walk from one stop to the next. As Zia reaches a stop, if the bus is at the previous stop or has already left it, she waits; otherwise she keeps walking. The bus starts 2 stops behind Zia. After how many minutes does Zia board?",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "23"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "25"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "27"
+          },
+          {
+            "letter": "D",
+            "value": "D",
+            "label": "29"
+          }
+        ],
+        "answer": "A",
+        "answerLabel": "(A) 23",
+        "solution": [
+          "The bus takes 5 minutes per stop: 3 driving plus 2 waiting.",
+          "Starting 2 stops behind at minute 0, it reaches stop 0 at 8 minutes, stop 1 at 13, stop 2 at 18 and stop 3 at 23.",
+          "Zia walks 6 minutes per stop, so she arrives at stop 1 at 6, stop 2 at 12, stop 3 at 18 and stop 4 at 24.",
+          "At 6 minutes the bus is at stop −1, which is not the stop behind her (stop 0), so she walks. At 12 minutes it is at stop 0, again not the stop behind her (stop 1), so she walks.",
+          "At 18 minutes she reaches stop 3 and the bus has just reached stop 2, the stop behind her, so she waits.",
+          "The bus leaves stop 2, drives 3 minutes and reaches stop 3 at minute 23. She boards then."
+        ],
+        "reflection": {
+          "id": "adapted-22-why",
+          "prompt": "Why does the length of the bus's wait decide the answer?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Because every wait delays all later arrivals, and that delay is what lets the bus meet her at a stop",
+              "correct": true,
+              "feedback": "Correct — the waits are the only reason the two ever meet."
+            },
+            {
+              "id": "b",
+              "label": "Because waiting gives Zia time to walk faster",
+              "correct": false,
+              "feedback": "Zia's speed never changes. The waits are what let the bus catch up to her at a stop."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_22"
+      },
+      "credit": "Changed numbers authored by Hermes Agent; the timetable was simulated minute by minute to confirm the boarding minute."
+    },
+  "2022-23": {
+      "intro": "Count by the number of triangles, and treat diagonals separately from rows and columns.",
+      "checks": [
+        {
+          "id": "lines",
+          "prompt": "How many lines does a 3 by 3 grid have?",
+          "options": [
+            {
+              "id": "a",
+              "label": "8: three rows, three columns, two diagonals",
+              "correct": true,
+              "feedback": "Correct — and the diagonals are the ones that behave differently."
+            },
+            {
+              "id": "b",
+              "label": "6: three rows and three columns",
+              "correct": false,
+              "feedback": "The diagonals count as lines as well, which is why they need their own case."
+            }
+          ]
+        },
+        {
+          "id": "diag",
+          "prompt": "If the three triangles fill a diagonal, can a full circle line still exist?",
+          "options": [
+            {
+              "id": "a",
+              "label": "No — every other line is broken, because both diagonals share the centre square",
+              "correct": true,
+              "feedback": "Correct — filling one diagonal blocks the other, and the rows and columns are all broken too."
+            },
+            {
+              "id": "b",
+              "label": "Yes — the other diagonal is untouched",
+              "correct": false,
+              "feedback": "Both diagonals pass through the centre square, so the other diagonal is broken as well."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-23-a",
+        "sourceProblem": "2022-23",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A triangle or a circle is placed in each square of a 3 by 3 grid. How many configurations have a full row of three triangles and also a full row of three circles? Only rows count here; columns and diagonals are ignored.",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "18"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "36"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "42"
+          }
+        ],
+        "answer": "C",
+        "answerLabel": "(C) 42",
+        "solution": [
+          "There are only three lines to worry about: the three rows.",
+          "Split by how many rows are all triangles. Exactly one triangle row and exactly one circle row: choose those two rows in 3 × 2 = 6 ways, and the third row must be mixed, which gives 6 × 6 = 36 grids.",
+          "Two triangle rows: then the single remaining row is all circles, and there are 3 such grids.",
+          "Two circle rows is the mirror case, giving 3 more.",
+          "Total 36 + 3 + 3 = 42, and enumerating all 512 fillings confirms 42."
+        ],
+        "reflection": {
+          "id": "adapted-23-why",
+          "prompt": "Why is this count half of the original problem's 84?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Because only rows count here, so many grids that satisfied the original no longer qualify",
+              "correct": true,
+              "feedback": "Correct — dropping columns and diagonals throws away exactly the extra grids."
+            },
+            {
+              "id": "b",
+              "label": "Because triangles and circles are no longer symmetric",
+              "correct": false,
+              "feedback": "The symmetry is unchanged; the difference is purely that columns and diagonals no longer help."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_23"
+      },
+      "credit": "Changed grid rule authored by Hermes Agent; the count was verified by enumerating all 512 fillings."
+    },
+  "2022-24": {
+      "intro": "A net hides lengths inside totals. The 14 is a flat distance, part of which is used up by a folded edge.",
+      "checks": [
+        {
+          "id": "depth",
+          "prompt": "What does AH = EF = 8 tell you about the prism?",
+          "options": [
+            {
+              "id": "a",
+              "label": "It is the depth of the prism, so the length of the solid is 8",
+              "correct": true,
+              "feedback": "Correct — those two edges become the parallel sides of the folded solid."
+            },
+            {
+              "id": "b",
+              "label": "It is the height of the triangular base",
+              "correct": false,
+              "feedback": "Those edges run along the prism, so they set its length, not the base."
+            }
+          ]
+        },
+        {
+          "id": "leg",
+          "prompt": "GH = 14 and one folded edge is 8 long. What is the other leg of the triangle?",
+          "options": [
+            {
+              "id": "a",
+              "label": "6, because 14 − 8 = 6",
+              "correct": true,
+              "feedback": "Correct — the leftover after the folded edge is the leg JG."
+            },
+            {
+              "id": "b",
+              "label": "14, because GH is a side of the triangle",
+              "correct": false,
+              "feedback": "The 14 is the whole flat distance, and the fold takes 8 of it, leaving 6."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-24-a",
+        "sourceProblem": "2022-24",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A net folds into a triangular prism. Two edges of the net have length 8 and run along the solid, and one flat distance on the net is 17, part of which folds onto an edge of length 8. The triangular base is right-angled, with the other leg also 8. What is the volume of the prism?",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "256"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "288"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "324"
+          },
+          {
+            "letter": "D",
+            "value": "D",
+            "label": "360"
+          }
+        ],
+        "answer": "B",
+        "answerLabel": "(B) 288",
+        "solution": [
+          "The edges of length 8 run along the prism, so the prism is 8 long.",
+          "The flat distance 17 loses the folded edge of 8, leaving 17 − 8 = 9 as one leg of the base.",
+          "The other leg is given as 8, so the base area is ½ × 9 × 8 = 36.",
+          "Volume = base area × length = 36 × 8 = 288."
+        ],
+        "reflection": {
+          "id": "adapted-24-why",
+          "prompt": "Why is the flat 17 not used as an edge of the prism?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Because part of it folds onto an existing edge, so the leftover is the real edge",
+              "correct": true,
+              "feedback": "Correct — folding always consumes part of a flat distance."
+            },
+            {
+              "id": "b",
+              "label": "Because 17 is a perimeter rather than an edge",
+              "correct": false,
+              "feedback": "A flat distance can be a real edge, but only after the fold has taken its share."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_24"
+      },
+      "credit": "Changed lengths authored by Hermes Agent; the base area and volume were recomputed from the folded lengths."
+    },
+  "2022-25": {
+      "intro": "One number is enough: the chance of being on the starting leaf. Each hop replaces it with (1 − it) ÷ 3.",
+      "checks": [
+        {
+          "id": "first-hop",
+          "prompt": "What is the chance the cricket is back on its starting leaf after exactly one hop?",
+          "options": [
+            {
+              "id": "a",
+              "label": "0, because it must hop to a different leaf",
+              "correct": true,
+              "feedback": "Correct — that already rules out the biggest option."
+            },
+            {
+              "id": "b",
+              "label": "1/4, because there are four leaves",
+              "correct": false,
+              "feedback": "It cannot stay put, so after one hop it is definitely not home."
+            }
+          ]
+        },
+        {
+          "id": "rule",
+          "prompt": "If the chance of being home before a hop is p, what is the chance after the hop?",
+          "options": [
+            {
+              "id": "a",
+              "label": "(1 − p) ÷ 3, because only a cricket that was away can come home, and it has 1 chance in 3",
+              "correct": true,
+              "feedback": "Correct — that single rule generates the whole chain."
+            },
+            {
+              "id": "b",
+              "label": "p ÷ 3, because it can return from the leaf it is on",
+              "correct": false,
+              "feedback": "A cricket that is already home must leave, so only the away case contributes."
+            }
+          ]
+        }
+      ],
+      "similar": {
+        "id": "adapted-2022-25-a",
+        "sourceProblem": "2022-25",
+        "label": "Adapted practice — not an official AMC question",
+        "prompt": "A grasshopper hops between 5 leaves. On each hop it moves to one of the other 4 leaves, each equally likely. After 3 hops, what is the probability that it is back on the leaf where it started? Express your answer as a common fraction.",
+        "options": [
+          {
+            "letter": "A",
+            "value": "A",
+            "label": "3/16"
+          },
+          {
+            "letter": "B",
+            "value": "B",
+            "label": "1/5"
+          },
+          {
+            "letter": "C",
+            "value": "C",
+            "label": "9/64"
+          },
+          {
+            "letter": "D",
+            "value": "D",
+            "label": "1/4"
+          }
+        ],
+        "answer": "A",
+        "answerLabel": "(A) 3/16",
+        "solution": [
+          "Track p, the chance of being on the starting leaf. Each hop sends a home grasshopper away and brings an away one home with probability 1/4.",
+          "So the rule is: new p = (1 − p) ÷ 4.",
+          "Start: p = 1. After 1 hop: 0. After 2 hops: 1/4. After 3 hops: (1 − 1/4) ÷ 4 = 3/16.",
+          "Counting paths confirms it: there are 4 × 4 × 4 = 64 three-hop paths, and 12 of them return, so 12/64 = 3/16."
+        ],
+        "reflection": {
+          "id": "adapted-25-why",
+          "prompt": "Why is the answer not 1/5, the share of leaves?",
+          "options": [
+            {
+              "id": "a",
+              "label": "Because the grasshopper cannot be home after an odd number of hops on an even number of leaves — here the chance simply is not uniform",
+              "correct": true,
+              "feedback": "Correct — parity and the forced move keep the distribution uneven."
+            },
+            {
+              "id": "b",
+              "label": "Because leaves are not equally likely to be visited at all",
+              "correct": false,
+              "feedback": "Leaves are symmetric, but the starting leaf is special, so the chances are not equal."
+            }
+          ]
+        },
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_25"
+      },
+      "credit": "Changed leaf count authored by Hermes Agent; the recursion and the path count (12 of 64) agree."
+    }
 };

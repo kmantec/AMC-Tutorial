@@ -2815,7 +2815,87 @@ export const recommendedVideos = {
       "reviewedAt": "2026-12-10",
       "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_20"
     }
-  ]
+  ],
+  "2022-21": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=3793s",
+        "startSeconds": 3793,
+        "endSeconds": 4164,
+        "segmentLabel": "Problem 21 · 1:03:13–1:09:24",
+        "reason": "Turns the two halves into totals first, then uses the strict inequalities to force the split.",
+        "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-13.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-13",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_21"
+      }
+    ],
+  "2022-22": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=4164s",
+        "startSeconds": 4164,
+        "endSeconds": 4473,
+        "segmentLabel": "Problem 22 · 1:09:24–1:14:33",
+        "reason": "Builds the bus timetable, then tests Zia's rule only at the minutes she arrives at a stop.",
+        "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-13.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-13",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_22"
+      }
+    ],
+  "2022-23": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=4473s",
+        "startSeconds": 4473,
+        "endSeconds": 4943,
+        "segmentLabel": "Problem 23 · 1:14:33–1:22:23",
+        "reason": "Splits by the number of triangles and shows why a diagonal line never works.",
+        "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-13.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-13",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_23"
+      }
+    ],
+  "2022-24": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=4943s",
+        "startSeconds": 4943,
+        "endSeconds": 5262,
+        "segmentLabel": "Problem 24 · 1:22:23–1:27:42",
+        "reason": "Folds the net, subtracts 8 from 14 to get the base leg, then multiplies base area by length.",
+        "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-13.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-13",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_24"
+      }
+    ],
+  "2022-25": [
+      {
+        "id": "oUEa7AjMF2A",
+        "title": "AMC 8 2022 Full Solutions",
+        "channel": "MATH-X",
+        "watchUrl": "https://www.youtube.com/watch?v=oUEa7AjMF2A&t=5262s",
+        "startSeconds": 5262,
+        "endSeconds": 5636,
+        "segmentLabel": "Problem 25 · 1:27:42–1:33:56",
+        "reason": "Tracks the single probability of being home instead of drawing all 81 paths.",
+        "reviewNote": "Hermes Agent recommendation: start and end times come from the video's own chapter list, re-checked against YouTube's public metadata on 2026-12-13.",
+        "reviewBasis": "Video chapter list published on YouTube",
+        "reviewedAt": "2026-12-13",
+        "sourceUrl": "https://artofproblemsolving.com/wiki/index.php?title=2022_AMC_8_Problems/Problem_25"
+      }
+    ]
 };
 
 // Supplied by the parent on 2026-09-27, separately from reviewed recommendations.
