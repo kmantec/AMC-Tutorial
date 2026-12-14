@@ -596,14 +596,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 }
 .easy-read-figure {
   display: block;
-  width: auto;
-  height: auto;
+  width: 100%;
   max-width: 100%;
-  max-height: min(46vh, 420px);
+  height: auto;
+  max-height: none;
   margin: 0 auto;
   border-radius: 8px;
   border: 1px solid #f0e2e9;
   background: #fff;
+  cursor: zoom-out;
+}
+.easy-read-figure:not(.expanded) {
   cursor: zoom-in;
 }
 .easy-read-figure.expanded {
