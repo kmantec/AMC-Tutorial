@@ -743,6 +743,25 @@ const openZoom = (image) => {
   $('#figure-zoom-close').focus({preventScroll:true});
 };
 $('#figure-zoom-close').addEventListener('click',closeZoom);
+// Drag to pan: the overlay is wider than the screen, so a mouse or finger drag
+// has to move the picture the way a trackpad would.
+const zoomScroll = $('#figure-zoom-scroll');
+let drag = null;
+zoomScroll.addEventListener('pointerdown',(event) => {
+  if (event.target !== zoomImage) return;
+  drag = {x:event.clientX,y:event.clientY,left:zoomScroll.scrollLeft,top:zoomScroll.scrollTop};
+  zoomScroll.setPointerCapture?.(event.pointerId);
+});
+zoomScroll.addEventListener('pointermove',(event) => {
+  if (!drag) return;
+  zoomScroll.scrollLeft = drag.left - (event.clientX - drag.x);
+  zoomScroll.scrollTop = drag.top - (event.clientY - drag.y);
+  event.preventDefault();
+});
+const endDrag = () => { drag = null; };
+zoomScroll.addEventListener('pointerup',endDrag);
+zoomScroll.addEventListener('pointercancel',endDrag);
+zoomScroll.addEventListener('pointerleave',endDrag);
 zoomNode.addEventListener('click',(event) => { if (event.target === zoomNode) closeZoom(); });
 document.addEventListener('keydown',(event) => { if (event.key === 'Escape' && !zoomNode.hidden) closeZoom(); });
 
