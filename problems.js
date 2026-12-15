@@ -9431,6 +9431,21 @@ export const problems = {
     "topic": "Averages · systems of equations",
     "prompt": "Four numbers are written in a row. The average of the first two is 21, the average of the middle two is 26, and the average of the last two is 30. What is the average of the first and last of the numbers?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-16.png",
+      "teachCaption": "The three averages turned into three sums, so that adding the outer two and removing the middle pair leaves a + d.",
+      "easyRead": [
+        "Four numbers are written in a row. We are not told any of them. Instead we are told three averages.",
+        "Here is the one idea that unlocks this problem. If two numbers average 21, then those two numbers add up to 42, because 21 times 2 is 42.",
+        "So each average hides a sum. Call the numbers a, b, c, d in order.",
+        "The first two average 21, so a plus b is 42.",
+        "The middle two average 26, so b plus c is 52.",
+        "The last two average 30, so c plus d is 60.",
+        "We want the average of the first and last, which is a plus d, halved. So we need a plus d.",
+        "Add the first sum and the last sum: 42 plus 60 is 102. That is a plus b plus c plus d.",
+        "Now subtract the middle sum, 52, which is b plus c. The b and the c disappear, and 102 minus 52 is 50.",
+        "So a plus d is 50, and the average of the first and last is 25.",
+        "A trap here is to answer 26, because the middle average is the biggest number mentioned. The middle pair is not the question."
+      ],
     "options": [
       {
         "letter": "A",
@@ -9496,6 +9511,23 @@ export const problems = {
     "topic": "Units digits · factorials",
     "prompt": "If n is an even positive integer, the double factorial notation n!! represents the product of all the even integers from 2 to n. For example, 8!! = 2 × 4 × 6 × 8. What is the units digit of 2!! + 4!! + 6!! + ⋯ + 2018!! + 2020!! + 2022!! ?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-17.png",
+      "teachCaption": "Each double factorial with its units digit. The green cell is where the zeros begin and the answer stops changing.",
+      "easyRead": [
+        "This sum runs from 2!! all the way to 2022!!, which is about a thousand terms. Adding them all is impossible in an exam.",
+        "Notice what the question actually asks: the units digit. That means only the last digit of each term matters.",
+        "So compute the first few terms and watch their last digits.",
+        "2!! is just 2, so the last digit is 2.",
+        "4!! is 2 times 4, which is 8, and 8 is already a single digit.",
+        "6!! is 2 times 4 times 6, which is 48, so the last digit is 8.",
+        "8!! is 48 times 8, which is 384, so the last digit is 4.",
+        "10!! is 384 times 10, which is 3840, so the last digit is 0.",
+        "And now the key: every later term also contains 10 as a factor, because it is a product of even numbers up to at least 10. So every later term ends in 0.",
+        "Adding zeros cannot change the last digit, so only the first four terms matter.",
+        "2 plus 8 plus 48 plus 384 is 442, and the last digit is 2.",
+        "So the units digit of the whole sum, however long it is, comes out as 2.",
+        "The trap is believing the thousand terms all need work. Once a factor of 10 appears, the rest of the sum is silent."
+      ],
     "expression": "2!! + 4!! + 6!! + ⋯ + 2018!! + 2020!! + 2022!!",
     "options": [
       {
@@ -9562,6 +9594,21 @@ export const problems = {
     "topic": "Coordinate geometry · midpoints · rhombus",
     "prompt": "The midpoints of the four sides of a rectangle are (−3, 0), (2, 0), (5, 4), and (0, 4). What is the area of the rectangle?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-18.png",
+      "teachCaption": "The tilted rectangle drawn from its midpoints, with the rhombus inside and its two diagonals marked.",
+      "easyRead": [
+        "Four points are given, and we are told they are the midpoints of the sides of a rectangle. We want the rectangle's area.",
+        "This is the important surprise: the rectangle is not the upright one you might sketch. It is tilted, and its corners are not among the four points.",
+        "The four points joined in order make a rhombus. Check the sides: each one goes 3 across and 4 up, so each is 5. Four equal sides means a rhombus.",
+        "For a rhombus, the area is half the product of its diagonals. So find the diagonals.",
+        "The first diagonal joins (−3, 0) to (5, 4): 8 across and 4 up, so its length is the square root of 80.",
+        "The second diagonal joins (2, 0) to (0, 4): 2 across and 4 up, so its length is the square root of 20.",
+        "Half of (root 80 times root 20) is half of (root 1600), which is half of 40, so the rhombus has area 20.",
+        "Now the rectangle. Joining the midpoints of a rectangle's sides always cuts off four corner triangles, each one a quarter of the rectangle, so the rhombus is exactly half of it.",
+        "So the rectangle is twice 20, which is 40.",
+        "You can check it directly: the rectangle's sides are the same lengths as the rhombus's diagonals, and their product is also 40.",
+        "The trap is treating the four given points as the corners of the rectangle. Then the rhombus looks like a square of side 5, giving 25, which is worryingly close to the right answer."
+      ],
     "options": [
       {
         "letter": "A",
@@ -9627,6 +9674,22 @@ export const problems = {
     "suggestedPace": "2 min 30 sec",
     "title": "Raising the median with five-point corrections",
     "topic": "Median · dot plots · worst case",
+      "teachDiagram": "./assets/teach-2022-19.png",
+      "teachCaption": "The twenty scores in order. Only the two pink bars in the middle can move the median.",
+      "easyRead": [
+        "There are twenty test scores, and the median is to be raised from 80 to 85 by adding 5 points to some students.",
+        "First, what is a median with twenty scores? Put them in order, and take the average of the 10th and the 11th. Those two numbers decide everything.",
+        "So write the scores in order. Count them: 65, 65, 70, 70, 75, 75, 75, 75, then 80 five times, then 85, 85, 90, 90, 90, 95, 100.",
+        "The 10th and 11th scores are both 80, so the median starts at 80.",
+        "Now, adding 5 points moves a score up by exactly 5. A 75 becomes 80. An 80 becomes 85. A 75 can never become 85.",
+        "To make the median 85, the 10th and 11th scores both have to be at least 85.",
+        "The only scores that can reach 85 in one correction are the 80s, and there are five of them.",
+        "Correct four of the 80s. Those four become 85s, and the ordered list now has 85 in both the 10th and 11th places.",
+        "So the median becomes 85, using four corrections.",
+        "Could three be enough? With only three, there are still not enough scores at 85 or above, so the 10th and 11th become 80 and 85, averaging 82.5. Not enough.",
+        "So the minimum number of students is four.",
+        "The trap is counting how many scores sit below 85 and trying to move all of them. The median only cares about two positions in the list."
+      ],
     "prompt": "Mr. Ramos gave a test to his class of 20 students. The dot plot below shows the distribution of test scores. Later he discovered a scoring error and regraded, awarding some of the students 5 extra points each, which increased the median score to 85. What is the minimum number of students who received extra points? (The median of 20 scores is the average of the 10th and 11th scores in increasing order.)",
     "wording": "restated",
     "diagram": "./assets/diagram-2022-19.png",
@@ -9697,6 +9760,24 @@ export const problems = {
     "topic": "Magic-type grids · inequalities",
     "prompt": "The grid below is to be filled with integers so that the sum of the numbers in each row and the sum of the numbers in each column are the same. Four numbers are missing. The number x in the lower-left corner is larger than the other three missing numbers. What is the smallest possible value of x?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-20.png",
+      "teachCaption": "The grid with every missing entry written in terms of x, and the two inequalities that force x past 7.",
+      "easyRead": [
+        "A three by three grid is partly filled. The rule is that every row and every column has the same sum. Four entries are missing, and the lower-left one, called x, is larger than the other three missing ones.",
+        "Start with what is complete. The top row is −2, 9, 5, which adds to 12. So the common sum is 12.",
+        "That immediately gives a way to compute every missing entry, because each one is whatever makes its row or column reach 12.",
+        "The bottom row is x, then a missing number, then 8. So the missing one is 12 minus x minus 8, which is 4 minus x.",
+        "The left column is −2, a missing number, then x. So that missing one is 12 plus 2 minus x, which is 14 minus x.",
+        "The middle column is 9, a missing number, then the one we just found, 4 minus x. So the middle entry is 12 minus 9 minus (4 minus x), which is x minus 1.",
+        "Everything is now written in terms of x, so any x at all makes the rows and columns work.",
+        "But x has a special property: it is bigger than the other three missing numbers.",
+        "Compare x with x minus 1: x is always bigger, so that condition costs nothing.",
+        "Compare x with 4 minus x: this needs x to be bigger than 2.",
+        "Compare x with 14 minus x: this needs 2x bigger than 14, so x bigger than 7.",
+        "Both conditions together mean x is bigger than 7, and x is a whole number, so the smallest possible value is 8.",
+        "So the smallest possible value of x is 8, which is the answer.",
+        "The trap is stopping at the first inequality, x bigger than 2, and answering 3. The other missing entry is the one that pushes x higher."
+      ],
     "diagram": "./assets/diagram-2022-20.png",
     "options": [
       {

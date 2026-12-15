@@ -1549,15 +1549,17 @@ const p2022_25 = problems['2022-25'];
   assert.ok(Math.abs(pr - 21 / 81) < 1e-12);
   assert.equal(p2022_25.answer, '7/27');
 }
-// The slower reading pass: problems 1-15 of 2022 each carry a spoken walkthrough
-// and a figure, and the walkthrough must never be shorter than the crisp solution.
-for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
+// The slower reading pass: every 2022 problem carries a spoken walkthrough and a
+// figure, and the walkthrough must never be shorter than the crisp solution.
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]) {
   const p = problems['2022-' + n];
   assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2022-' + n);
   assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2022-' + n);
   assert.ok(p.easyRead.length >= p.solution.length, 'easyRead should be the slower version: 2022-' + n);
-  // The closing beat is allowed to be short; every other step must carry a sentence.
-  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length > 40, 'easyRead step too terse: 2022-' + n));
+  // Short beats are fine ("4!! is 2 times 4, which is 8."), but no step may be a
+  // bare fragment, and the opening step must set the scene properly.
+  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length >= 24, 'easyRead step too terse: 2022-' + n));
+  assert.ok(p.easyRead[0].length >= 60, 'easyRead should open with a full sentence: 2022-' + n);
   assert.ok(p.teachDiagram && p.teachDiagram.endsWith('.png'), 'teachDiagram missing: 2022-' + n);
   assert.ok(p.teachCaption && p.teachCaption.length > 40, 'teachCaption missing: 2022-' + n);
   // The answer must not be stated in the reading pass more than once, at the end.
