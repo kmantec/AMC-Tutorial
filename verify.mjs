@@ -1549,6 +1549,23 @@ const p2022_25 = problems['2022-25'];
   assert.ok(Math.abs(pr - 21 / 81) < 1e-12);
   assert.equal(p2022_25.answer, '7/27');
 }
+// 2022-18: the four points really are the midpoints of a tilted rectangle, and
+// that rectangle really has area 40. The teaching figure draws those corners, so
+// this check keeps the drawing and the arithmetic tied together.
+{
+  const corners = [[-4, 2], [4, 6], [6, 2], [-2, -2]];
+  const key = (p) => p[0] + ',' + p[1];
+  const mid = [[-3, 0], [0, 4], [2, 0], [5, 4]].sort();
+  const got = corners.map((c, i) => {
+    const d = corners[(i + 1) % 4];
+    return [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2];
+  }).sort();
+  assert.deepEqual(got.map(key), mid.map(key), 'the given points must be midpoints of that rectangle');
+  const side = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const area = side(corners[0], corners[1]) * side(corners[1], corners[2]);
+  assert.ok(Math.abs(area - 40) < 1e-9, 'the tilted rectangle must have area 40');
+}
+
 // The slower reading pass: every 2022 problem carries a spoken walkthrough and a
 // figure, and the walkthrough must never be shorter than the crisp solution.
 for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]) {
