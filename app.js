@@ -232,7 +232,7 @@ function renderEasyRead(p) {
     figure.src = p.teachDiagram;
     figure.alt = 'Teaching figure for problem ' + p.number;
     figure.classList.remove('expanded');
-    $('#easy-read-caption').textContent = (p.teachCaption ? p.teachCaption + ' ' : '') + 'Tap the figure to switch between half and full width.';
+    $('#easy-read-caption').textContent = (p.teachCaption ? p.teachCaption + ' ' : '') + 'Tap the figure to open it full screen.';
     wrap.hidden = false;
   } else {
     wrap.hidden = true;
@@ -726,9 +726,30 @@ document.addEventListener('click',(event) => {
   if (target.dataset.view) navigate(target.dataset.view,true);
   else if (target.dataset.action === 'practice') openPractice(target.dataset.problem || ids[0]);
 });
-// A figure opens at half width; tapping toggles it back to full width for
-// figures whose labels are too fine to read at half size.
+// A teaching figure carries small labels, so on a phone it has to be opened over
+// the page at its own size and panned, not shrunk to fit the column.
+const zoomNode = $('#figure-zoom');
+const zoomImage = $('#figure-zoom-image');
+const closeZoom = () => {
+  zoomNode.hidden = true;
+  document.body.classList.remove('zooming');
+};
+const openZoom = (image) => {
+  if (!image?.src) return;
+  zoomImage.src = image.src;
+  zoomImage.alt = image.alt || 'Teaching figure';
+  zoomNode.hidden = false;
+  document.body.classList.add('zooming');
+  $('#figure-zoom-close').focus({preventScroll:true});
+};
+$('#figure-zoom-close').addEventListener('click',closeZoom);
+zoomNode.addEventListener('click',(event) => { if (event.target === zoomNode) closeZoom(); });
+document.addEventListener('keydown',(event) => { if (event.key === 'Escape' && !zoomNode.hidden) closeZoom(); });
+
+// Figures inside the practice panel are opened in the zoom overlay; the problem
+// figures on the map keep their half-width toggle.
 const toggleFigure = (image) => {
+  if (image.classList.contains('easy-read-figure')) { openZoom(image); return; }
   const expanded = image.classList.toggle('expanded');
   image.setAttribute('aria-label',expanded ? 'Shrink the figure' : 'Enlarge or shrink the figure');
 };
