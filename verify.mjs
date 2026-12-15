@@ -1549,9 +1549,9 @@ const p2022_25 = problems['2022-25'];
   assert.ok(Math.abs(pr - 21 / 81) < 1e-12);
   assert.equal(p2022_25.answer, '7/27');
 }
-// The slower reading pass: problems 1-5 of 2022 each carry a spoken walkthrough
+// The slower reading pass: problems 1-15 of 2022 each carry a spoken walkthrough
 // and a figure, and the walkthrough must never be shorter than the crisp solution.
-for (const n of [1, 2, 3, 4, 5]) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
   const p = problems['2022-' + n];
   assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2022-' + n);
   assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2022-' + n);

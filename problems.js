@@ -8633,6 +8633,19 @@ export const problems = {
       "topic": "Algebra · arithmetic sequences",
       "prompt": "Three positive integers are equally spaced on a number line. The middle number is 15, and the largest number is 4 times the smallest. What is the smallest of the three numbers?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-6.png",
+      "teachCaption": "Three numbers with equal gaps. The middle one is the average of the two ends, so 15 sits exactly between x and 4x.",
+      "easyRead": [
+        "Three whole numbers sit on a number line with equal gaps. One is smallest, one is in the middle, one is largest.",
+        "The middle number is 15, and the largest is four times the smallest. We want the smallest.",
+        "Equal gaps is the key. If the middle is exactly halfway, then it is the average of the two ends.",
+        "Call the smallest x. Then the largest is 4x, because it is four times the smallest.",
+        "The middle number is the average of x and 4x. So 15 equals x plus 4x, all divided by 2.",
+        "Multiply both sides by 2: 30 equals 5x. Divide by 5: x is 6.",
+        "Check it. The numbers are 6, 15 and 24. The gaps are 9 and 9, so they really are equally spaced.",
+        "And 24 is four times 6, so the second condition holds too. Both facts agree, so 6 is right.",
+        "Two traps: answering 9, which is the gap between the numbers, and answering 24, which is the largest. The question wants the smallest."
+      ],
       "options": [
         {
           "letter": "A",
@@ -8699,6 +8712,19 @@ export const problems = {
       "topic": "Rates · unit conversion",
       "prompt": "When the World Wide Web first became popular in the 1990s, download speeds reached a maximum of about 56 kilobits per second. Approximately how many minutes would the download of a 4.2-megabyte song have taken at that speed? (There are 8000 kilobits in a megabyte.)",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-7.png",
+      "teachCaption": "A size and a speed in a chain. Each arrow changes the units until the last box is the answer in minutes.",
+      "easyRead": [
+        "A song is 4.2 megabytes. A modem downloads 56 kilobits every second. The question asks how many minutes the song takes.",
+        "The two numbers are in different units, so they cannot be divided yet. A size is measured in kilobits, a speed in kilobits per second.",
+        "First change the size into the speed's units. One megabyte is 8000 kilobits, so multiply 4.2 by 8000.",
+        "4 times 8000 is 32000, and 0.2 times 8000 is 1600, so the song is 33,600 kilobits.",
+        "Now divide by the speed. 33,600 divided by 56 is 600 seconds.",
+        "Seconds is not what was asked. The question wants minutes, and there are 60 seconds in a minute.",
+        "600 divided by 60 is 10, so the download took about 10 minutes.",
+        "A quick sanity check: 56 kilobits a second is about 7 kilobytes a second, and 4.2 megabytes is about 4200 kilobytes, so roughly 600 seconds. Same answer.",
+        "The usual trap is dividing 4.2 by 56 and calling the result minutes. That mixes units and gives a number with no meaning at all."
+      ],
       "options": [
         {
           "letter": "A",
@@ -8764,6 +8790,20 @@ export const problems = {
       "topic": "Number theory · telescoping products",
       "prompt": "What is the value of 1/3 · 2/4 · 3/5 ··· 18/20 · 19/21 · 20/22?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-8.png",
+      "teachCaption": "The product written as one tall fraction. Everything from 3 to 20 cancels, leaving the two tails.",
+      "easyRead": [
+        "This is a long product of fractions: 1/3 times 2/4 times 3/5, and so on up to 20/22.",
+        "Multiplying twenty fractions one at a time is slow and easy to get wrong. There is a much better move.",
+        "Write the whole thing as a single fraction instead. All the top numbers go on one line, and all the bottom numbers on the line below.",
+        "The top is 1 times 2 times 3, all the way up to 20.",
+        "The bottom is 3 times 4 times 5, all the way up to 22.",
+        "Now compare the two lines. The number 3 appears on top and on the bottom, so the pair cancels. So does 4, and 5, and every number up to 20.",
+        "Everything from 3 to 20 disappears. What is left on top is 1 and 2, because those never appeared on the bottom.",
+        "What is left on the bottom is 21 and 22, because those are too big to appear on top.",
+        "So the fraction is 1 times 2, over 21 times 22. That is 2 over 462, which simplifies to 1/231.",
+        "A trap is to simplify each fraction first and lose track of which numbers have already been used. Multiply first, simplify once."
+      ],
       "expression": "(1/3)(2/4)(3/5)⋯(19/21)(20/22)",
       "options": [
         {
@@ -8831,6 +8871,19 @@ export const problems = {
       "topic": "Patterns · geometric sequences",
       "prompt": "A cup of boiling water at 212 °F is placed to cool in a room held constant at 68 °F. The difference between the water temperature and the room temperature is halved every 5 minutes. What is the water temperature, in degrees Fahrenheit, after 15 minutes?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-9.png",
+      "teachCaption": "Four bars measured up from the room. The gap above the room halves each step, so the bars get shorter quickly.",
+      "easyRead": [
+        "A cup of boiling water is 212 degrees. The room is held at 68 degrees. The water cools, and the question asks its temperature after 15 minutes.",
+        "The important sentence is that the difference between the water and the room is halved every 5 minutes. What halves is the gap, not the temperature.",
+        "Start by finding that gap. 212 minus 68 is 144 degrees above the room.",
+        "Now count how many halvings happen. Fifteen minutes with a halving every five minutes is three halvings, not fifteen.",
+        "Halve the gap three times. 144 becomes 72, then 36, then 18.",
+        "So after fifteen minutes the water is 18 degrees above the room, not 18 degrees total.",
+        "Add the room back at the end, because the gap was measured from the room: 68 plus 18 is 86.",
+        "So the water is 86 degrees after 15 minutes.",
+        "The classic trap is halving the temperature itself: 212, then 106, then 53. But the room is 68, and water in a warm room can never get colder than the room, so 53 is impossible. That impossibility is the signal that the wrong thing was halved."
+      ],
       "options": [
         {
           "letter": "A",
@@ -8896,6 +8949,20 @@ export const problems = {
       "topic": "Rates · graph interpretation",
       "prompt": "One sunny day, Ling left her house at 8 a.m., drove at a constant 45 miles per hour, and arrived at the hiking trail at 10 a.m. After hiking for 3 hours, she drove home at a constant 60 miles per hour. Which graph best shows the distance between Ling's car and her house over the course of the trip?",
       "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-10.png",
+      "teachCaption": "One line for the whole trip: up to 90 miles, flat for the hike, then a steeper drop home in half the time.",
+      "easyRead": [
+        "Ling drives to a trail, hikes, then drives home. The graph shows how far her car is from her house as time passes.",
+        "A distance graph has three kinds of behaviour: going up means moving away, staying flat means not moving, and coming down means coming back.",
+        "So the picture must climb for the drive out, run flat for the hike, and fall back to zero for the drive home.",
+        "Get the height of the flat part. She drives 45 miles per hour for 2 hours, from 8 to 10 in the morning, so the trail is 90 miles away.",
+        "That rules out any graph whose flat part sits at 45 or at 120. The plateau has to be at 90.",
+        "Now get the width of the hike. She hikes for 3 hours, so the flat part runs from 10 in the morning until 1 in the afternoon.",
+        "Finally the drive home. The same 90 miles at 60 miles per hour takes 1.5 hours, so she is home at 2:30.",
+        "That last part is faster than the drive out, so its line is steeper and narrower. Half the width for the same height, roughly.",
+        "Only one picture has the plateau at 90 lasting until 1 p.m. and then dropping to zero by 2:30, and that is the answer.",
+        "A trap is picking a graph that comes down as gently as it went up. That would mean she drove home at 45 miles per hour, not 60."
+      ],
       "diagram": "./assets/diagram-2022-10.png",
       "options": [
         {
@@ -8963,6 +9030,19 @@ export const problems = {
     "topic": "Invariant · fencepost counting",
     "prompt": "Henry the donkey has a very long piece of pasta. He takes a number of bites of pasta, each time eating 3 inches of pasta from the middle of one piece. In the end, he has 10 pieces of pasta whose total length is 17 inches. How long, in inches, was the piece of pasta he started with?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-11.png",
+      "teachCaption": "Nine middle bites make nine extra pieces, and the eaten 27 inches plus the leftover 17 inches is the whole pasta.",
+      "easyRead": [
+        "Henry starts with one long piece of pasta and bites pieces out of the middle of it. Each bite is 3 inches long.",
+        "Here is the clever part. A bite does not really take the pasta away and leave one piece — it splits one piece into two pieces.",
+        "So every bite adds exactly one piece. Start with 1 piece, bite once, and you hold 2 pieces.",
+        "We are told that at the end there are 10 pieces. Since each bite adds one piece, going from 1 to 10 takes 9 bites.",
+        "That gives us the length that disappeared. Nine bites of 3 inches each is 27 inches eaten.",
+        "The pasta that is still there was measured too: the ten leftover pieces add up to 17 inches.",
+        "Nothing vanished except what he ate, so the original piece was the eaten part plus the leftover part.",
+        "27 plus 17 is 44, so the pasta started out 44 inches long.",
+        "A tempting slip is to think 10 pieces means 10 bites. Pieces are always one more than the number of bites, so it is 9. Also, 17 alone is only what is left over."
+      ],
     "options": [
       {
         "letter": "A",
@@ -9028,6 +9108,19 @@ export const problems = {
     "topic": "Probability · perfect squares",
     "prompt": "The two spinners shown below are spun independently, and each of the four sectors on each spinner is equally likely. The number N equals 10 times the number on Spinner A plus the number on Spinner B. What is the probability that N is a perfect square? Express your answer as a common fraction.",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-12.png",
+      "teachCaption": "Both spinners, and all sixteen numbers they can build. Only 64 and 81 are perfect squares.",
+      "easyRead": [
+        "There are two spinners. The first has 5, 6, 7 and 8. The second has 1, 2, 3 and 4, and every quarter is equally likely.",
+        "The number N is ten times the first spinner plus the second. That means the first spinner chooses the tens digit and the second chooses the ones digit.",
+        "So each spin makes a two-digit number, and every number has the same chance.",
+        "How many results are there? Four choices on the first spinner and four on the second, so 4 times 4 is 16 results.",
+        "The numbers that can appear run from 51 up to 88, because the smallest is 5 then 1 and the largest is 8 then 4.",
+        "Now think of the perfect squares you know: 49, 64, 81, 100. Only 64 and 81 fall between 51 and 88.",
+        "Can the spinners actually make 64? Yes, 6 from the first and 4 from the second. Can they make 81? Yes, 8 then 1.",
+        "So 2 of the 16 results are perfect squares, and 2 over 16 simplifies to 1/8.",
+        "Watch two traps: forgetting that 64 and 81 are two separate results, and reaching for 49 or 100, which the spinners cannot make at all."
+      ],
     "diagram": "./assets/diagram-2022-12.png",
     "options": [
       {
@@ -9095,6 +9188,20 @@ export const problems = {
     "topic": "Linear equations · counting a range",
     "prompt": "How many positive integers can fill the blank in the sentence below? “One positive integer is ____ more than twice another, and the sum of the two numbers is 28.”",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-13.png",
+      "teachCaption": "One row per possible smaller number. The blank falls by 3 each time and turns negative at x = 10.",
+      "easyRead": [
+        "There is a sentence with a blank in it: one positive whole number is blank more than twice another, and the two numbers add to 28.",
+        "Give the smaller number a name. Call it x.",
+        "Twice the smaller number is 2x, and the bigger one is that plus the blank. So the bigger number is 2x plus the blank.",
+        "Now use the sum. x plus the bigger number is 28, which means x plus 2x plus the blank is 28.",
+        "That is 3x plus the blank is 28, so the blank must be 28 minus 3x.",
+        "A blank in a sentence like this has to be a positive whole number, so 28 minus 3x must be more than zero.",
+        "Try x equal to 1: the blank is 25. x equal to 2: 22. Then 19, 16, 13, 10, 7, 4 and finally 1.",
+        "At x equal to 10 the blank would be minus 2, which is not allowed, so the list stops at 9 values.",
+        "So there are 9 possible values for the blank.",
+        "Two traps: dividing 28 by 3 and rounding to 9 without checking, and answering with the largest blank instead of counting how many blanks work."
+      ],
     "options": [
       {
         "letter": "A",
@@ -9161,6 +9268,20 @@ export const problems = {
     "topic": "Permutations · restricted arrangements",
     "prompt": "In how many ways can the letters in BEEKEEPER be rearranged so that two or more E's do not appear together?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-14.png",
+      "teachCaption": "The letters in order, then the only E-pattern that keeps them apart, with four gaps for B, K, P and R.",
+      "easyRead": [
+        "The word has nine letters: five E's, and one each of B, K, P and R.",
+        "The rule is that no two E's may sit next to each other. Since there are more E's than everything else, that rule is very tight.",
+        "Picture the E's in a row first. Between five E's there are four gaps, and each gap must contain at least one other letter, otherwise two E's touch.",
+        "But there are exactly four other letters, so every one of the four gaps takes exactly one letter, and no gap is left empty.",
+        "That forces the shape of the word: E, letter, E, letter, E, letter, E, letter, E. It begins and ends with E.",
+        "Now the only freedom left is which other letter goes in which gap. B, K, P and R can be arranged in those four gaps.",
+        "The first gap has 4 choices, the next 3, then 2, then 1, so 4 times 3 times 2 times 1 is 24 arrangements.",
+        "The E's are identical, so swapping them around does not create a new word and we do not multiply by anything for them.",
+        "So there are twenty-four arrangements, and that is the answer.",
+        "A trap is to count all ways to arrange nine letters and then try to remove the bad ones. That is much more work, and the same word gets counted many times by mistake."
+      ],
     "options": [
       {
         "letter": "A",
@@ -9227,6 +9348,21 @@ export const problems = {
     "topic": "Data · slope as a rate",
     "prompt": "Laszlo went online to shop for black pepper and found thirty different black pepper options varying in weight and price, shown in the scatter plot below. In ounces, what is the weight of the pepper that offers the lowest price per ounce?",
     "wording": "restated",
+      "teachDiagram": "./assets/teach-2022-15.png",
+      "teachCaption": "Price against weight with a ray from the corner to each cheapest jar. The flattest ray is the 3-ounce jar.",
+      "easyRead": [
+        "The scatter plot shows many jars of pepper: along the bottom is the weight in ounces, and up the side is the price in dollars.",
+        "The question is not which jar is cheapest. It is which jar gives the most pepper for each dollar, or the least money for each ounce.",
+        "Price per ounce means price divided by weight. For example, 3 dollars for 4 ounces is 0.75 per ounce.",
+        "On a graph starting from zero, that division is exactly the steepness of the line from the corner to the point. A flat line means a low price for each ounce.",
+        "So do not look at the lowest point. Look for the point where the line from the corner is flattest.",
+        "Only the cheapest jar at each weight can possibly win, so we check five points: 1, 2, 3, 4 and 5 ounces.",
+        "At 1 ounce the cheapest is about 1.20, which is 1.20 per ounce. At 2 ounces it is 2.00, which is 1.00 per ounce.",
+        "At 3 ounces the cheapest is about 2.50, which is about 0.83 per ounce. That is the smallest so far.",
+        "At 4 ounces it is about 3.90, which is about 0.98, and at 5 ounces about 4.50, which is 0.90. Both are worse than 3 ounces.",
+        "So the best buy is the 3-ounce jar, and its weight is 3 ounces.",
+        "The classic trap is picking the jar with the lowest price on the whole plot — that is the 1-ounce one, and it is the worst value of all."
+      ],
     "diagram": "./assets/diagram-2022-15.png",
     "options": [
       {
