@@ -636,7 +636,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   width: 200%;
   max-width: none;
   height: auto;
-  margin: 0 auto;
+  margin: 0;
   background: #fff;
   border-radius: 6px;
 }
