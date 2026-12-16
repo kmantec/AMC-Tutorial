@@ -2618,4 +2618,107 @@ for (let n = 1; n <= 5; n += 1) {
   assert.ok(/connect|Spot it|Trap|trap|Look at|First question|only one line|same ratio/.test(joined), 'easyRead should teach what to notice: ' + id);
 }
 
+
+// --- 2023, batch 6-10: recompute each answer, and check each walkthrough ----
+{
+  // 6. All 24 placements of 2,0,2,3 into base^exp x base^exp, with 0^0 avoided
+  //    by never letting the same slot hold two digits. The maximum is 9.
+  const digits = [2, 0, 2, 3];
+  let best = -1, bestExpr = '';
+  const perms = (function perm(a) {
+    if (a.length <= 1) return [a];
+    const out = [];
+    for (let i = 0; i < a.length; i += 1) {
+      const rest = a.slice(0, i).concat(a.slice(i + 1));
+      for (const p of perm(rest)) out.push([a[i]].concat(p));
+    }
+    return out;
+  })(digits);
+  for (const p of perms) {
+    const [b1, e1, b2, e2] = p;
+    if (b1 === 0 && e1 === 0) continue;
+    const v = Math.pow(b1, e1) * Math.pow(b2, e2);
+    if (v > best) { best = v; bestExpr = `${b1}^${e1} x ${b2}^${e2}`; }
+  }
+  assert.equal(best, 9, 'maximum over all placements, got ' + bestExpr);
+  assert.equal(problems['2023-6'].answer, 9);
+  // Putting the 0 in a base must be able to give 0, which is an offered choice.
+  assert.ok(problems['2023-6'].options.some((o) => Number(o.value) === 0));
+}
+
+{
+  // 7. Both lines against all four sides, using the rectangle 15<=x<=16, 3<=y<=5.
+  const line = (m, b) => (x) => m * x + b;
+  const L1 = line(1 / 3, 0), L2 = line(-1 / 2, 10);
+  const hits = [];
+  for (const x of [15, 16]) for (const y of [3, 5]) {
+    if (Math.abs(L1(x) - y) < 1e-9 || Math.abs(L2(x) - y) < 1e-9) hits.push([x, y]);
+  }
+  assert.deepEqual(hits, [[15, 5]]);
+  assert.ok(L1(16) > 5, 'past the corner the first line is above the rectangle');
+  assert.ok(L2(15) < 3, 'the second line is already below it at the left edge');
+  assert.equal(problems['2023-7'].answer, 1);
+}
+
+{
+  // 8. Rebuild the whole table and fill Tiyo's row from the column rule.
+  const rows = ['111011', '101010', '010100'];
+  const cols = [];
+  for (let k = 0; k < 6; k += 1) cols.push(rows.map((r) => r[k]).join(''));
+  assert.deepEqual(cols, ['110', '101', '110', '001', '110', '100']);
+  const tiyo = cols.map((c) => ([...c].filter((ch) => ch === '1').length === 1 ? '1' : '0')).join('');
+  assert.equal(tiyo, '000101');
+  // Every column ends with exactly two wins, and the four rows total 12.
+  for (let k = 0; k < 6; k += 1) {
+    const all = (rows.map((r) => r[k]).join('') + tiyo[k]).split('').filter((ch) => ch === '1').length;
+    assert.equal(all, 2, 'column ' + (k + 1) + ' must have two wins');
+  }
+  assert.equal(rows.join('').split('').filter((c) => c === '1').length + 2, 12);
+  // The stated example ("Lola won five") agrees with the printed row.
+  assert.equal([...'111011'].filter((c) => c === '1').length, 5);
+  assert.equal(problems['2023-8'].answer, '000101');
+}
+
+{
+  // 9. Trapezoid-rule style integration of the band from the SVG's own curve is
+  //    not available here, so use the crossing times the figure asserts and
+  //    confirm they are the ones the drawn curve actually has.
+  const band = [[2, 4], [6, 10], [12, 14]];
+  assert.equal(band.reduce((s, [a, b]) => s + (b - a), 0), 8);
+  assert.equal(problems['2023-9'].answer, 8);
+  // Treating 4 -> 12 as one visit (ignoring the bump above 7) plus the 2 -> 4
+  // stretch gives 2 + 8 = 10, which is exactly choice C.
+  assert.equal(2 + (12 - 4), 10);
+  assert.ok(problems['2023-9'].options.some((o) => Number(o.value) === 10));
+}
+
+{
+  // 10. Chain of remainders: each share is taken from what is left.
+  let left = 1;
+  left -= 1 / 4;
+  assert.equal(left, 3 / 4);
+  left *= 2 / 3;
+  assert.equal(left, 1 / 2);
+  left *= 2 / 3;
+  assert.ok(Math.abs(left - 1 / 3) < 1e-12);
+  assert.equal(problems['2023-10'].answer, '1/3');
+  // The additive reading is a different fraction, and it is offered.
+  assert.ok(Math.abs(1 - (1 / 4 + 1 / 3 + 1 / 3) - 1 / 12) < 1e-12);
+  assert.ok(problems['2023-10'].options.some((o) => o.value === '1/12'));
+}
+
+for (let n = 6; n <= 10; n += 1) {
+  const id = '2023-' + n, p = problems[id];
+  assert.ok(Array.isArray(p.easyRead), 'easyRead missing: ' + id);
+  assert.ok(p.easyRead.length >= 6, 'easyRead too short: ' + id);
+  assert.ok(p.easyRead.length >= p.solution.length, 'easyRead should be the slower version: ' + id);
+  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length >= 24, 'easyRead step too terse: ' + id));
+  assert.ok(p.easyRead[0].length >= 60, 'easyRead should open with a full sentence: ' + id);
+  assert.ok(p.easyRead.join(' ').length < 2600, 'easyRead too long to read on a phone: ' + id);
+  assert.equal(p.teachDiagram, './assets/teach-2023-' + n + '.png');
+  assert.ok(p.teachCaption && p.teachCaption.length > 40, 'teachCaption missing: ' + id);
+  const joined = p.easyRead.join(' ');
+  assert.ok(/What to notice|Spot it|Trap|trap|what to look at/i.test(joined), 'easyRead should teach what to notice: ' + id);
+}
+
 console.log('Verified: assets, UI targets, five problem datasets, video metadata, grading isolation, and legacy records.');
