@@ -547,3 +547,27 @@ assert.equal(homeReview.q('#completed-count').textContent,'0','Cross-tab clearin
 homeReview.close();
 console.log('Verified home UI: map selection, suggestions, continuing without lost assistance, explicit revisits, saved/preview separation, reload, and cross-tab refresh.');
 console.log('Verified actual app DOM interactions: all five guides and adaptations, feedback, gating, isolation, video lifecycle, no-write preview, explicit fresh start, saved reload, and cross-tab reset. Layout and physical iPad playback are not simulated.');
+// The "read it simply" panel for 2023 problems 11-15: opening the problem in
+// learning mode and revealing the solution must show the slower walkthrough with
+// its teaching figure, and the panel must stay hidden before the reveal.
+{
+  let checked = 0;
+  for (const n of [11, 12, 13, 14, 15]) {
+    const id = '2023-' + n;
+    const ui = await setup({}, 'https://kmantec.github.io/AMC-Tutorial/?problem=' + id + '&mode=learning');
+    ui.click('#start-learning-button');
+    assert.equal(ui.q('#easy-read').hidden, true, 'easyRead must stay hidden before the reveal: ' + id);
+    ui.click('#reveal-button');
+    assert.equal(ui.q('#easy-read').hidden, false, 'easyRead must appear after the reveal: ' + id);
+    assert.match(ui.q('#easy-read-steps').textContent, /What to notice/, 'the lesson step must be there: ' + id);
+    assert.equal(ui.w.document.querySelectorAll('#easy-read-steps li').length, problems[id].easyRead.length, 'every step renders: ' + id);
+    const figure = ui.w.document.querySelector('#easy-read-figure');
+    assert.match(figure.getAttribute('src'), new RegExp('teach-2023-' + n + '\\.png$'), 'teaching figure src: ' + id);
+    assert.equal(ui.q('#easy-read-figure-wrap').hidden, false, 'figure must be visible: ' + id);
+    assert.ok(ui.q('#easy-read-caption').textContent.length > 60, 'caption must be present: ' + id);
+    ui.close();
+    checked += 1;
+  }
+  console.log('Verified the slower reading pass for 2023 problems 11-15: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
+}
+

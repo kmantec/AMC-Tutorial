@@ -7298,6 +7298,21 @@ export const problems = {
     "topic": "Rates · unit conversion",
     "prompt": "NASA's Perseverance Rover was launched on July 30, 2020. After traveling 292,526,838 miles, it landed on Mars in Jezero Crater about 6.5 months later. Which of the following is closest to the Rover's average interplanetary speed in miles per hour?",
     "wording": "original",
+    "teachDiagram": "./assets/teach-2023-11.png",
+    "teachCaption": "Watch the units, not the digits. The time must become hours before the division: 6.5 months → about 195 days → about 4,800 hours. The choices are spaced by factors of 2 to 10, so rounding the distance to 300,000,000 is safe.",
+    "easyRead": [
+      "The question wants a speed in miles per HOUR. That single word decides everything else. Before you think about the numbers, look at what units you have been given.",
+      "Distance: 292,526,838 miles. Time: 6.5 months. Neither one is in hours yet — the time is not even close.",
+      "Do not try to be exact. Look at the answers first: 6,000, 12,000, 60,000, 120,000, 600,000. Every step between them is a jump by 2 or by 10. Numbers that far apart do not need exact arithmetic — they need the right order of magnitude.",
+      "So round hard. 292,526,838 becomes about 300,000,000. That is a change of under 3 percent, and the nearest choice is a factor of two away.",
+      "Now the time. How many hours is 6.5 months? Most months are about 30 days, so 6.5 × 30 = 195 days. Round that to 200 days.",
+      "200 days, at 24 hours each: 200 × 24 = 4,800 hours. Ten thousand hours would be 417 days — much too long. Four thousand eight hundred is right.",
+      "Now divide: 300,000,000 ÷ 4,800. Do it in a friendly way: 4,800 × 60,000 = 288,000,000. The money is close to 300,000,000, and the next choice up is 120,000 which would double it to 576,000,000. So the answer is 60,000, choice C.",
+      "Check the size once more. In 4,800 hours you cover 300 million miles. That is about 60 thousand miles per hour. The moon is about 240 thousand miles away — so this rover would reach the moon in four hours. That sounds right for a spacecraft, so the number is believable.",
+      "Now the traps. The biggest one: dividing by 6.5 and stopping. 292,526,838 ÷ 6.5 ≈ 45 million. Is that a choice? No. That is the question warning you, through its answer list, that you have not finished the unit conversion.",
+      "The second trap: dividing 300 million by 195 (days) to get about 1.5 million. Again, not a choice. No choice matches means you missed a conversion, not that you need to re-check your arithmetic.",
+      "What to notice: when the answer is a rate, the units are not decoration — they are instructions. Write 'miles/hours' before you write any numbers, and convert time into hours first. Then, because the choices are spaced out, rounding is not laziness; it is the intended method."
+    ],
     "facts": [
       "Distance travelled: about 292,500,000 miles",
       "Travel time: about 6.5 months",
@@ -7370,6 +7385,21 @@ export const problems = {
     "topic": "Geometry · circle areas",
     "prompt": "The figure below shows a large unshaded circle with a number of smaller unshaded and shaded circles in its interior. What fraction of the interior of the large unshaded circle is shaded? Express your answer as a common fraction.",
     "wording": "original",
+    "teachDiagram": "./assets/teach-2023-12.png",
+    "teachCaption": "Count in small-circle areas. The disc is 16 units with two holes of 4 each, leaving 8; three small discs add 3; the outer circle is 36. Shaded is 11/36 — and 19/36 is the price of forgetting the holes.",
+    "easyRead": [
+      "There are several circles here of different sizes, and part of the picture is shaded. The question asks what fraction of the big outer circle is shaded. So you need two quantities: the shaded area, and the area of the whole outer circle.",
+      "Do not try to measure any area directly. Instead, find one small circle and use it as a unit. Look at the picture: every radius seems to be a whole number of the smallest radius.",
+      "Let the smallest circle have radius 1. Then its area counts as 1 unit. Remember: area grows with the SQUARE of the radius, so radius 2 gives area 4, radius 3 gives 9, radius 4 gives 16, radius 6 gives 36.",
+      "Measure the big shaded disc. Its radius is 4, so its area is 16 units. But it is not solid — there are two white circles punched out of it.",
+      "Each white hole has radius 2, so each has area 4. Two of them take away 8. That leaves 16 − 8 = 8 units of shaded area in the disc.",
+      "Now the three little shaded circles on the right. Each has radius 1, so each is 1 unit. Three of them add 3.",
+      "Total shaded: 8 + 3 = 11 units. The outer circle has radius 6, so area 36. The fraction is 11/36. That is choice B.",
+      "Now the traps — and the wrong answers tell you exactly which mistake they belong to. If you forgot the holes and called the whole disc shaded, you get 16 + 3 = 19, which is 19/36 — choice D. It is sitting there waiting for you.",
+      "If you thought the big disc was half the outer circle (radius 4 vs 6 looks close), you might guess 1/2 — but that is not quite offered. 1/4 and 1/3 are offered, and they come from loose eyeballing. The unit method gives the exact fraction.",
+      "What to notice: when a shaded shape has holes in it, do not measure the outline — subtract. Big area minus holes. And when every radius is a whole multiple of the smallest one, you can count in 'small-circle areas' and avoid π entirely. The π cancels because every area is π times a square of the radius, so the ratio is just a ratio of squares.",
+      "One more check: 11/36 is about 30 percent. Look at the picture — is about a third of the big circle shaded? Roughly, yes: the disc without its holes is 8/36 and the three little ones add 3/36. If your answer had come out at 19/36 (over half), you would know just by looking that something was wrong."
+    ],
     "diagram": "./assets/diagram-2023-12.png",
     "facts": [
       "Large outer circle: unshaded",
@@ -7444,6 +7474,20 @@ export const problems = {
     "topic": "Number · ratio and proportion",
     "prompt": "Along the route of a bicycle race, 7 water stations are evenly spaced between the start and finish lines, as shown in the figure below. There are also 2 repair stations evenly spaced between the start and finish lines. The 3rd water station is located 2 miles after the 1st repair station. How long is the race in miles?",
     "wording": "original",
+    "teachDiagram": "./assets/teach-2023-13.png",
+    "teachCaption": "Posts versus gaps. Seven water stations make 8 gaps, so the third sits at 3/8; two repair stations make 3 gaps, so the first sits at 1/3. The 2 miles between them is 1/24 of the race.",
+    "easyRead": [
+      "This is the classic 'fence posts and fence panels' problem, and there is one fact that decides it: n posts make n + 1 gaps. If you get that off by one, everything after it is wrong.",
+      "Check it on something small. One post in the middle of a field: how many gaps? Two — before it and after it. Two posts: three gaps. So 7 posts make 8 gaps.",
+      "The 7 water stations are evenly spaced between start and finish. So the route is cut into 8 equal pieces, each 1/8 of the race. The 1st water station is at 1/8, the 2nd at 2/8, and the 3rd at 3/8.",
+      "Same logic for the 2 repair stations: they make 3 gaps, so the 1st repair station is at 1/3 of the race. Not 1/2 — there are only two posts, giving three gaps.",
+      "Now the given fact: the 3rd water station is 2 miles AFTER the 1st repair station. So the gap between 3/8 and 1/3 is exactly 2 miles.",
+      "Subtract: 3/8 − 1/3 = 9/24 − 8/24 = 1/24. So 1/24 of the whole race is 2 miles.",
+      "Therefore the whole race is 24 × 2 = 48 miles. Choice D.",
+      "Now the trap that the question set for you: using 7 posts as 7 gaps, so the 3rd station is at 3/7. Then 3/7 − 1/2 = 6/14 − 7/14, which is negative — the 3rd water station would be BEFORE the 1st repair station, contradicting the problem. If you instead pair 3/7 with 1/3 you get 2/21, and the race comes out 21 miles — not a choice.",
+      "That is a gift: the wrong version produces an answer that is not on the list. When that happens, suspect an off-by-one rather than your arithmetic.",
+      "What to notice: whenever something is 'evenly spaced between' two endpoints, the number of gaps is one more than the number of stations. Write the fractions down immediately — k/(n+1) — and then subtract. The only thing the question is really testing is whether you count gaps or posts."
+    ],
     "diagram": "./assets/diagram-2023-13.png",
     "facts": [
       "7 water stations, evenly spaced, between start and finish",
@@ -7500,7 +7544,7 @@ export const problems = {
     "credit": "AI-authored explanation of the stations-versus-gaps idea; the fraction arithmetic was re-derived independently and checked against the 2023 AMC 8 key.",
     "creditCoach": "Hermes Agent",
     "tipTitle": "Count the gaps, not the markers.",
-    "tip": "Fence posts and fence panels: n posts make n + 1 gaps, and that single fact drives this whole problem. Seven water stations mean 8 gaps of 1/8 each, so the third station is at 3/8, not 3/7. If you use 3/7 the answer comes out to 42, which is not among the choices — a useful signal that the off-by-one has been made.",
+    "tip": "Fence posts and fence panels: n posts make n + 1 gaps, and that single fact drives this whole problem. Seven water stations mean 8 gaps of 1/8 each, so the third station is at 3/8, not 3/7. If you use 3/7 the gap becomes 2/21 and the race comes out to 21 miles, which is not among the choices — a useful signal that the off-by-one has been made.",
     "tipCredit": "Additional coaching by Hermes Agent.",
     "commonError": "Treating 7 water stations as 7 gaps, giving 3/7 and 1/2 for the two positions, whose difference of 1/14 leads to a race of 28 miles that is not offered.",
     "reflection": "Both sets of stations are evenly spaced, but neither set lines up with the other. Where along the race, if anywhere, would a water station and a repair station coincide?",
@@ -7516,6 +7560,22 @@ export const problems = {
     "topic": "Number · optimization",
     "prompt": "Nicolas is planning to send a package to his friend Anton, who is a stamp collector. To pay for the postage, Nicolas would like to cover the package with a large number of stamps. Suppose he has a collection of 5-cent, 10-cent, and 25-cent stamps, with exactly 20 of each type. What is the greatest number of stamps Nicolas can use to make exactly $7.10 in postage?",
     "wording": "original",
+    "teachDiagram": "./assets/teach-2023-14.png",
+    "teachCaption": "Leave out as little as possible. 90¢ has to go; three 25¢ stamps only reach 75, four stamps jump past 90, and five (25+25+25+10+5) land exactly. That leaves 60 − 5 = 55.",
+    "easyRead": [
+      "The question asks for the GREATEST number of stamps that adds up to exactly $7.10. That word 'greatest' is a signal: you are being asked to optimise, not just to find one solution.",
+      "There are 20 stamps of each of 5 cents, 10 cents and 25 cents. The whole collection is worth 20 × (5 + 10 + 25) = 20 × 40 = 800 cents.",
+      "The package costs 710 cents. So the value left behind is 800 − 710 = 90 cents.",
+      "Here is the flip that makes the problem easy. All 60 stamps is a fixed pool. Using the most stamps is exactly the same as leaving the fewest stamps out. So ask: what is the fewest stamps I can leave out whose values total 90 cents?",
+      "To remove 90 cents with few stamps, use the biggest stamps first. That is the greedy idea: each 25-cent stamp removes five times as much value as a 5-cent does, for the same 'cost' of one stamp.",
+      "Can 3 stamps do it? The most three stamps can be worth is 25 + 25 + 25 = 75. Not enough — short by 15. So 3 is impossible.",
+      "Can 4 stamps do it? The largest four-stamp total is 25 + 25 + 25 + 25 = 100, which overshoots 90. The next possible value drops sharply: replace one 25 by a 10 and you get 85; replace it by a 5 and you get 80. There is no 15-cent stamp, so nothing lands between 85 and 100. Four stamps can make 100 or at most 85 — never exactly 90.",
+      "So at least 5 stamps must be left out. Can 5 stamps make exactly 90? Yes: 25 + 25 + 25 + 10 + 5 = 90. The collection has 20 of each, so all five are available.",
+      "Therefore 60 − 5 = 55 stamps are used. Check the value: 55 stamps, 5 left out worth 90, so the used value is 800 − 90 = 710 exactly. Choice E, 55.",
+      "Now the traps. Choices D and C are 54 and 51 — leaving out 6 or 9 stamps instead. Both of those can still pay exactly 710 cents (6 stamps can make 90, and so can 9), so they are not wrong sums; they are just not the greatest number of stamps.",
+      "A different wrong route: fill with as many 5-cent stamps as possible, 20 of them = 100 cents, then 10s, then 25s, to reach 710. That does reach 710 — but with far fewer than 55 stamps. The greedy 'use the small stamps first' is the wrong direction; here you want to remove the few, not add the many.",
+      "What to notice: whenever a problem says 'the greatest number' or 'the most', with a fixed total, flip it. Count what is excluded, not what is included. The excluded amount is usually small and easy to reason about, and the 'biggest first' greedy rule makes the minimum a short argument: 3 stamps can't reach 75, 4 stamps can't land on 90, 5 stamps can."
+    ],
     "facts": [
       "20 stamps of each value: 5¢, 10¢, 25¢",
       "Target postage: $7.10 = 710¢",
@@ -7563,7 +7623,7 @@ export const problems = {
     "solution": [
       "Twenty stamps of each value give 20 × (5 + 10 + 25) = 20 × 40 = 800 cents.",
       "The postage needed is 710 cents, so 800 − 710 = 90 cents of value must be left out.",
-      "Leaving out three stamps removes at most 3 × 25 = 75 cents, which is not enough.",
+      "Leaving out three stamps removes at most 3 × 25 = 75 cents, short of the 90 needed.",
       "Four twenty-five-cent stamps would remove 100 cents, which is more than 90. Any four stamps including a smaller one remove at most 3 × 25 + 10 = 85 cents.",
       "So at least five stamps must be left out.",
       "Five stamps worth 25 + 25 + 25 + 10 + 5 = 90 cents can be left out, and all of those are available in the collection.",
@@ -7580,7 +7640,7 @@ export const problems = {
     "alternative": "Solve it as a divisibility question. Every stamp value is a multiple of 5, so work in units of 5 cents: the target is 142 units and the collection holds 160. Leaving out 18 units with the fewest stamps means using 25-cent stamps (5 units each) first — three of them cover 15 units, and 3 more units come from a 10-cent and a 5-cent stamp. Five stamps, 55 used.",
     "reviewedAt": "2026-12-06"
   },
-  "2023-15": {
+"2023-15": {
     "id": "2023-15",
     "year": 2023,
     "number": 15,
@@ -7589,6 +7649,21 @@ export const problems = {
     "topic": "Rates · distance and time",
     "prompt": "Viswam walks half a mile to get to school each day. His route consists of 10 city blocks of equal length and he takes one minute to walk each block. Today, after walking 5 blocks, Viswam discovers that he has to make a detour, walking 3 blocks of equal length instead of 1 block to reach the next corner. From the time he starts his detour, at what speed, in miles per hour, must Viswam walk in order to arrive at school at his usual time? Give your answer as a decimal.",
     "wording": "original",
+    "teachDiagram": "./assets/teach-2023-15.png",
+    "teachCaption": "The clock is frozen at 5 minutes left. The detour turns one remaining block into three, so 4 + 3 = 7 blocks must fit those 5 minutes.",
+    "easyRead": [
+      "This is a speed problem, but it looks like a route problem. The question asks for a speed in miles per hour, over the REMAINING part of the trip — so you need the remaining distance and the remaining time.",
+      "Total: half a mile, 10 blocks of equal length. So each block is (1/2) ÷ 10 = 1/20 of a mile.",
+      "He takes one minute per block, so the full trip normally takes 10 minutes. He has walked 5 blocks, so he has used 5 minutes and 5 minutes remain. That is the immutable deadline — the detour does not buy him more time.",
+      "Now what does he still have to walk? Normally 5 blocks remain. But the detour replaces ONE of those blocks with THREE blocks. So the remaining distance is 4 + 3 = 7 blocks.",
+      "Be careful here. The detour did not add 3 blocks to the whole trip (that would be 13 blocks) — it replaced 1 with 3, a net gain of 2 blocks. The remaining stretch went from 5 blocks to 7.",
+      "7 blocks is 7 × 1/20 = 7/20 of a mile.",
+      "The time left is 5 minutes. Speed has to be in miles per hour, so convert: 5 minutes = 5/60 = 1/12 of an hour.",
+      "Speed = distance ÷ time = (7/20) ÷ (1/12) = (7/20) × 12 = 84/20 = 4.2 miles per hour. Choice B.",
+      "Check the reasonableness. His normal walking speed is (1/20 mile) per minute, which is 3 miles per hour. Now he must cover 7/5 as much ground in the same time, so 3 × 7/5 = 4.2. That is a brisk walk or a slow jog — plausible, and it confirms the answer from a completely different direction. This is the shortcut: compare with the normal speed instead of converting units.",
+      "Traps. If you use the whole trip's time (10 minutes) and the whole distance, you get the original 3 mph — not offered, but a common stopping point. If you treat the detour as adding 3 blocks to 10 (13 blocks), you get 13 blocks in the remaining time, which is way off. If you divide 7 blocks by 10 minutes instead of 5, you get 2.1 — the 'half' mistake.",
+      "What to notice: two things. First, when someone is delayed partway, the time left is fixed — work out what is left of both time and distance before computing anything. Second, the 'replace one with three' wording is where most people slip; draw it (or picture it) as a swap, not an addition. And whenever you have a normal speed to compare against, the ratio 7/5 does the work and skips the unit conversion entirely."
+    ],
     "diagram": "./assets/diagram-2023-15.png",
     "facts": [
       "Half a mile, 10 equal blocks, one minute per block",

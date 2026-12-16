@@ -1065,6 +1065,21 @@ for (const id of ['2023-11','2023-12','2023-13','2023-14','2023-15']) {
 }
 assert.ok(walkthroughVideos['2023-10'][0].endSeconds <= walkthroughVideos['2023-11'][0].startSeconds);
 
+// The reading pass for 2023 problems 1-15: a spoken walkthrough and a teaching
+// figure on every one, and the slower text must never be shorter than the crisp
+// solution it unpacks.
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
+  const p = problems['2023-' + n];
+  assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2023-' + n);
+  assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2023-' + n);
+  assert.ok(p.easyRead.length >= p.solution.length, 'easyRead should be the slower version: 2023-' + n);
+  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length >= 24, 'easyRead step too terse: 2023-' + n));
+  assert.ok(p.easyRead[0].length >= 60, 'easyRead should open with a full sentence: 2023-' + n);
+  assert.ok(p.teachDiagram && p.teachDiagram.endsWith('.png'), 'teachDiagram missing: 2023-' + n);
+  assert.ok(p.teachCaption && p.teachCaption.length > 40, 'teachCaption missing: 2023-' + n);
+  assert.ok(p.easyRead.join(' ').length < 2600, 'easyRead too long for a phone: 2023-' + n);
+}
+
 // 2023 problems 16-20, each answer recomputed rather than trusted.
 const p2023_16 = problems['2023-16'];
 {

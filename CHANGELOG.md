@@ -1,3 +1,39 @@
+## 2026-12-16 — 2023 problems 11-15: a slower reading pass, figures, and two wrong answers caught
+
+Added the "read it simply" pass to 2023 problems 11-15: a `teachDiagram` figure,
+a `teachCaption`, and a 10-12 step `easyRead` walkthrough that ends with the trap
+and a "what to notice" lesson. Answers were already recomputed in `verify.mjs`
+(60000, 11/36, 48, 55, 4.2); nothing about the keys changed.
+
+- **Two factual errors in the existing written solutions were fixed.**
+  `2023-13`'s tip said the 3/7 mistake gives a race of 42 miles; 3/7 − 1/3 = 2/21,
+  and 2 ÷ 2/21 = 21 miles, so it now says 21. `2023-14`'s step claimed only that
+  three stamps cannot reach 90 — true but incomplete, since the real bound is
+  that **four** stamps also fail: the largest four-stamp total is 100 and the
+  next possible value drops straight to 85 (there is no 15-cent stamp), so 90 is
+  skipped. The step now states that, and a new step says why five works.
+- **Five new teaching figures** in `assets/teach-2023-11..15.png`, drawn for this
+  batch: a unit-conversion chain with the division, a radius-to-area table beside
+  the shaded disc with its two holes, two number lines showing 8 gaps versus 3,
+  the 800¢→710¢ bar with the 3/4/5-stamp removal table, and the 10-block strip
+  with block 6 expanded into three.
+- **Every figure was rendered and read back with vision, not assumed.** Four
+  defects were found this way and fixed before use: the 15 figure's detour inset
+  was drawn on top of its own subtitle; the 13 figure's "2 miles" label collided
+  with the "1st repair = 1/3" label (now a bracket spanning the two rings with
+  the label outside it, and the repair label moved below the line); the 12
+  table's area entries were clipped at the right edge; and text in 11 and 15 ran
+  past the canvas. Text extents were then measured in a real browser
+  (`getBBox`) rather than estimated.
+- **Checks:** `verify.mjs` gains an `easyRead` loop for 2023 problems 1-15 (step
+  count, minimum step length, opening sentence, figure and caption presence, and
+  a length cap so it still reads on a phone). `ui-check.mjs` opens each of
+  11-15, asserts the panel is hidden before the reveal, then asserts the steps,
+  the figure's `src`, the caption and the figure wrapper after it. Both pass, as
+  does `audit-hints.mjs` at 0 issues over 175 problems.
+- **Not yet done:** the 2019, 2020, 2023 (16-25), 2024 (1-24), 2025 and 2026
+  papers still have no reading pass.
+
 ## 2026-12-06 — 2023 problems 6-10, and fractions that read as fractions
 
 Added the next five 2023 AMC 8 problems (6-10) with figures taken from the source
