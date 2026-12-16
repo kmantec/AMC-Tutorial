@@ -2506,4 +2506,116 @@ assert.deepEqual(history[0],old);
 const summary = summarizeProgress(history);
 assert.deepEqual([summary.explored,summary.independent,summary.revisit],[3,2,1]);
 assert.equal(validRecords([{...old,hints:-1},{...old,at:'invalid'}],problems).length,0);
+
+// --- 2023, batch 1-5: the reading pass, and a check behind each figure -----
+{
+  // 1. Order of operations, computed both ways to show which one is a trap.
+  assert.equal((8 * 4 + 2) - (8 + 4 * 2), 18);
+  // Reading each bracket straight through, ignoring precedence, gives 10 (choice C).
+  assert.equal((8 * 4 + 2) - ((8 + 4) * 2), 10, 'the left-to-right reading is choice C');
+  assert.equal(problems['2023-1'].answer, 18);
+}
+
+{
+  // 2. The cut is at the folded corner that is the sheet's centre. Fold, cut,
+  //    unfold by reflection, and check the hole is one connected diamond that
+  //    never reaches an edge: its reach along an axis is twice its reach along
+  //    a diagonal, which is exactly what "diamond" means and what a square or
+  //    an edge notch would not satisfy.
+  const t = 0.25;                       // cut distance from the centre, sheet is [-1,1]^2
+  const N = 400;
+  const inside = [];
+  for (let i = 0; i < N; i += 1) for (let j = 0; j < N; j += 1) {
+    const x = -1 + (2 * (i + 0.5)) / N, y = -1 + (2 * (j + 0.5)) / N;
+    if (Math.abs(x) + Math.abs(y) < t) inside.push([x, y]);
+  }
+  const maxAbs = Math.max(...inside.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
+  assert.ok(maxAbs < t + 0.02, 'the hole stays inside the sheet');
+  assert.ok(maxAbs <= 0.25 + 0.01, 'a centre cut cannot touch an edge at distance 1');
+  // Reach along the axis (boundary cell furthest in x with |y|<small) vs along x=y.
+  const axisReach = Math.max(...inside.filter(([, y]) => Math.abs(y) < 0.01).map(([x]) => Math.abs(x)));
+  const diagReach = Math.max(...inside.map(([x, y]) => Math.min(Math.abs(x), Math.abs(y))));
+  assert.ok(Math.abs(axisReach - t) < 0.02, 'the diamond reaches t along each axis');
+  assert.ok(Math.abs(diagReach - t / 2) < 0.02, 'and only t/2 along a diagonal');
+  // Connected: flood fill over the sampled cells must give one component.
+  const key = (i, j) => i * N + j;
+  const set = new Set(inside.map(([x, y]) => key(Math.floor(((x + 1) / 2) * N), Math.floor(((y + 1) / 2) * N))));
+  const seen = new Set();
+  const stack = [set.values().next().value];
+  while (stack.length) {
+    const v = stack.pop();
+    if (seen.has(v)) continue;
+    seen.add(v);
+    const i = Math.floor(v / N), j = v % N;
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const w = key(i + di, j + dj);
+      if (set.has(w) && !seen.has(w)) stack.push(w);
+    }
+  }
+  assert.equal(seen.size, set.size, 'unfolding four mirrored cuts gives one hole, not four');
+  assert.equal(problems['2023-2'].answer, 'E');
+}
+
+{
+  // 3. Substitute, then take the nearest choice; also check the wrong order is
+  //    not among the choices.
+  const w = 36 - 0.7 * 18;
+  assert.ok(Math.abs(w - 23.4) < 1e-9);
+  const choices = problems['2023-3'].options.map((o) => Number(o.value));
+  const nearest = choices.reduce((best, v) => (Math.abs(v - w) < Math.abs(best - w) ? v : best));
+  assert.equal(nearest, 23);
+  assert.ok(!choices.includes(36 - 0.7 - 18), 'the subtract-first error is not offered');
+  assert.equal(problems['2023-3'].answer, 23);
+}
+
+{
+  // 4. Build the spiral, read the diagonal through 7, count the primes.
+  const n = 7, grid = Array.from({ length: n }, () => Array(n).fill(0));
+  let r = 3, c = 3, v = 1; grid[r][c] = 1;
+  const dirs = [[0, 1], [-1, 0], [0, -1], [1, 0]];
+  for (let i = 0, len = 1; len <= 7; i += 1) {
+    const [dr, dc] = dirs[i % 4];
+    for (let s = 0; s < Math.ceil((i + 1) / 2); s += 1) {
+      const nr = r + dr, nc = c + dc;
+      if (nr < 0 || nr >= n || nc < 0 || nc >= n) break;
+      v += 1; grid[nr][nc] = v; r = nr; c = nc;
+    }
+    len = Math.floor(i / 2) + 2;
+  }
+  assert.equal(grid[6][6], 49, 'the spiral ends at 49 in the corner');
+  const diag = [];
+  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) if (i - j === 2) diag.push(grid[i][j]);
+  assert.deepEqual(diag, [39, 19, 7, 23, 47]);
+  const isPrime = (m) => { if (m < 2) return false; for (let d = 2; d * d <= m; d += 1) if (m % d === 0) return false; return true; };
+  const four = diag.filter((m) => m !== 7);
+  assert.deepEqual(four, [39, 19, 23, 47]);
+  assert.equal(four.filter(isPrime).length, 3, '39 = 3 x 13 is the trap');
+  assert.equal(problems['2023-4'].answer, 3);
+}
+
+{
+  // 5. Same ratio: 30/180 = 1/6, and 250 trout are that one sixth.
+  assert.equal(30 / 180, 1 / 6);
+  assert.equal(250 * 6, 1500);
+  assert.ok(Number.isInteger(250 * 6));
+  assert.ok(!problems['2023-5'].options.some((o) => Number(o.value) === 42), 'the wrong scaling is not offered');
+  assert.equal(problems['2023-5'].answer, 1500);
+}
+
+for (let n = 1; n <= 5; n += 1) {
+  const id = '2023-' + n, p = problems[id];
+  assert.ok(Array.isArray(p.easyRead), 'easyRead missing: ' + id);
+  assert.ok(p.easyRead.length >= 6, 'easyRead too short: ' + id);
+  assert.ok(p.easyRead.length >= p.solution.length, 'easyRead should be the slower version: ' + id);
+  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length >= 24, 'easyRead step too terse: ' + id));
+  assert.ok(p.easyRead[0].length >= 60, 'easyRead should open with a full sentence: ' + id);
+  assert.ok(p.easyRead.join(' ').length < 2600, 'easyRead too long to read on a phone: ' + id);
+  assert.equal(p.teachDiagram, './assets/teach-2023-' + n + '.png');
+  assert.ok(p.teachCaption && p.teachCaption.length > 40, 'teachCaption missing: ' + id);
+  // Every walkthrough in this batch must name a feature to look at, not just
+  // do the arithmetic: the parent asked for the "what do I notice" teaching.
+  const joined = p.easyRead.join(' ');
+  assert.ok(/connect|Spot it|Trap|trap|Look at|First question|only one line|same ratio/.test(joined), 'easyRead should teach what to notice: ' + id);
+}
+
 console.log('Verified: assets, UI targets, five problem datasets, video metadata, grading isolation, and legacy records.');
