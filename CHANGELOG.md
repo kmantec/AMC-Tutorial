@@ -1,3 +1,39 @@
+## 2026-12-17 — 2023 problems 16-25: the rest of the paper now reads simply
+
+Finished the "read it simply" pass for 2023: problems 16-25 each have a
+`teachDiagram`, a `teachCaption` and an 11-16 step `easyRead` walkthrough that
+ends with the traps and a "what to notice" lesson. The whole 2023 paper (25/25)
+now has the slower reading pass.
+
+- `2023-16` grew to 16 steps because the table needs the row-type split
+  (7+7+6 rows) spelled out; `2023-18` has 14 because the modular argument needs
+  its own step before the search table.
+- **Things the figures forced me to correct in my own first draft.**
+  `2023-24`'s first drawing placed both cuts at a fraction of 250 (a guess at the
+  canvas height) instead of a fraction of `h`, so the trapezoid came out nearly
+  the full triangle — not what the text says. Redrawn from a single `h` with the
+  cuts at `11/h` and at `(h−5)/h`, and the dimension labels reattached to the
+  correct segments (pink 11 apex-to-cut, grey 3.6 below; pink 5 cut-to-base,
+  grey h−5 above).
+  `2023-19`'s subtitle said to give the outer triangle area 1 while the panel
+  beside it used area 9; the subtitle now says 9 so both halves agree.
+  `2023-20` had "after: range 50, so 53 − 3" — a dangling fragment; now
+  "after: 53 − 3 = 50, the range doubles". `2023-25`'s note said both bounds
+  "round to the same integer", which is wrong (17.79 rounds to 18); it now says
+  round the lower bound up and the upper bound down, so 17 and 17 meet — and the
+  matching easyRead step was reworded the same way.
+- **Ten new teaching figures** in `assets/teach-2023-16..25.png`: the 20-cell row
+  strip with six cycles and two leftovers, the fold-into-two-pyramids net, the
+  zoomed number line from 2000-2040 with the four-back-jumps arrow, the
+  area-units stack 9/4/5/5-3, the 25-to-50 range and the x ≤ 7 squeeze, the two
+  15-sum groupings, the exponent chain to x³y⁵, the four interior diamond
+  centres, the two-panel similar-triangle comparison, and the d-squeeze plus
+  15-term line.
+- `verify.mjs` now loops over 2023 problems 1-25 and `ui-check.mjs` opens
+  11-25 to prove the panel stays hidden before the reveal and shows the figure
+  afterwards. Working tree had lost 55 tracked files (diagrams, `.nojekyll`,
+  `SOURCES-2026.md`); they were restored from HEAD before running the suites.
+
 ## 2026-12-16 — 2023 problems 11-15: a slower reading pass, figures, and two wrong answers caught
 
 Added the "read it simply" pass to 2023 problems 11-15: a `teachDiagram` figure,

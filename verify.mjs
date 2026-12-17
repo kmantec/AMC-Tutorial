@@ -1068,7 +1068,7 @@ assert.ok(walkthroughVideos['2023-10'][0].endSeconds <= walkthroughVideos['2023-
 // The reading pass for 2023 problems 1-15: a spoken walkthrough and a teaching
 // figure on every one, and the slower text must never be shorter than the crisp
 // solution it unpacks.
-for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]) {
   const p = problems['2023-' + n];
   assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2023-' + n);
   assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2023-' + n);

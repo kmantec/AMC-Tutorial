@@ -547,12 +547,12 @@ assert.equal(homeReview.q('#completed-count').textContent,'0','Cross-tab clearin
 homeReview.close();
 console.log('Verified home UI: map selection, suggestions, continuing without lost assistance, explicit revisits, saved/preview separation, reload, and cross-tab refresh.');
 console.log('Verified actual app DOM interactions: all five guides and adaptations, feedback, gating, isolation, video lifecycle, no-write preview, explicit fresh start, saved reload, and cross-tab reset. Layout and physical iPad playback are not simulated.');
-// The "read it simply" panel for 2023 problems 11-15: opening the problem in
+// The "read it simply" panel for 2023 problems 11-25: opening the problem in
 // learning mode and revealing the solution must show the slower walkthrough with
 // its teaching figure, and the panel must stay hidden before the reveal.
 {
   let checked = 0;
-  for (const n of [11, 12, 13, 14, 15]) {
+  for (const n of [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]) {
     const id = '2023-' + n;
     const ui = await setup({}, 'https://kmantec.github.io/AMC-Tutorial/?problem=' + id + '&mode=learning');
     ui.click('#start-learning-button');
@@ -568,6 +568,6 @@ console.log('Verified actual app DOM interactions: all five guides and adaptatio
     ui.close();
     checked += 1;
   }
-  console.log('Verified the slower reading pass for 2023 problems 11-15: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
+  console.log('Verified the slower reading pass for 2023 problems 11-25: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
 }
 
