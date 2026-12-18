@@ -571,3 +571,24 @@ console.log('Verified actual app DOM interactions: all five guides and adaptatio
   console.log('Verified the slower reading pass for 2023 problems 11-25: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
 }
 
+// The same panel for 2019 problems 1-5.
+{
+  let checked = 0;
+  for (const n of [1, 2, 3, 4, 5]) {
+    const id = '2019-' + n;
+    const ui = await setup({}, 'https://kmantec.github.io/AMC-Tutorial/?problem=' + id + '&mode=learning');
+    ui.click('#start-learning-button');
+    assert.equal(ui.q('#easy-read').hidden, true, 'easyRead must stay hidden before the reveal: ' + id);
+    ui.click('#reveal-button');
+    assert.equal(ui.q('#easy-read').hidden, false, 'easyRead must appear after the reveal: ' + id);
+    assert.match(ui.q('#easy-read-steps').textContent, /What to notice/, 'the lesson step must be there: ' + id);
+    assert.equal(ui.w.document.querySelectorAll('#easy-read-steps li').length, problems[id].easyRead.length, 'every step renders: ' + id);
+    const figure = ui.w.document.querySelector('#easy-read-figure');
+    assert.match(figure.getAttribute('src'), new RegExp('teach-2019-' + n + '\\.png$'), 'teaching figure src: ' + id);
+    assert.equal(ui.q('#easy-read-figure-wrap').hidden, false, 'figure must be visible: ' + id);
+    assert.ok(ui.q('#easy-read-caption').textContent.length > 60, 'caption must be present: ' + id);
+    ui.close();
+    checked += 1;
+  }
+  console.log('Verified the slower reading pass for 2019 problems 1-5: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
+}

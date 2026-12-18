@@ -1080,6 +1080,23 @@ for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 
   assert.ok(p.easyRead.join(' ').length < 2600, 'easyRead too long for a phone: 2023-' + n);
 }
 
+// The same reading pass for 2019 problems 1-5, added in this batch.
+for (const n of [1, 2, 3, 4, 5]) {
+  const p = problems['2019-' + n];
+  assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2019-' + n);
+  assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2019-' + n);
+  assert.ok(p.easyRead.length >= p.solution.length, 'easyRead should be the slower version: 2019-' + n);
+  p.easyRead.slice(0, -1).forEach((step) => assert.ok(step.length >= 24, 'easyRead step too terse: 2019-' + n));
+  assert.ok(p.easyRead[0].length >= 60, 'easyRead should open with a full sentence: 2019-' + n);
+  assert.ok(p.teachDiagram && p.teachDiagram.endsWith('.png'), 'teachDiagram missing: 2019-' + n);
+  assert.ok(p.teachCaption && p.teachCaption.length > 40, 'teachCaption missing: 2019-' + n);
+  assert.ok(p.easyRead.join(' ').length < 2600, 'easyRead too long for a phone: 2019-' + n);
+}
+assert.equal(problems['2019-1'].answer, 9);
+assert.equal(problems['2019-2'].answer, 150);
+assert.equal(problems['2019-4'].answer, 'D');
+assert.equal(problems['2019-5'].answer, 'B');
+
 // 2023 problems 16-20, each answer recomputed rather than trusted.
 const p2023_16 = problems['2023-16'];
 {

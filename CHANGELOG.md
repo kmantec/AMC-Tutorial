@@ -1,3 +1,27 @@
+## 2026-12-17 — 2019 problems 1-5: the reading pass starts on the oldest paper
+
+Skipping 2024 for now (its problem 1-24 are still the only 2024 gap) and moving
+backwards: 2019 gets the same "read it simply" treatment, five at a time.
+
+- `2019-1` through `2019-5` each have a `teachDiagram`, a `teachCaption` and a
+  9-12 step `easyRead`. `2019-5` (the race graph) is written as a checklist of
+  three tests, because the answer is a graph and the skill is elimination.
+- **Five new teaching figures** in `assets/teach-2019-1..5.png`: the $30 bar
+  split 6 × $4.50 + 3 × $1, the 15 × 10 arrangement of three 10 × 5 rectangles,
+  the "1 + 4/11" decomposition with remainder bars, the rhombus with its
+  5-12-13 quarter-triangle, and the distance-time graph with the nap flat.
+- **Two figure defects caught by reading them back.** The rhombus first had
+  `B` on the left and `A` at the bottom, which made the drawn diagonals BC and
+  AD — contradicting the text that AC = 24. Labels are now A left, B bottom, C
+  right, D top so the horizontal diagonal really is AC, and "AC = 24" moved
+  beside that diagonal instead of under B. The "trap" line in the `2019-3`
+  figure ran past the canvas edge and was shortened.
+- `verify.mjs` and `ui-check.mjs` each gained a 2019 1-5 block. The two suites
+  were run green, plus `audit-hints.mjs` (0 issues).
+- Note for future sessions: the working tree had lost seven more tracked files
+  (`access-guard.js`, three diagrams) and `node_modules/jsdom` was missing
+  `xhr-sync-worker.js`; restored from HEAD and re-installed before testing.
+
 ## 2026-12-17 — 2023 problems 16-25: the rest of the paper now reads simply
 
 Finished the "read it simply" pass for 2023: problems 16-25 each have a
