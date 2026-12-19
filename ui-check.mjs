@@ -574,7 +574,7 @@ console.log('Verified actual app DOM interactions: all five guides and adaptatio
 // The same panel for 2019 problems 1-5.
 {
   let checked = 0;
-  for (const n of [1, 2, 3, 4, 5]) {
+  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     const id = '2019-' + n;
     const ui = await setup({}, 'https://kmantec.github.io/AMC-Tutorial/?problem=' + id + '&mode=learning');
     ui.click('#start-learning-button');
@@ -590,5 +590,5 @@ console.log('Verified actual app DOM interactions: all five guides and adaptatio
     ui.close();
     checked += 1;
   }
-  console.log('Verified the slower reading pass for 2019 problems 1-5: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
+  console.log('Verified the slower reading pass for 2019 problems 1-10: hidden before the reveal, ' + checked + ' walkthroughs with figures and captions after it.');
 }

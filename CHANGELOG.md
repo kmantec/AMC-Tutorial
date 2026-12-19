@@ -1,3 +1,25 @@
+## 2026-12-17 — 2019 problems 6-10: ten in, and a bare number that was not a key
+
+`2019-6` through `2019-10` now have `teachDiagram`, `teachCaption` and a 9-12
+step `easyRead`. Five new figures in `assets/teach-2019-6..10.png`: the 9 × 9
+dot grid with its four symmetry lines, the 405-point bar, the shrinking
+100 → 80 → 72 → 54 bar, the two cylinders, and the before/after sorted lists.
+
+- **Two figure defects fixed.** In `2019-9` the `h = 12` / `h = 6` labels were
+  written with `x="110-16"`, which is an arithmetic expression, not a coordinate
+  — SVG used `x = 110` and `anchor="end"`, pushing both labels off the left edge
+  where they were clipped away entirely. The `r = 3` / `r = 6` labels had the
+  same bug on the other side. Both now use real computed coordinates. In
+  `2019-8` the note said the trap answer was 55; 55 is the wrong *deduction*,
+  while the wrong *final answer* offered is 45, so the line now names 45.
+- **A key type worth knowing about.** `2019-4` stores `answer: 'D'` (a letter)
+  while `2019-1/-2` store `9` and `150` (numbers). A new assertion of mine
+  assumed numbers and failed; the test now checks the letter for 4 and 5.
+  Do not assume the answer field is numeric — check it per problem.
+- `2019-10`'s problem diagram is still the only remote URL in the whole data set
+  (`https://latex.artofproblemsolving.com/...`); every other diagram is local.
+  Left as is for now, flagged rather than changed.
+
 ## 2026-12-17 — 2019 problems 1-5: the reading pass starts on the oldest paper
 
 Skipping 2024 for now (its problem 1-24 are still the only 2024 gap) and moving

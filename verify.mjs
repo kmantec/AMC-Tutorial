@@ -1081,7 +1081,7 @@ for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 
 }
 
 // The same reading pass for 2019 problems 1-5, added in this batch.
-for (const n of [1, 2, 3, 4, 5]) {
+for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
   const p = problems['2019-' + n];
   assert.ok(Array.isArray(p.easyRead), 'easyRead missing: 2019-' + n);
   assert.ok(p.easyRead.length >= 6, 'easyRead too short: 2019-' + n);
